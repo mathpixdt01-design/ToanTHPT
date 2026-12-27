@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CÔNG THỨC CỘNG XÁC SUẤT</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 15px; line-height: 1.6; padding-top: 70px; overflow-x: hidden; background: #f7fbff; }
+        .header-bar { position: fixed; top: 0; left: 0; width: 100%; background: #1e88e5; color: white; padding: 10px 15px; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; box-shadow: 0 2px 6px rgba(30,136,229,0.2); }
+        .header-bar h2 { margin: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65%; }
+        #timer { font-size: 16px; font-weight: bold; background: #e53935; padding: 5px 10px; border-radius: 4px; white-space: nowrap; }
+        
+        .zalo-warning { background: #eef6fc; color: #1565c0; padding: 10px; border: 1px solid #b3d4fc; border-radius: 4px; margin-bottom: 15px; font-weight: bold; text-align: justify; font-size: 14px; }
+        
+        h3 { color: #1565c0; border-bottom: 2px solid #b3d4fc; padding-bottom: 5px; margin-top: 30px; text-transform: uppercase; font-size: 18px; }
+        .info-group { margin-bottom: 15px; }
+        .info-group input { width: 100%; padding: 12px; box-sizing: border-box; border: 1px solid #b3d4fc; border-radius: 4px; font-size: 16px; background: #fff; }
+        .info-group input:focus { border-color: #1e88e5; outline: none; box-shadow: 0 0 0 3px rgba(30,136,229,0.12); }
+        
+        .question { background: #eef6fc; padding: 15px; margin-bottom: 20px; border-radius: 5px; border: 1px solid #b3d4fc; box-sizing: border-box; width: 100%; overflow-x: auto; }
+        .question-text { margin-bottom: 15px; word-wrap: break-word; } 
+        
+        mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+        
+        .options label { display: block; padding: 10px; margin: 8px 0; background: #ffffff; border: 1px solid #b3d4fc; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        .options label:hover { background: #e3f0fb; border-color: #1e88e5; }
+        
+        .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 15px 0; }
+        .tf-table { width: 100%; border-collapse: collapse; background: #fff; min-width: 320px; }
+        .tf-table td { padding: 10px; border: 1px solid #b3d4fc; }
+        .tf-radio-group { display: flex; gap: 10px; justify-content: center; }
+        .tf-radio-group label { cursor: pointer; font-weight: bold; padding: 5px; border-radius: 3px; transition: 0.3s; }
+        
+        .short-ans-group { display: flex; gap: 8px; margin-top: 5px; flex-wrap: wrap; }
+        .short-ans-box { width: 50px; height: 55px; font-size: 24px; text-align: center; border: 2px solid #1e88e5; border-radius: 5px; box-sizing: border-box; font-weight: bold; color: #1565c0; background: #fff; transition: 0.3s; }
+        .short-ans-box:focus { border-color: #0d47a1; outline: none; box-shadow: 0 0 6px rgba(30,136,229,0.3); }
+        
+        .essay-input { width: 100%; padding: 12px; font-size: 16px; border: 2px solid #b3d4fc; border-radius: 4px; box-sizing: border-box; height: 150px; resize: vertical; background: #fff; }
+        .essay-input:focus { border-color: #1e88e5; outline: none; }
+        
+        .solution-box { display: none; margin-top: 15px; padding: 15px; background: #e8f4fc; border-left: 5px solid #0288d1; border-radius: 4px; overflow-x: auto; }
+        
+        button.submit-btn { width: 100%; padding: 15px; background: #1e88e5; color: white; border: none; border-radius: 4px; font-size: 18px; cursor: pointer; margin-top: 15px; font-weight: bold; margin-bottom: 5px; }
+        button.submit-btn:hover { background: #1565c0; }
+        #result { display: none; margin-top: 20px; padding: 15px; border-radius: 4px; text-align: center; font-weight: bold; font-size: 18px; background: #eef6fc; color: #0d47a1; border: 1px solid #b3d4fc; margin-bottom: 20px;}
+        
+        #passwordPrompt { display: none; margin-top: 20px; padding: 20px; background: #eef6fc; border: 1px solid #b3d4fc; border-radius: 5px; text-align: center; margin-bottom: 40px; }
+        #passwordPrompt h4 { color: #1565c0; margin-top: 0; margin-bottom: 10px; }
+        #passwordPrompt input { padding: 10px; width: 60%; max-width: 250px; border: 1px solid #b3d4fc; border-radius: 4px; font-size: 16px; }
+        #passwordPrompt button { width: auto; padding: 10px 20px; background: #1e88e5; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; margin-top: 10px; margin-left: 10px; }
+        
+        /* --- SVG / ẢNH + KHUNG ZOOM DÙNG CHUNG (khung tự co giãn, không đặt chiều cao cố định) --- */
+        :root {
+            --zoom-accent: #1e88e5; --zoom-accent-hover: #1565c0;
+            --zoom-border: #b3d4fc; --zoom-bar-bg: #eef6fc; --zoom-max-h: none;
+        }
+        svg { max-width: 100%; height: auto; display: block; margin: 10px auto; overflow: visible; }
+        svg text { font-family: Arial, sans-serif; }
+        img { max-width: 100%; height: auto; }
+        .zoom-container { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; }
+        .zoom-viewport {
+            flex: 1 1 auto; min-width: 0;
+            overflow: auto; -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--zoom-border); border-radius: 4px; background: #fff;
+            box-sizing: border-box; padding: 4px;
+        }
+        /* chỉ giới hạn chiều cao và giữ cuộn bên trong khi ảnh đang được phóng to */
+        .zoom-viewport.can-pan { cursor: grab; max-height: var(--zoom-max-h); overscroll-behavior: contain; }
+        .zoom-viewport.dragging { cursor: grabbing; user-select: none; }
+        .zoom-toolbar { display: flex; flex-direction: column; gap: 5px; background: var(--zoom-bar-bg); padding: 5px; border-radius: 4px; border: 1px solid var(--zoom-border); flex-shrink: 0; }
+        .zoom-btn { background: var(--zoom-accent); color: #fff; border: none; padding: 6px 10px; font-size: 14px; border-radius: 4px; cursor: pointer; transition: background .2s, opacity .2s; white-space: nowrap; }
+        .zoom-btn:hover:not(:disabled) { background: var(--zoom-accent-hover); }
+        .zoom-btn:disabled { background: #ccc; cursor: not-allowed; opacity: .6; }
+        .zoom-media { display: block; margin: 0 auto; max-width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+        .zoom-media.zoomed { width: var(--zw) !important; max-width: none !important; height: auto !important; }
+        /* --- BẢNG DÀI: bọc trong khung cuộn ngang, không làm tràn lề --- */
+        .table-scroll { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 10px 0; }
+        .table-scroll > table { margin: 0; max-width: 100%; border-collapse: collapse; }
+        .table-scroll th, .table-scroll td { overflow-wrap: break-word; }
+        /* .table-responsive do TeX2HTML tạo ra: trước đây chỉ mẫu làm bài có CSS này nên bảng rộng bị tràn ở trình chiếu / luyện tập */
+        .table-responsive { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 15px 0; }
+        /* --- BẢNG RỘNG TRÊN ĐIỆN THOẠI: gợi ý vuốt ngang, cột đầu cố định, xem toàn màn hình --- */
+        .tbl-box { position: relative; margin: 12px 0; max-width: 100%; min-width: 0; }
+        .tbl-box > .tbl-wrap { position: relative; }
+        .tbl-box .table-responsive, .tbl-box .table-scroll { margin: 0; }
+        .tbl-hint { display: none; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 12.5px; color: #5f7b94; }
+        .tbl-box.has-scroll > .tbl-hint { display: flex; }
+        .tbl-open { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--zoom-border); background: var(--zoom-bar-bg); color: var(--zoom-accent-hover); cursor: pointer; white-space: nowrap; }
+        .tbl-fade { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 30px; pointer-events: none; background: linear-gradient(to right, rgba(255,255,255,0), rgba(120,140,160,.28)); }
+        .tbl-box.has-scroll:not(.at-end) .tbl-fade { display: block; }
+        .tbl-box.has-scroll table.sticky-first tr > :first-child { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 2px 0 4px -2px rgba(0,0,0,.35); }
+        @media (max-width: 600px) {
+            .tbl-box td, .tbl-box th { font-size: 14px; padding: 4px 7px !important; }
+        }
+        #tblOverlay { position: fixed; inset: 0; z-index: 99999; background: #fff; display: none; flex-direction: column; }
+        #tblOverlay.open { display: flex; }
+        .tbl-ov-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--zoom-bar-bg); border-bottom: 1px solid var(--zoom-border); }
+        .tbl-ov-bar .ttl { flex: 1; min-width: 0; font-size: 13px; font-weight: bold; color: #333; }
+        .tbl-ov-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px; touch-action: pan-x pan-y; }
+        .tbl-ov-body table { margin: 0; width: auto; max-width: none; border-collapse: collapse; font-size: calc(15px * var(--tbl-s, 1)); }
+        .tbl-ov-body td, .tbl-ov-body th { font-size: inherit !important; padding: 5px 9px; }
+
+        
+        /* ===== Bổ sung của bộ chuyển đổi TeX2HTML (PyQt6) ===== */
+        .tp { margin: 6px 0; }
+        .center { text-align: center; }
+        /* Huy hiệu mức độ khó (suy ra từ ID câu hỏi, HTML bài giảng) */
+        .lvl { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 12px; border: 1px solid; font-size: 12px; font-weight: bold; line-height: 1.6; white-space: nowrap; vertical-align: middle; cursor: help; }
+        .lvl .dots { letter-spacing: 1px; margin-right: 4px; }
+        .lvl.lv1 { background: #e6f4ea; border-color: #34a853; color: #1b6b32; }
+        .lvl.lv2 { background: #e3f0fb; border-color: #4a90d9; color: #0d47a1; }
+        .lvl.lv3 { background: #fff3e0; border-color: #fb8c00; color: #8a4b00; }
+        .lvl.lv4 { background: #fdeaea; border-color: #e53935; color: #a31515; }
+        .figure svg, .figure img { max-width: 100%; height: auto; }
+        .fig-error { color: #b00020; border: 1px dashed #b00020; padding: 6px 10px; text-align: center; margin: 8px 0; font-size: 14px; }
+        .fbox { border: 1px solid currentColor; padding: 0 4px; }
+        blockquote { margin: 8px 20px; }
+        img { max-width: 100%; height: auto; }
+        ul, ol { margin: 6px 0; padding-left: 24px; }
+        ul.desc, li.cl { list-style: none; }
+        li.cl .lbl { font-weight: bold; margin-right: .4em; }
+        ol[class^="paren-"] { list-style: none; counter-reset: pc; padding-left: 2.2em; }
+        ol[class^="paren-"] > li { counter-increment: pc; position: relative; margin: 4px 0; }
+        ol[class^="paren-"] > li::before { position: absolute; left: -2.2em; width: 2em; text-align: right; font-weight: bold; }
+        ol.paren-a > li::before { content: counter(pc, lower-alpha) ")"; }
+        ol.paren-A > li::before { content: counter(pc, upper-alpha) ")"; }
+        ol.paren-i > li::before { content: counter(pc, lower-roman) ")"; }
+        ol.paren-I > li::before { content: counter(pc, upper-roman) ")"; }
+        ol.paren-1 > li::before { content: counter(pc, decimal) ")"; }
+        table.tex-table { border-collapse: collapse; margin: 8px auto; }
+        table.tex-table td { padding: 4px 10px; }
+        table.tex-table.bordered td { border: 1px solid #555; }
+        .tex-fa { margin: 0 .25em; font-style: normal; }
+        .nbox { border: 1px solid #b3d4fc; border-left: 4px solid #1e88e5; border-radius: 6px; margin: 8px 0; background: #f7fbff; text-align: left; }
+        .nbox-h { font-weight: bold; padding: 4px 10px; background: #e8f4fc; border-radius: 6px 6px 0 0; }
+        .nbox-b { padding: 2px 10px 6px; }
+        .nbox-sub { font-weight: normal; font-style: italic; }
+        .nbox.n-k-def { border-left-color: #1e88e5; }
+        .nbox.n-k-thm { border-left-color: #8e44ad; }
+        .nbox.n-k-note { border-left-color: #43a047; }
+        .nbox.n-k-warn { border-left-color: #e53935; }
+        .nbox.n-k-key { border-left-color: #fb8c00; }
+        .nbox.n-k-sum { border-left-color: #00838f; }
+        .nbox.n-k-try, .nbox.n-k-ask { border-left-color: #6d4c41; }
+
+
+
+        .author-footer { margin: 30px 0 10px; padding-top: 10px; border-top: 1px solid #b3d4fc; text-align: center; color: #5f7b94; font-size: 13px; }
+        .author-footer:empty { display: none; }
+    </style>
+    
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$','$'], ['\\(','\\)']],
+            displayMath: [['$$','$$'], ['\\[','\\]']],
+            processEscapes: true,
+            macros: {"wideparen": ["\\overset{\\frown}{#1}", 1], "overarc": ["\\overset{\\frown}{#1}", 1], "colorInterval": "white", "skipInterval": "0.4cm", "Interval": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw[color=\\colorInterval] decorate[decoration={ticks,amplitude=3pt,segment length=1mm}] {(a)--(b)};\n", 4], "IntervalR": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,-3pt) -- (3pt,3pt);\n }}] {(a)--(b)};\n", 4], "IntervalL": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw decorate[decoration={\n\t\tmarkings,\n\t\tmark=between positions 0 and 1 step 1mm\n with\n {\n\t\t\\draw[color=\\colorInterval] (-3pt,3pt) -- (3pt,-3pt);\n }\n\t\t}\n\t\t] {(a)--(b)};\n", 4], "IntervalLF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\fill[pattern=north west lines,pattern color=\\colorInterval](#2,-3pt)rectangle(#4,3pt);\n", 4], "IntervalRF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\fill[pattern=north east lines,pattern color=\\colorInterval](#2,-3pt)rectangle(#4,3pt);\n", 4], "pre": "0", "next": "2", "IntervalLR": ["\n\\def\\pre{#1}\n\\def\\next{#2}\n", 2], "IntervalG": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw[color=\\colorInterval] decorate[decoration={ticks,amplitude=3pt,segment length=1mm}] {(a)--(b)};\n", 4], "IntervalGL": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,3pt) -- (3pt,-3pt);\n }}] {(a)--(b)};\n", 4], "IntervalGR": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,-3pt) -- (3pt,3pt);\n }}] {(a)--(b)};\n", 4], "IntervalGLF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\fill[pattern=north west lines,pattern color=\\colorInterval](\\pre,-3pt)rectangle(\\next,3pt);\n", 4], "IntervalGRF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\fill[pattern=north east lines,pattern color=\\colorInterval](\\pre,-3pt)rectangle(\\next,3pt);\n", 4], "tikzsetnextfilename": ["", 1]}
+          },
+          options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+.lz-lock { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(0,0,0,.5); }
+.lz-lock.open { display: flex; }
+.lz-lock-box { background: #fff; color: #1c2b3a; width: 100%; max-width: 360px; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); font-family: Arial, sans-serif; }
+.lz-lock-box h4 { margin: 0 0 6px; color: #1565c0; font-size: 18px; }
+.lz-lock-box p { margin: 0 0 12px; font-size: 14px; color: #555; }
+.lz-lock-box input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px; border: 2px solid #1e88e5; border-radius: 6px; }
+.lz-lock-box input.bad { border-color: #dc3545; animation: lzshake .3s; }
+.lz-lock-err { min-height: 1.3em; margin: 6px 0 2px; font-size: 13px; color: #dc3545; font-weight: bold; }
+.lz-lock-err.wait { color: #555; font-weight: normal; }
+.lz-lock-btns { display: flex; gap: 8px; margin-top: 8px; }
+.lz-lock-btns button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; color: #fff; background: #1e88e5; }
+.lz-lock-btns button.cancel { background: #6c757d; }
+.lz-lock-btns button:disabled { opacity: .6; cursor: default; }
+.sol-locked { color: #6c757d; font-style: italic; }
+@keyframes lzshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+</style>
+</head>
+<body>
+    <div class="header-bar">
+        <h2>CÔNG THỨC CỘNG XÁC SUẤT</h2>
+        <div id="timer">Đang tải...</div>
+    </div>
+    
+    <div class="zalo-warning" id="zaloWarning">
+        ⚠️ CHÚ Ý: Nếu em đang mở bài này trực tiếp trên Zalo/Messenger, hãy bấm vào biểu tượng "Dấu 3 chấm" ở góc phải màn hình và chọn "Mở bằng trình duyệt" (Chrome/Safari) để không bị lỗi kết nối.
+    </div>
+
+    <div class="info-group">
+        <label>Họ và tên học sinh:</label>
+        <input type="text" id="studentName" placeholder="Nhập họ và tên..." required>
+    </div>
+    <div class="info-group">
+        <label>Lớp:</label>
+        <input type="text" id="studentClass" placeholder="Nhập lớp..." required>
+    </div>
+
+    <hr>
+    <form id="quizForm" onsubmit="return false;">
+        <h3>PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn</h3>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 1:</b> Cho $A$ và $B$ là hai biến cố độc lập. Biết $\mathrm{P}(A)=0{,}4$ và $\mathrm{P}(A B)=0{,}2$. Xác suất của biến cố $B$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_1" value="A"> <b>A.</b> $0{,}5$</label><label><input type="radio" name="P1_Cau_1" value="B"> <b>B.</b> $0{,}6$</label><label><input type="radio" name="P1_Cau_1" value="C"> <b>C.</b> $0{,}7$</label><label><input type="radio" name="P1_Cau_1" value="D"> <b>D.</b> $0{,}8$</label></div><div class="solution-box" data-sol="+wMbn+32s7xDm6hNrTolksWEfAydQWIujCklmI7MXFZhy0bNoGcYdladEFyNCoVS3rC5UmWSfqw2tsoZCbMJVSTXekXbhIKGwicoPe8T7hR1n3vTomrmrCCrRgikjlbWpnlqxobbOLWUDNrzNEGmhu40UL04tj4OhwHVX3qwQFY="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 2:</b> Xác suất thực hiện thành công một thí nghiệm là $0{,}7$. Thực hiện thí nghiệm đó $2$ lần liên tiếp một cách độc lập với nhau. Xác suất của biến cố “Cả 2 lần thí nghiệm đều thành công” là</div></div><div class="options"><label><input type="radio" name="P1_Cau_2" value="A"> <b>A.</b> $0{,}7$</label><label><input type="radio" name="P1_Cau_2" value="B"> <b>B.</b> $0{,}21$</label><label><input type="radio" name="P1_Cau_2" value="C"> <b>C.</b> $0{,}49$</label><label><input type="radio" name="P1_Cau_2" value="D"> <b>D.</b> $1{,}4$</label></div><div class="solution-box" data-sol="M/2Xr4mjA8kFIFlb0GMGMvQjMe9oJ0l/umuNTIdjn+KaWnzaH814ZJDkg0mAu+9whXu4XCVbGckIznnTSJy1v/ay6oLNLHOv7x+cWCJ484yhyKx13yVS2C2H9m4buBDCr3nQLNw7TbDKEXYugw+EECBGnFcPKSGBwe21LVetrTD20Hn1muIa5Bc28fTNUUvUbI5jZVM+IJcgxIc8lRME3j9ysXYnSYCTqSCy9au+iQ2sffyBW0pEEjlgkUzRxj4vkKbVcORc8OTr5vR+WJhhmYdMkHtLHr3cG997jFdjz8YCnTPRxK4JyvCMoWSEO1V4Brtde1V6qO1LfdJIt9/U/1JGmk+9ifPcABmj8PWjeEhaLYq29CYH0M83A4Sy8vebp19dYaEez2mGuh0+BvzYp8ELp3p18WOPtZAz3e1GF/eYqSKDQuQjox2DU+CbCtbJ2E6dJ+dJ4efbtTcvgT83Wdx4L9TZkhY+TpBKxXUF7KaWN8pbp1QWVQzLqJdtGvq9fl1qtA0RaL6zufons9CXl2UyIgGu3GEbIEc+i7lMGcwW4C8Il0o8h8kKxOfrj/7S4JYH183J3csmxN/hBo8XG3NM9nZ3kRr6AYFrFrbW/du3XQTZsI//SAnD5Z6r6/iXVBkZMvzZoJ5IwlA="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 3:</b> Xác suất thực hiện thành công một thí nghiệm là $0{,}7$. Thực hiện thí nghiệm đó $2$ lần liên tiếp một cách độc lập với nhau. Xác suất của biến cố “Lần thứ nhất thí nghiệm thất bại, lần thứ hai thí nghiệm thành công” là:</div></div><div class="options"><label><input type="radio" name="P1_Cau_3" value="A"> <b>A.</b> $0{,}21$</label><label><input type="radio" name="P1_Cau_3" value="B"> <b>B.</b> $0{,}09$</label><label><input type="radio" name="P1_Cau_3" value="C"> <b>C.</b> $1$</label><label><input type="radio" name="P1_Cau_3" value="D"> <b>D.</b> $0{,}42$</label></div><div class="solution-box" data-sol="QZ+Wpb8bni+LcE9NcZjZ2zN2GrTD/XJAGX7p+Yx33j4qTqRDhKDO+BP7lceZZLC1+2FDZ1VQix9mivBnd/8GFGCwJIBjou91J2nqj8T3rSULVFYXDKW56NnLvHtksEPBGPb4FaBvnKG6zEsXXhf0qxkuWBn1ndkYD2yW9S6b6/ks8aI4IaqbgiZAcRlKuZmO7TCogp5MS6qB/671mLjYECZMU6saGdMniGvMcLOMECmvmEBuYe+fkdkZUp1Rq5HpWpBpUbzGr2c7MzupTYtAlD8DtKHJFGLzdfASr9z1oEYn1XhMSEqBhII0/wI1/A8PwCmZZO3YHMHKUFl32Xn/oCPrOZjfNKU9D+Co5YBtwqqk225FJ2DN+EClIfBio9rOqzx7GvzFK+tWvv1O+QNEr42HYllna1OXKhkEvm7QoLDoZyRA7Su8xlGDj93HOTO2hsg90dZcG1ZVaVax5Zi9q6hMrc3Uwwaf3Ov6Va/OSymhoGJY0uI5ojfV/NZrBEMgIn403fZq43jgEb2X32ABqNnp0McA6bNG2nHCAm8DxdgsvZruXcepb2DQpGXSVdof14Wb1cOpy53/qJIxFpFNdU+OdZSNgtpQS+wfISKJ0umt9WbiYVzcHz2eF5QNORhOYNtY+1r8pMxfLOv/aGRza+WeqxBoSk0wcMPmGuiuHxaL/eA0T6OUlKaDtdecOQIZ7oD9Ra+j"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 4:</b> Cho $A$ và $B$ là hai biến cố độc lập. Biết $\mathrm{P}(A)=0{,}4$ và $\mathrm{P}(A B)=0{,}2$. Xác suất của biến cố $A \cup B$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_4" value="A"> <b>A.</b> $0{,}6$</label><label><input type="radio" name="P1_Cau_4" value="B"> <b>B.</b> $0{,}7$</label><label><input type="radio" name="P1_Cau_4" value="C"> <b>C.</b> $0{,}8$</label><label><input type="radio" name="P1_Cau_4" value="D"> <b>D.</b> $0{,}9$</label></div><div class="solution-box" data-sol="Qh2Q18YbR+ifw11m3V1MiWjfO4oIdwvL4Nqaau1JjpFaRlVKMcwi7+T2e698UUfSmfy4QxUFyj18b5PQ7kw7448QPYIJd62Hvydyty7r2D9WhBShSnhQBBFiY7OdRW/oyGlgBnlydTr/R4/VUtiOZdAASaKP2rgw+8UyE/rw1e3WTsGLa5CTPfRbsWE="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 5:</b> Cho $A$ và $B$ là hai biến cố độc lập. Biết $\mathrm{P}(A)=0{,}4$ và $\mathrm{P}(B)=0{,}5$. Xác suất của biến cố $A \cup B$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_5" value="A"> <b>A.</b> $0{,}9$</label><label><input type="radio" name="P1_Cau_5" value="B"> <b>B.</b> $0{,}7$</label><label><input type="radio" name="P1_Cau_5" value="C"> <b>C.</b> $0{,}5$</label><label><input type="radio" name="P1_Cau_5" value="D"> <b>D.</b> $0{,}2$</label></div><div class="solution-box" data-sol="7OQyk1ruFtgt/7LyLYv/hiycX+rj+flUhkWJ4/rAoLKHYRf9yzv8I6xtHRymTSZHvJhx+uhDDBMbEKfiXcMTsWb1FMk6nJIykCqd3JnO4AhcsEI3zzqAngVg5all/UtLGcrPPz8FsHfCLCnOemS7Lw+UHebxusFvT+fjv9rtIDO8usDDtORHWuo/RTrSJD67b/KziYk/Bj3NlYCHRTwlz48ITSkF2g4fLiAgzu/sZA=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 6:</b> Hai xạ thủ bắn cung vào bia. Gọi $X_1$ và $X_2$ lần lượt là các biến cố “Xạ thủ thứ nhất bắn trúng bia” và “Xạ thủ thứ hai bắn trúng bia”. Gọi $A$ là biến cố “Cả hai xạ thủ bắn trúng bia”, hãy biểu diễn biến cố $A$ theo hai biến cố $X_1$ và $X_2$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_6" value="A"> <b>A.</b> $A=X_1 \cup X_2$</label><label><input type="radio" name="P1_Cau_6" value="B"> <b>B.</b> $A=X_1 \cap X_2$</label><label><input type="radio" name="P1_Cau_6" value="C"> <b>C.</b> $A=\overline{X_1} \cup X_2$</label><label><input type="radio" name="P1_Cau_6" value="D"> <b>D.</b> $A=X_1 \cup \overline{X_2}$</label></div><div class="solution-box" data-sol="4wNh04FlVbxqtG7CeAETvd5drCe6PdCyAgSJIqjnOJltCjQ7/Emq8+BWMTbtwChXv23vce5Arru8PwScCkXn9A9gA16FYDusiw8eezW7uKg9BERuv5yOMOpQdLC2h/pGJnMOxwaALOCZ3G/SAsQM495FfkDyrQg34R2/Fgo2EQEsZUYJ9MKVmKzVZmuv6q99FssO7V6pgn9NX6U="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 7:</b> Trong một cuộc khảo sát về mức sống của người Hà Nội, người khảo sát chọn ngẫu nhiên một gia đình ở Hà Nội. Xét các biến cố sau:<br> $T$: “Gia đình có tivi”;<br> $M$: “Gia đình có máy vi tính”;<br> $E$: “Gia đình có ít nhất một trong hai thiết bị”;<br> Khẳng định nào sau đây đúng?</div></div><div class="options"><label><input type="radio" name="P1_Cau_7" value="A"> <b>A.</b> $M=E \cap T$</label><label><input type="radio" name="P1_Cau_7" value="B"> <b>B.</b> $E=M \cap T$</label><label><input type="radio" name="P1_Cau_7" value="C"> <b>C.</b> $E=M \cup T$</label><label><input type="radio" name="P1_Cau_7" value="D"> <b>D.</b> $T=E \cup M$</label></div><div class="solution-box" data-sol="rwEOkBW7xBSZRuAmYY0q1Qtou6a/Lj/jcCgWaoe3Y6K1HaZSeZQcLyFD5Sa+yYtKdDWIz8S7PJPkjF9q1fgCKttaoIiVU1/U1GWbDbBzMkDs1ttO2a8tRUYOD0Y5NKc8wRMmSaoXTRqJPnMvL/ZNZacfQBIO+7xdimQPSBvNtd8cPTh6vWMF6HVEm+WnmS5dfn3yodjrsZT3OxQdBw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 8:</b> Cho $A$, $B$ là hai biến cố xung khắc. Đẳng thức nào sau đây đúng?</div></div><div class="options"><label><input type="radio" name="P1_Cau_8" value="A"> <b>A.</b> $\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)$</label><label><input type="radio" name="P1_Cau_8" value="B"> <b>B.</b> $\mathrm{P}(A\cup B)=\mathrm{P}(A)\cdot \mathrm{P}(B)$</label><label><input type="radio" name="P1_Cau_8" value="C"> <b>C.</b> $\mathrm{P}(A\cap B)=\mathrm{P}(A)+\mathrm{P}(B)$</label><label><input type="radio" name="P1_Cau_8" value="D"> <b>D.</b> $\mathrm{P}(A\cup B)=\mathrm{P}(A)-\mathrm{P}(B)$</label></div><div class="solution-box" data-sol="vptf1wl48eYCVhetSWoBT9rgSPg2M45QSrXzETY8XsaLq3Irfq65k62v3dfXnZKkiZSCk88Ct0xW3rLFn1jVDNb/rp+Ia5PYsUIwxTP/IrViDsGzz5BSC+m4UON6IPaLHv7tR/bbKUbZ2bupJaF1eBjgXxXxy/Yhi/pRPVKL+d9JkryBn3bYG2kyXCps424FmAzxyjVgR2um1N7ss4GTX8biiIdD+bXXn9DMrMs6Uf2+0w+0kY7qi7YNOCWa7qPhRUVQixkQistmyQz1uqnnhjhEJlcQmgur4kSbckRNDqAyJYLwYi7uhlTINbcPGx7OjE/eZwsn/R6GmUItnSRas3jWGLHos0H8nq/SEym7ZzSoEvJG8uXltdiplSoec35VdPjUcsc+pBhMcTlLucxpIvFzt7+PnXZxqJdiU6iQRnBiA+tCuaRLsw1z6nua7pEa/x646JqQso8CJzgQS+EFL+bnQjS6RYeH0cMzGWiqvahH+R1eve+xBA=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 9:</b> Cho hai biến cố $A$ và $B$ với <div class="center"><div class="tp">$\mathrm{P}(A)=0{,}3$, $\mathrm{P}(B)=0{,}4$ và $\mathrm{P}(A \cup B)=0{,}6$.</div></div> Tính $\mathrm{P}(A\cap B)$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_9" value="A"> <b>A.</b> $0{,}1$</label><label><input type="radio" name="P1_Cau_9" value="B"> <b>B.</b> $0{,}2$</label><label><input type="radio" name="P1_Cau_9" value="C"> <b>C.</b> $0{,}3$</label><label><input type="radio" name="P1_Cau_9" value="D"> <b>D.</b> $0{,}4$</label></div><div class="solution-box" data-sol="IvtZj0zIUwZ+QX+qZ8XNAcE0xe8U1i5eEH30AHmtMIN1NY7JRv9GjV9iX/8xYSoemnZVHm4HozwDvhQFEISifnSRPc1+DVaX1//fql7jbeAeyE7X9Se1vERzT/pJ3CZGqhmvmvG4ZaX20wt5OHeGzA2iXBdrc9YSf9zRTfRhqqJyycig0LxzFVImiWfOH3G5W/V3XSdIESi4jc1vkqP64Vs="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 10:</b> Cho $A$, $B$ là hai biến cố độc lập. Khẳng định nào sau đây là đúng?</div></div><div class="options"><label><input type="radio" name="P1_Cau_10" value="A"> <b>A.</b> $\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)+\mathrm{P}(AB)$</label><label><input type="radio" name="P1_Cau_10" value="B"> <b>B.</b> $\mathrm{P}(AB)=\mathrm{P}(A)-\mathrm{P}(B)$</label><label><input type="radio" name="P1_Cau_10" value="C"> <b>C.</b> $\mathrm{P}(AB)=\mathrm{P}(A) \cdot \mathrm{P}(B)$</label><label><input type="radio" name="P1_Cau_10" value="D"> <b>D.</b> $\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)$</label></div><div class="solution-box" data-sol="sADxh2zNYFIc0xzDPHtKNR72+ciqcys/gZWLfGnDGnUSg+lSAVtsJGAo4tHN+l4gDgZ44CBTEnYRx3PRyK4rtlYkY7Vvhj1YDGBAb2slPABXoiM+ow9R4GjWCsBf/h9awGruJjYS82ojGlVgO1csgnoQQyhEcptjlSNGgl2jdLDanUiI4LiFmoxVopaqJxSxM4fZBnKFMpecZlcEe5UPhSiRLlfZ76M="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 11:</b> Một hộp đựng $20$ tấm thẻ cùng loại được đánh số từ $1$ đến $20$. Rút ngẫu nhiên một tấm thẻ trong hộp. Gọi $A$ là biến cố “Rút được tấm thẻ ghi số chẵn lớn hơn $9$”; $B$ là biến cố “Rút được tấm thẻ ghi số không nhỏ hơn $8$ và không lớn hơn $14$”. Số phần tử của $A \cup B$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_11" value="A"> <b>A.</b> $10$</label><label><input type="radio" name="P1_Cau_11" value="B"> <b>B.</b> $12$</label><label><input type="radio" name="P1_Cau_11" value="C"> <b>C.</b> $13$</label><label><input type="radio" name="P1_Cau_11" value="D"> <b>D.</b> $11$</label></div><div class="solution-box" data-sol="2SoUPodMe+mG4dQoqaozNygLY8vtM63F0gFlZVj9saQpPA/yywlHmu0IifAVfgUPKzDpkDrF49Tk+M2VFlDxH7xTRanG3+zKOb0CmHsuHIlOwbqTjIC9Yrs2YwYS//p4Bx+umCGe+r4P8hxuCyMwkINadpEutPGlpTOvRenWeroaZ0SB+g0lgynPCnH0D+OsXhoXSb+FaQujK0gp4YLijGWzgifZrboTOlyfano53bGfJoxHN4Csb49V3X3hUnJ8T1dHPM4TMV+opnfSk8E="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 12:</b> Cho $A$ và $B$ là hai biến cố. Biến cố hợp của $A$ và $B$ có nghĩa là</div></div><div class="options"><label><input type="radio" name="P1_Cau_12" value="A"> <b>A.</b> $A$ và $B$ không xảy ra</label><label><input type="radio" name="P1_Cau_12" value="B"> <b>B.</b> $A$ và $B$ cùng xảy ra</label><label><input type="radio" name="P1_Cau_12" value="C"> <b>C.</b> $A$ không xảy ra</label><label><input type="radio" name="P1_Cau_12" value="D"> <b>D.</b> $A$ hoặc $B$ xảy ra</label></div><div class="solution-box" data-sol="TUTMgIBxia5VCwRVceMGSO9ux+AU03he3Zmzb4AJKaL6O5QSujcZ9JF0+7G55Kgpvj8JDiYpvgVyYB6wPYZL+MVeheG/ZhZFA98B0dsdplH6wtOmZa4+cvQhC8bYo4udWp4ItpYhkO+Zml3Tf9qBq87LzUwhkBsrZ0oBC6UqYX79V29FnjUHNUScoro+"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 13:</b> Cho hai biến cố $A$ và $B$. Nếu việc xảy ra hay không xảy ra của biến cố này không ảnh hưởng đến xác suất xảy ra của biến cố kia thì hai biến cố $A$ và $B$ được gọi là</div></div><div class="options"><label><input type="radio" name="P1_Cau_13" value="A"> <b>A.</b> xung khắc với nhau</label><label><input type="radio" name="P1_Cau_13" value="B"> <b>B.</b> độc lập với nhau</label><label><input type="radio" name="P1_Cau_13" value="C"> <b>C.</b> biến cố đối của nhau</label><label><input type="radio" name="P1_Cau_13" value="D"> <b>D.</b> không giao nhau</label></div><div class="solution-box" data-sol="/U1/tM/PGBOPPFRTwpNrB9UKqzrGgmuoYdGWnhehZFIGC3hSQv49YZwnzjbSrmxrj4L3p5baKYGQeB++Q/DKF1uGwncRS7BmxsyI9q9dWuSh81onUIVeeWcvhdx/gkOu/mQKqZMQCjafF0i8+RC0BVAYKGGH2Xp2k9QH+OH5TfrDTjRWNh89sgRyFts4F8a3qQWe2KjOnmBWQZzmuTB5gc4a4cT2l95GSFzJX8QE+WZTWGSrHuYIpoPwEDswHQ2+KKI9zXxk2KP8lneLcDUd11ZbWTaZJPsfb68ta/TAHvV/y0+urvwYYKvkLJAYgshrd7qsl2sMinZXbu5E59kaW7gt22UAF0ryv/isazP2ADJERAifCCDc/+BRGmuIZ5T1/zTnrCoHoCiyTB+LpoMdWDO1RwYwEmoL"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 14:</b> Cho hai biến cố $A$ và $B$. Nếu việc xảy ra hay không xảy ra của biến cố này không ảnh hưởng đến xác suất xảy ra của biến cố kia thì hai biến cố $A$ và $B$ được gọi là</div></div><div class="options"><label><input type="radio" name="P1_Cau_14" value="A"> <b>A.</b> xung khắc với nhau</label><label><input type="radio" name="P1_Cau_14" value="B"> <b>B.</b> biến cố đối của nhau</label><label><input type="radio" name="P1_Cau_14" value="C"> <b>C.</b> độc lập với nhau</label><label><input type="radio" name="P1_Cau_14" value="D"> <b>D.</b> không giao với nhau</label></div><div class="solution-box" data-sol="FOiXyaYtIRwojgw7EJnjo5MIpIych313qI5zWbmupl1nvpLyPm3/NbmqqVeopZhUsmuNOB6hrkb/H5RGZ74nfKY3/QwW0jeHq8jHqpeF3a/P77gnoEsXtBCqf+8EIjTBcMT/ppeEjeFD/qk5Pi3vAfLR45AeRt2b22RlNoBjQvBuWiKKWeBWbB1WATR9Htk3ljLF29QyXbLiyP7BKXRXsOat04g5a2jjMKPYcVtQNxKkMv71BDxrsWfLeqk22VuiXE73QNm9rDER+WhToa/2zTd0WMkr3peqPFe/Hhwdk8UqVB+SM+ECFlyEcbrU7tE6JbxzD3UTSmGOueNCgbZsWB4fK/W/57oYcYNflZtsP8RD0KGeEOYD"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 15:</b> Xét phép thử ngẫu nhiên với không gian mẫu $\Omega$ có hai biến cố $A$ và $B$ xung khắc. Mệnh đề nào sau đây là đúng?</div></div><div class="options"><label><input type="radio" name="P1_Cau_15" value="A"> <b>A.</b> $\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)$</label><label><input type="radio" name="P1_Cau_15" value="B"> <b>B.</b> $\mathrm{P}(A)=1-\mathrm{P}(B)$</label><label><input type="radio" name="P1_Cau_15" value="C"> <b>C.</b> $\mathrm{P}(AB)=\mathrm{P}(A)+\mathrm{P}(B)$</label><label><input type="radio" name="P1_Cau_15" value="D"> <b>D.</b> $A\cap B=\Omega$</label></div><div class="solution-box" data-sol="W07kH1Q1BWRsPzpT3PNuR7Q1zYrSGp8ipTU1pQr0tTItwlAEHDk1bMknUKwaaI+glC29yi3MfryoNISeI6SWGv/AofJyLQspxL6wHxDGGsn+Aflng1OOLjonK6Bv24+3L0yK9d3xig4yIYgznZeGD+hnRN8O0NVPqu39133vgqom34kXN4yPVUMWBQYJnipHVjzx/14Lpa0IJdKySJIkt7agRRC22LmwiPZdeHOflnM1PWkQbhc+TRVXLQufnuLiEk6t9xrClbuNVyQ4VHe2U4IvEXlYqG9KEv3jOx0M3+u+"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 16:</b> Cho $A$ và $B$ là hai biến cố xung khắc. Khẳng định nào sau đây là <b>sai</b>.</div></div><div class="options"><label><input type="radio" name="P1_Cau_16" value="A"> <b>A.</b> $\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)-\mathrm{P}(A\cap B)$</label><label><input type="radio" name="P1_Cau_16" value="B"> <b>B.</b> $\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)$</label><label><input type="radio" name="P1_Cau_16" value="C"> <b>C.</b> $\mathrm{P}(A\cap B)=0$</label><label><input type="radio" name="P1_Cau_16" value="D"> <b>D.</b> $\mathrm{P}(A\cup B)=\mathrm{P}(A\cap B)$</label></div><div class="solution-box" data-sol="9AW0Tj2FKyPB9/TMiF9TY6ghIa0DpI1T2d2AK6oA8FgD5l+oP3WFIpRqr85t3UpsqcqGX1QjsmLC7w6YJu7dK7OLtk/cO97sijOvc+986QKOYFVW/y+xf/Qki9KnC3C5a4+Zl61IIQObdmEgvF5CNrojcgdFvgC2l/zT10S62S7XgSqLDyGLp/9kGYgmNoQwqxgBekiC9AeQMrzjBeBe+X9Tf37VXtgYBDf4B3/x2P+n+WkczmTo9RWEF2V68Ve5/iY2AYyYcv09494R5VZe8J6Qo8jUtbCJ+vJ+nIn3eWLr9RKPFX43Bx0I9Tot1raTO+cBetXJjR16LNCtyCJrhOgrKiTDnP97Oi7Pq6fXTU6pyxTz4zheiCLBghT2aLT8riKikzeXyIn4hy0="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 17:</b> Cho $A$, $B$ là hai biến cố độc lập, biết $\mathrm{P}(B)=0{,}5$, $\mathrm{P}(A\cup B)=0{,}7$. Xác suất của biến cố $A$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_17" value="A"> <b>A.</b> $\mathrm{P}(A)=0{,}3$</label><label><input type="radio" name="P1_Cau_17" value="B"> <b>B.</b> $\mathrm{P}(A)=0{,}4$</label><label><input type="radio" name="P1_Cau_17" value="C"> <b>C.</b> $\mathrm{P}(A)=0{,}7$</label><label><input type="radio" name="P1_Cau_17" value="D"> <b>D.</b> $\mathrm{P}(A)=0{,}5$</label></div><div class="solution-box" data-sol="sGEbNYfE2lWbhN7bm5I5HPKcMw7MCVfXUSkJd4WZLKUeXvHtLaHxzlat1mQZmPs+5Qp5n16OqeDxblzyLn/fKokOWG5vJQyV/2wYiz45hOSW2xFyMFPQ096UbFeWQzXRz/l8fuDmDXwrOqRhl3Ero8nTDS5xj+moTDZATGNhJ8+xEFzVNvA8jm5NJhljQuDs89TVkcGRLFHWz5jrBjNIyjvUPEMDN96JUdqfh2NhVTZtnAEJk4lstjbglVtPwg7gaRUarZ5Z1kGyilDaQpwipPAiBGW70lHBzyahxfGwuxzJahl7INCZeGepsJrEO5fCG232a+G8WohoapH1X6ImAviCleslQhveY18Ha5z4JuMRBXWAp1rl+m88JWkpbzIkC/VHUNNdv9vVkmwHlYd0dp4I8hzcgwLqBFvQI4A6Gabq/eznHWynDsh6GGrI0sYJ07BHRHmO3IvqLQwTDd4pDjj8pjY9m7MQTdbvf7oqMSxCJaLoAC+a/Ukz8EgXtYYyauIex9ykVnnkcf3Sr3vyNK+bG3YP8WDZ3mX+/4BW7EqW09O3v+2PGw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 18:</b> Hai người độc lập nhau ném bóng vào rổ. Mỗi người ném vào rổ của mình một quả bóng. Biết rằng xác suất ném bóng trúng vào rổ của từng người tương ứng là $\dfrac{1}{5}$ và $\dfrac{2}{7}$. Gọi $A$ là biến cố: “Cả hai cùng ném bóng trúng vào rổ”. Khi đó, xác suất của biến cố $A$ là bao nhiêu?</div></div><div class="options"><label><input type="radio" name="P1_Cau_18" value="A"> <b>A.</b> $\mathrm{P}(A)=\dfrac{1}{25}$</label><label><input type="radio" name="P1_Cau_18" value="B"> <b>B.</b> $\mathrm{P}(A)=\dfrac{4}{49}$</label><label><input type="radio" name="P1_Cau_18" value="C"> <b>C.</b> $\mathrm{P}(A)=\dfrac{12}{35}$</label><label><input type="radio" name="P1_Cau_18" value="D"> <b>D.</b> $\mathrm{P}(A)=\dfrac{2}{35}$</label></div><div class="solution-box" data-sol="ASUJhH5SG9rrWPV7X8SkNnB0uDCDdnmxKvjOHOZgEYAwfzzXVNgLP74/+e0tJ3fTL37S095LRwQNAPeuvc6tNueqmyfbeXfmJQfp+fLF2jLjm1peM8YS1SFaHVdYMVsgjQIYGkuxyIFFNuEMsBp2FdDh6M/WiKoL4UlrElXJJ1S3lgdvDVaAbpNTHHVl0pBsGrTo1rhh9T8e8gVFLO1CfDUUbRmetFfrsD4TsgzmOoSg4lSCdnPumutwIQVXsU2ahVLaB3GDXwAGWtEODajwGdyh2vtClxWQ+C9XJG/0bbTFH8IpgbJ99oMiIehXB3zlTv3M1FtgVTBwpChsWwvfKvxNveCnW9OpRSTuMzTqeE11aXusHX9wyESFl4utRj/Naae3o7GGpHl6kL1FwltJAXq853lftxAt7VfViF+SxKRqnsbJtO+cVXXsYoNE4LEQatmg3O6ckjn1tQMHPw7agz1RJzDgY+yzmq8e0b3M3UKXpzkoAmlEdGqNT4NcitRfIpVH+xC0VAeTQ2N37P9Gt22TNgIa3CWUc9MdI2l3vIat11VRxtDU566SYPlmB4xgSUACw20oYyE6unMAmVE2xylWwk5E6+Eg5aOlZcLcBXlnDVZPGhgu9kw1vRIb1xrSk1aYOgg6hchKEJ/UvT1nacnrjcC/XlUT85T49R/2b5lCqa6cljEuzIZskbpTErMIT2ltvShJ9uLKkfMv3st2Gr3WBDuWRAwj5xTKXCb1pBwOoJcAk9AzKFlqG24Xjbr2C9vJRwe3CvU="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 19:</b> Trong phòng làm việc có hai máy tính hoạt động độc lập với nhau, khả năng hoạt động tốt trong ngày của hai máy này tương ứng là $0,75$ và $0,85$. Xác suất để cả hai máy hoạt động không tốt trong ngày là</div></div><div class="options"><label><input type="radio" name="P1_Cau_19" value="A"> <b>A.</b> $0,0675$</label><label><input type="radio" name="P1_Cau_19" value="B"> <b>B.</b> $0,0375$</label><label><input type="radio" name="P1_Cau_19" value="C"> <b>C.</b> $0,0575$</label><label><input type="radio" name="P1_Cau_19" value="D"> <b>D.</b> $0,0475$</label></div><div class="solution-box" data-sol="ugocGM3yt7AkSqluGgo9bF0O2A8/mNe6UyC1UnsewY85qvdkpubCKHFBrFKZctjZAystp48+NE37mizWCV6J+PZyj2U7v78nVPxhVo5eJLCxnXlGlSdk6wNhve40hnwWklV1onhNnND1B8EwkCoAwoxuwTh71Y3AUc2EKrF4tPdq28PG7PhI7vLHo9dmlw4eltM21PTaR+aqg6PsJTRoWD8SAF3mtKvQroVN/7cWfS3pIbJVFzM/nHQk7EIf9ZJAuADa+Ols755CLAhWSi+dDI8wnejMU+wibIpNJ0WyY6+rs7GSPvUv6cLwXWuH+a7ozWYF1dz7lMFT2B7+xdmHXbOipdSUxGogcUGFbGmYPd/CFJt/ucm50iEk0XsoD/yP8K9Z90Lyu46HIm1XeOYDk6jN7XArk2SsFPq2/nHG7jUSQz6CLmABwoyztlmQM4uKRV/EBBqBcTJ/wxYaxNODYn+MDd4340QYQFuKsR0hFL4Gs1iRyR63f+p77iWLjoWixIThsHCPWmHTDnkJWBqHL/Exh5oqNvmRWSRvVEsG5zfHk5GC1QcLrWEhgOv3DPau1+6mt6kFkXaHx0JMkRrMe3o2wc2qjI8qG3h5MhnsVxUecIypy1Yb2YLllgQ/b3PkSNkUnTMeaEWPFDx89sB71+gofsgWt+HJSw5VnolT5IVa0KRPNOedanOrwQSDTHV0v/5Z+NXKl9niXA/QUg1Gkx596xn4iEgRROGwy/OsD4cJ/8rYDhYRUHIA6rlAFHNzzUYaU8hE7ZLnQVtsQd7yn7G3lI2M9IwN7vXsIr3c0ZNt1MtXX6PfUVfU8UrVoR+jj0FrnGnjL/PJrWmq9eiS"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 20:</b> Ba xạ thủ ${{A}_{1}}$, ${{A}_{2}}$, ${{A}_{3}}$ độc lập với nhau cùng nổ súng bắn vào mục tiêu. Biết rằng xác suất bắn trúng mục tiêu của ${{A}_{1}}$, ${{A}_{2}}$, ${{A}_{3}}$ tương ứng là $0,7$; $0,6$ và $0,5$. Tính xác suất để có ít nhất một xạ thủ bắn trúng.</div></div><div class="options"><label><input type="radio" name="P1_Cau_20" value="A"> <b>A.</b> $0,45$</label><label><input type="radio" name="P1_Cau_20" value="B"> <b>B.</b> $0,21$</label><label><input type="radio" name="P1_Cau_20" value="C"> <b>C.</b> $0,94$</label><label><input type="radio" name="P1_Cau_20" value="D"> <b>D.</b> $0,75$</label></div><div class="solution-box" data-sol="okKlKzrRi9IFNiyltKAurOFT/oGL4rtcUx8mffoszkQAzeCXmgZf5F4jkN/qXzWJJrI8ES/WRDMmDgjQ1WyKrViVvJ4/VKxnYiSy4O0ilvAYNgIPcQJvsk0mQA7c0hlvcveKGjaTOWOz4CK9j4Sl68O3zwmtjnteUuMGtVpAanCoUkNq1YV6GrFexp5UQIKlKt+yd5Rxeot6vr7q4x52WgHBasGGgbHW7mLplNDmTus8HjUES0dkbvuMqrsK3lbHJS4BcOyXbRGPyeg6lGXgGHgsd+v3sTpaOa4Ty4cUdGIW8N1XGHid9P5aHFSVvZYfDofDofErVeyIvJLODhpwV9XGbMmNbeOWgzg2mami669kAryTqyh4wDsWld2xbkBQFXIcBNNxsDQxSDoW6uffMFmlYAWPw02do4YvfysqWf8+lUSKfW1s8r0mDO7PI5yUvhEvBEekaj0Ap2g8wMvwxQNy0RIrJidwO2AJaFUPfmo45XDf7JzzpUCT4TildbCeAw3w4ypkIYir7m8XQKE0JmOh91jufyIfvrUwv3S8gJVzjaTPng5c7DVX2xqO3beAqadBzkyGeQEDp6v8CMLOZ3cr0+smZ5m1QGV48pALbzxVrGW1siDQ81aJAt8xqJEYOP7PgJWCe2N1KoQIZz/PmWHonuFqM8PruT1LYotnwJN0etapUCoEVtYfsHcVXiFT3VwgvGo7yDjRkJcMdzEcD7P++oL3vDLpjT9pzKof6z+xATRQGHE4iOQQo1xfTTvaDgrScdDV+v1GsdElZIiPOB1evBq63vSIyCXmsaNTyrwYJrV1OBVHCjo2kS32i2cu2o4S1kw/tapshiY/n7P/SYeBe2zq7VqnEHGFVBZsqAyUr2xdhSXo8DqpYqNfTbybt14x8TT3Wq52z6nMZvsaJ2G9l6ulhIWv6GsbTZDzO3xFSX16ODcKdZkRjLbJyEy8JNiJ/Vx42kGLaUgeEtK+tfFi4UM6Y8SDD7MFZUAwK/U250MRpWQHCj/Bu6st0Ua4eleUIpdlXcXXxvj3gHUEoibgoHol4Rgk+iKr9U6lkCL2WJPmAx7ukbsOxVGlL6h1Nkn1Rf0fIn5gHGYBboL0oqoj8VgK+ic8+S0UFYf/r+F8BL49uSj88sMoeRgX+Bvd9O9koz0z5vXHdQCitWjIvBXpzsRdQ1jg4D0avyqomXm5vPV8+4+Pj/AlZYoBha4Jtw1Wmz5R+Keh/ZQ/SHJ2xj0d8gGFKKk7Tkr+5XgIOhWKWh0TSo6ZcRE1t+SIpVWosxVcVj+63mcOwlaXJuHz7g3czE5MDzOf2kH6fzfZsns="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 21:</b> Có hai hộp chứa các quả cầu. Hộp thứ nhất chứa $7$ quả cầu màu đỏ và $5$ quả cầu màu xanh; hộp thứ hai chứa $6$ quả cầu màu đỏ và $4$ quả cầu màu xanh. Lấy ngẫu nhiên từ mỗi hộp $1$ quả cầu. Xác suất sao cho hai quả cầu lấy ra cùng màu đỏ bằng</div></div><div class="options"><label><input type="radio" name="P1_Cau_21" value="A"> <b>A.</b> $\dfrac{7}{20}$</label><label><input type="radio" name="P1_Cau_21" value="B"> <b>B.</b> $\dfrac{1}{2}$</label><label><input type="radio" name="P1_Cau_21" value="C"> <b>C.</b> $\dfrac{3}{20}$</label><label><input type="radio" name="P1_Cau_21" value="D"> <b>D.</b> $\dfrac{2}{5}$</label></div><div class="solution-box" data-sol="1TGRLb8vIBdExK4WSknYFRCNrCBB/5K7IDQgqfJddNiO3Ef9Ovo6PfJkv7AZHyV15j2xjzW6y3uWWBFX3e9I4C2rrVWJKaqiP/7To8XPGAMCjZZrQNJrommFu72jMS9CMZXj53a/Z8pbKWHrsQRxnWXe8ikbBTBbUmM0zktObbSZQWClRHvs+q5bgVE635f5hzXM0IIDaCRvdTi6dSmwnKLgAwf24kDww5akBHkfgJek4MLrOJOkMnY+/i/YGysSMIUChKjP2oZf7Mi1snU2Yj36DhcRzZsd7RrFobq4qr/Qng/6orurA6lVYH7qvjoeGAV1xp6dtwgAmH84qFMm9+LLTndkNXmM6STs3fXdcdfR53pbIHLYyfZ47lPvBOkN7zgnDwI5vIAtvt1c0avbelEPMYpIXC2AeJIpRUMMvtinMKTGQolC7c0bTwroeOULbg=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 22:</b> Cho $A$ và $B$ là hai biến cố độc lập. Mệnh đề nào dưới đây đúng?</div></div><div class="options"><label><input type="radio" name="P1_Cau_22" value="A"> <b>A.</b> Hai biến cố $A$ và $\overline{B}$ không độc lập</label><label><input type="radio" name="P1_Cau_22" value="B"> <b>B.</b> Hai biến cố $\overline{A}$ và $\overline{B}$ không độc lập</label><label><input type="radio" name="P1_Cau_22" value="C"> <b>C.</b> Hai biến cố $\overline{A}$ và $B$ độc lập</label><label><input type="radio" name="P1_Cau_22" value="D"> <b>D.</b> Hai biến cố $A$ và $A \cup B$ độc lập</label></div><div class="solution-box" data-sol="hjecNd/0k/zcuYuz4tryVrJzbQVJpmohCnS33ZxPgJ2J2pjLqn9FxSebnagFgpA02FC8sHhuAnBzS4rVoj7oR3eECQ+T0t1zTNFrZtEWybOl++RH+ZvRvoPfG1kiUhtYgFPWPxlZZI+f6Xb1z5a3zA2TlmoRYFV09kGczfigq1801pNY1lbwDsWkeKWqIOzRXcBiKIrJjjKgFqKPr/FwCWQVPfeP90JUY+XZ8las3b1r2JkwLIaSyI9UF8JrEr4OSlH6aKagocUVTBtCJbNcKDdZHQs7yUa9flwFpYYYdhdQHPAxRKz+KDtVSG/Q"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<h3>PHẦN 2. Câu trắc nghiệm đúng sai</h3>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 23:</b> Một hộp đựng $100$ tấm thẻ cùng loại được đánh số từ $1$ đến $100$. Rút ngẫu nhiên một tấm thẻ và quan sát số ghi trên thẻ.<br> Gọi $A$ là biến cố “Số ghi trên thẻ chia hết cho $3$”,<br> $B$ là biến cố “Số ghi trên thẻ chia hết cho $5$”.</div></div><div class="options"><div class="table-responsive"><table class="tf-table"><tr><td><b>a.</b> $\mathrm{P}(A)=\dfrac{31}{100}$</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_23_a" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_23_a" value="Sai"> S</label></div></td></tr><tr><td><b>b.</b> $\mathrm{P}(A\cap B)=\dfrac{3}{50}$</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_23_b" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_23_b" value="Sai"> S</label></div></td></tr><tr><td><b>c.</b> $A$ và $B$ xung khắc</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_23_c" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_23_c" value="Sai"> S</label></div></td></tr><tr><td><b>d.</b> $\mathrm{P}(A\cup B)=\dfrac{47}{100}$</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_23_d" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_23_d" value="Sai"> S</label></div></td></tr></table></div></div><div class="solution-box" data-sol="us4qdKdKUxCmqupfh9+Ley9Vv+laz5KZyV7uqdlAMVjgK18ipwSs7US8YPQWQwQhso0wJLVBna4qgKQw0UKV1XeG03bHuCg2eGOONSS7h9+OYqBvVspi4Le9crdbLNlY5TZprC76U4owEwfmw+2fp5L2rFscIOk+SiwVGJPLCHU1hYS1iDOSwNlK4219q0JpxrByjZ/9BZAUF/9LZ6XGPCAMNRpAkrKW/IZkn8o/JCl42926hz3gnRYQMrVwUQ9BDuf69lJtEnWEiaybx01rW1YgaF/t7/htm0YNFp3YOvTb7vWjmN+QcWqK0T17ngoE6zBPYAqHviENApnolQUQG8qkm1gPVKQvB44XwxYPrMw4d5puTQMrKB9bq9mqy5S8CA4Ci6AVo8X67aTnsEmwjcybcHS4Hck3FZh0cgBP1eP4XfeLBDi38+IkduZ+Z6F7wRGsGWSu7iEbh2NkZ8WbROQ5q6LBBi3ZTRC8Agsp5bf5DgEAO3nIiOUQvLT2R/4PsQC+fSC6tEQoFl9w6Ao9xpBxTQDEGn0yy2rKKpbvzDCXIoPsHUHYjez/KPN65QDe81qvmuo18QFQw+XOPATeXAxUh/+P97llcv6WrrmSO850+ZRMxZafvP5zS7C5kwHmlr1H5hkrng6+6H0dmRziwTnI8Lvm3PuNq4PuyM2x6uaRCz7BgaDwWDQKH41U+RoBYrbTP2tgKFPT43i81ronX+CPhP5XK3NQja94uyFN4fiSSasRZpxv3g+CdMQSETzEFsaReHVvGeNW8WxBk8Rz64dQUqyohBBOyOSWd45GNYiouIsHDJnipdBf9ZOmJ0Y6vN1ryhf6Z1Yny7A68XnJ4NR1Kt0majUGAUq9vwKjxdS2wh444C6vgChy/JTwSttKA5FeMU28YEvarzB7JI81CO9SyIoE9D5/AvBZ6wTecBAOqr1M4uZVNDW7+P/ImnTKaEH8ikXX+3iMB4G2AJo1jh1Dkbritnq+L5RZtODMQalHdOCWhT9A3jIIKP0nlTuPwJaisgORuMSM5UhR2fycO8FdRzUYiYp13B7RbQpBxuq3STMtcckDO0ZdTLA1UQiRotT1m3OEhkmwAjnvFvho3b9spHMNcEeKEfQZX5p2gioZy9ZqnLqM/fScC9jZThrpkzUWBxCLelfgcooibzL64yY+/dByh5XNHbsQpMzT0ia95JZH5//BHjAZwDhnasbIJCSlF5R4jsLGhs1AvJjMhAMwhagUicATGVCm"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 24:</b> Một hộp đựng $25$ tấm thẻ được đánh số từ $1$ đến $25$, hai tấm thẻ khác nhau đánh hai số khác nhau. Lấy ngẫu nhiên một tấm thẻ từ hộp, gọi $A$ là biến cố “Số ghi trên thẻ chia hết cho $3$”, $B$ là biến cố “Số ghi trên thẻ chia hết cho $10$”.</div></div><div class="options"><div class="table-responsive"><table class="tf-table"><tr><td><b>a.</b> $\mathrm{P}(A)=\dfrac{8}{25}$</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_24_a" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_24_a" value="Sai"> S</label></div></td></tr><tr><td><b>b.</b> $\mathrm{P}(B)=\dfrac{3}{25}$</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_24_b" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_24_b" value="Sai"> S</label></div></td></tr><tr><td><b>c.</b> $A$ và $B$ xung khắc</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_24_c" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_24_c" value="Sai"> S</label></div></td></tr><tr><td><b>d.</b> $\mathrm{P}(A \cup B)=\dfrac{2}{5}$</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_24_d" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_24_d" value="Sai"> S</label></div></td></tr></table></div></div><div class="solution-box" data-sol="U61hZF6GTg9CK7Ajz/LWXOM+AM1kDH5wpx9cbv8046GH2ovUlksw7F/4bGIyl3/Dqej0IikKKyRYq1Xb+xv8A+49VAVAdUeQ/XstUdykMdJyE2igVskDSdYS43l+uBhQc05TJ3vx6cPWarXvi60dJN7NfDBe83k242yZNfsWGSKmj5H/bfVs31La1HPmjvehM4aw6+USlW1UduTeSVH4l0TfO89seKUMfxWDTH8ns+Eg2PhXJML3lYiOwWOS324IK7J9ho0LI1Y9iZIPikf27AxyvY/1+4fJesOwF1jqaF5xV1evHuvN8ML1sHNGGpM0gzfaj0S2kVZ1CVIFDAI0WIf8jij+H+MX1wyX7a87e/AFEiZH7SRL/WAJrYteEhY1NxMzMX43jM74PzIJmziglcgudYxyeWiV67PNh8cTBn0iT9Zs+AIhf7sAL9jKuXZoeeJFDU5bl50Duq/s/KPFG/MXMyOgXEHPcWeaowMG+KLlKALYmSBh7U2kSuG7CduGzoaYwfGPGJI5iGRWsB9B2Y0cPzOLG6uxiNG+jDPAC/kUyTGswr7Z03XTnkVyA6/wscqa4ZkV+ySxGExz/uNMRNpu5rV3A4rYs3M0al2p9qGOYD7hLKk2/ktqJeT66zQsFJFK3UFM6qFsPBqGQJXI2Loolz5xKx2JJOJJEE785geDROyAjWA0esc07L3I2oPNyIMHUGIe+NsHo70Oo6Asw/5sdsMgiopmrsOvN75Y421iqVu6q+E1IalDLogN+EMdntaIHabf4KnMypN/RwJ3NK1iMTwTWMz+RqfG56Sn3NavAcbDEsv3Xtqu+V3ymCCfa0lMuu3bXJ9LSrJjLoa5B28wHTlxEtxvySg7NicgMBdOrBKJl3XICfxzaW4sDWYK/7Wt0VlLYySYv1ii9mXlegV36gHCtwVj0gGgfbMjG6BJNgCHoc2yK+LqaQjgo+sx6X3g28MG0ShCDTHFW60bifarhDAcykJ0SoWoFRf8s26s3VHuEYEe8nY2Pe3hSzsgGqOGl4r1QjqB0TUlv50Uv8tgk2cudP6kGANqzio74Ky9QGmXen2LPFtzDpau33spM19zvPL8Pi9Vgvks+SwtEUIy0GLuYTI6RsQIg3FiXS3+5K5ld6uY1oUB9lQAFxm2lGfAcXRq6Qm+y8jiW4gLT+YlEWoTgcyC7RNwENb87VC6oV9MYCsH04VzAzTOlRr17C9711dVUJB7wGG43pmz3UhP2dYNZJEaYgznKNVkHvr/N4D1RuoCdZ6r6zDfvkTRRPlowBBxfUOX8Ip6fXc1JWtJ5Bh7BBQlY7JU67j6rwZ6VN+Rw62SGiDkP8mVgkUp5ttkn+cY2IyDb2nZjlgvH6SpzzaZe4jkbyU8RmLPmIwLusDLK58sBA7cAxS9PEUoFu5Sc7mQ/O1GxazME3Q483GWV7hHkEgNmcAtrSY81wKiSOR5H4ineWOxyrQTza5sU0wJxJAtUC/wo+USuqgyGihQiMKrLyTXDQTM0KSjLAk0KjzUNU0zMQMWOqjaZG1o2jSlIS9FtwT/OZbGpH/sAprNAizXOfzmSDbEYcJQFRL4Lqp8QaX4j39N8M4zuP06Qeh+kcNy/d6C/ZAW6PPo36IAiGCZs8orgbJrYd2N5VoRQ8CghjTO1G3fBTdFKM6gAhElQsQDia1zFwd+VzjiqEAOkNa7SmY3a6G3owZtvK3XHTo96JVsybpRGkquLuOLG3J1Ki2vUCkaBcM/pCAihH0V"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 25:</b> Gieo một con xúc xắc cân đối, đồng chất liên tiếp hai lần. Xét các biến cố sau: <ul><li>$A$: “Số chấm xuất hiện trong hai lần gieo đều là số chẵn”;</li><li>$B$: “Số chấm xuất hiện trong hai lần gieo gồm một số chẵn và một số lẻ”;</li><li>$C$: “Tích số chấm xuất hiện trong hai lần gieo là số chẵn”.</li></ul></div></div><div class="options"><div class="table-responsive"><table class="tf-table"><tr><td><b>a.</b> Biến cố $C$ là hợp của hai biến cố $A$ và $B$</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_25_a" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_25_a" value="Sai"> S</label></div></td></tr><tr><td><b>b.</b> $\mathrm{P}(C)=\mathrm{P}(A)+\mathrm{P}(B)$</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_25_b" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_25_b" value="Sai"> S</label></div></td></tr><tr><td><b>c.</b> Xác suất của biến cố $A$ là $\dfrac{1}{6}$</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_25_c" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_25_c" value="Sai"> S</label></div></td></tr><tr><td><b>d.</b> $\mathrm{P}(AB)=0$</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_25_d" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_25_d" value="Sai"> S</label></div></td></tr></table></div></div><div class="solution-box" data-sol="1jI7DoRmyy7BW2R+XzQgarOcMMzwdazNzoj+LeV10/P5JdoDRhnKjvCyC08yvTV/ScTq8HdN5REW9PE9qojewJdpUlH7zzooWfCJffJl4QOAv7CV3afVetshQW2G3sCoHq1bE5NXPENZghCznMMERxYw6BgzDyV8MOiarRmMJGdCxXc+5zA8TKvT3zQ3X4sL06LNcIH8KSIhOLbQqp+zXdoYatjhdiakfjr3LJmRUGcmqihFklOooS97jJOUCBRixUCDcFmyQslhKYQt0UHos/0i13fxDpJCnhMzli3r0VSyMtC5KEe7BzaVDQ3skfFcP/4OnUQ0vGLzBQm4yEARWgq6qn6wcOULx3N1uwQ2jskUXl+HHrDlXM8qSlp4zypiFDjo3w3foC3RXYqoGsQPWbgYwJ72NpqcznjvHzHqTsvQj/bn8AhRErNV3lnWPhjGV0WPwol00bdY4ijKT2AR7SUK2Rs0mq6ZkKVut3ZDkzzjo4QZU19QUesktbFJTCL8hulFqMdW0ei4G6VVE08r4R4//OXna49jZTLz6cwtRo7a7d8kEp2jFR8UFuvNB+Ku6Fy5epsXSvBgLMgl+JtEgfYzLa6FhxMB3ITjCFK5QN5wLoLUMEe2l9Atkyd98xHH0QcP0RTZeuERgWGR24vLFN8WUD6tkiLnhbEUVd1Mt7Rq4yX/Ocq38AkiH9lXbefEW69kcROQwyrqfBJghTj9556j5CDReGtoS5k2+EEqvFakzChzwx1W8WSBTOZckG3hzItAkjPDLn7h2j+gDAtvRH3NX0bHZ255SWcXjfkazx444q4utMN2wPVyR0smQ89bxs56EZzobOL5lNR9RMuJjnOkOJ2EHc7xNf5dNGZisIUbUt7oxueiIqUYyYaomKIPcoAqQzDlp0gc6588ZaHDoslWrLJiSdFkwDKY/H8wVQCEIBBIjGsQZvyhDWMCyn9A5RMx3Wk5o63IXDAXPGn7/WYYC/MpUz6dL/XtLiU/mpZs"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 26:</b> Một hộp chứa $21$ tấm thẻ cùng loại được đánh số từ $1$ đến $21$. Chọn ra ngẫu nhiên $1$ thẻ từ hộp. Gọi $A$ là biến cố “Số ghi trên thẻ được chọn chia hết cho $2$”, $B$ là biến cố “Số ghi trên thẻ được chọn chia hết cho $3$”.</div></div><div class="options"><div class="table-responsive"><table class="tf-table"><tr><td><b>a.</b> $\mathrm{P}(A)=\dfrac{10}{21}$ và $\mathrm{P}(B)=\dfrac{1}{3}$</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_26_a" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_26_a" value="Sai"> S</label></div></td></tr><tr><td><b>b.</b> Hai biến cố $A$ và $B$ xung khắc</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_26_b" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_26_b" value="Sai"> S</label></div></td></tr><tr><td><b>c.</b> $\mathrm{P}(AB)=\dfrac{1}{7}$</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_26_c" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_26_c" value="Sai"> S</label></div></td></tr><tr><td><b>d.</b> Hai biến cố $A$ và $B$ không độc lập</td><td style="width: 120px;"><div class="tf-radio-group"><label><input type="radio" name="P2_Cau_26_d" value="Đúng"> Đ</label><label><input type="radio" name="P2_Cau_26_d" value="Sai"> S</label></div></td></tr></table></div></div><div class="solution-box" data-sol="Bg/Z4ha9yGX3pjEQ4ZA3psaiwXzWHg81cWDbUE1mm07UL6TvupPe7HaHAToop5S53PXQG+28L78jpK3U7+8uQrKQuy1IiR1RLO4DUgEAAYF8kqx1ELrwm1g94kG+N6GY4QRzocxDjr/c8k9Ux8V3u0AAjHPezZBTS3NtmL2T63OLTH69ourdh+Nz0BQl/CSdi2aUkT3uoGbvo1gaqYsJIAidbT0x5jm0JY9rr9Vn/VVI5r9nWxvbAae3jlfFGzWoCHRvLolo3ZqYl7JHFru6K6wdCWCCha9TYM9x2oiiHYUuvTUKrxkdRxQvwOTTQe8mCA7gtD8GhOyBGViFRfk6ruCqXKjPd3BcMnasO9ZFWy5XkbbeTw2jTjIWUwoDKKvps4qrgsGcJlMDwMj6Am2f4nL68BGUejJPB0ZDVfR9wyjXNmh4ncHN/a35mdTbIg4Ge7g5TmfIgbuiWp4uTCPcHKq7Axm2blGvoKTJxGMGbqRlUEZi80zgALZ6VpYZUjyyqZJtyibcejQU2+qKYUvzhpWPtcnOd4GqS8hBcxuzvrC9mXRFmEvZujUVMYKno7RKZuRRHkuhXTdE4EvKbafjdLhXIAIwGKe5ybttyaah8lG2YdMyQkpbM6WimxO+hHseyVgjJu5QfA/AyzWydnRDyZWHkd+aPg0WX4PS1+WdxKJhHnflyoiIIIateoe358L3bcDOS+auivRYicxwNqQxx5YeB9/GoQFq9h+Qm1BW1xrepiBvCVrb29Frn7xnLVOPlO4NrgqPLJmVxjUIf4y01HkDsHN0xY/Q+STVmX/v+5DNvGR36tLBcNNb2iHkqS6/Po/160M150Jv866KXRt8ZjmOy2+aW0Vol+WQNGiCkWLxbUEVVGgjCVsyCoqyZR9/qtr0+N9cRGFS33Ux5PgGRZjIC5l6W7mpn7p000HL4Mfk6dsqk85UjSHotXJMOG0qLZmBYExzyk4Er2BxRPQYK8GE0+7TJCEgupZ6VWIMimb/JF6hgF78CQcbUtRinJyRfX6cYfRPIvi67Tal+ww0d3VAw1pXvPEjgvCJ/uoIi9+FMSh84DrWP+YKN/eMp9MTvW0rHvoo3aoYUyGNdIKGSj3/j6UxhQdO76PlD0lWoHOQeCh5ARotB8C9LlWmF5uFiwCjzKBicV9L+QpnM+gEJfLkeErQn+gHSQltFvzNDvxmVsTdyM7JTO/uBH9GQurWs+GCY47ChHoz0OmSuA1ifIPVheMb/bdXePD9uNbOa1jZxZdaDOv+2N77KlV/aFUPSOmkv8GnH7p/c/V5MTzvTarPmTjFTEDrplf94e35TZSYR/8E4v+ZFDb101hyPEvFlsrhDc1u//sTGVC0GHIu0OfitOnyblRV3eQczKLR/p0DP3yfktB4Mp5Rqkln47xQWI2EAxKW38+gHgTlqTETA6iK1hu//8//qHDqNBKiMnsXWa1KhY8+HdH8cHs29jThcq6xJuULag=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<h3>PHẦN 3. Câu trắc nghiệm trả lời ngắn</h3>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 27:</b> Phỏng vấn về sở thích của $50$ học sinh lớp 11A về các môn thể thao yêu thích thu được kết quả có $25$ thích môn cầu lông, $20$ thích môn bóng đá và $13$ không thích cả hai môn đó. Chọn ngẫu nhiên một học sinh 11A. Tính xác suất để học sinh được chọn thích cả hai môn thể thao trong hai môn trên.</div></div><div class="options"><div class="short-ans-group"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_27_1" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_27_2')" onkeydown="movePrev(event, this, null)"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_27_2" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_27_3')" onkeydown="movePrev(event, this, 'P3_Cau_27_1')"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_27_3" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_27_4')" onkeydown="movePrev(event, this, 'P3_Cau_27_2')"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_27_4" oninput="this.value=this.value.replace('.', ','); moveNext(this, null)" onkeydown="movePrev(event, this, 'P3_Cau_27_3')"></div></div><div class="solution-box" data-sol="ARUvkNBnS1wUgEG4c86KE8MyYwyOzZGbjFLAQ+2f2AGIg13UmJ7X41FSEu7sskZ2Pv6UP62U8Jfx9uEnl+qEbAvHoAt4ZbterHazLMSRHVM/OXw+HRnRz3yb4q/QsIGYtFtxfU1oDxFJYARyXdGbsIGsfXPIo1atbCwF7EflLXNoEzffdaD3Ty+nA9A4BL0KEmttBBBIUoqwotsGNNbsHFUUOH3ltgoVAshxDoTlhDUN71g7yy35JVpkyUPcGS1r3pgCuNzKRIVS22WHdnrUHDXix8syPd2unOCN/rgNKLXPFnFBYUNDtLJh0dUk3KtYU1QQwT3OzcMbLFbL8vJPaxOaMWxuUtPLfOEHtSa/ciKGPqT37SLRoT3YmVFAdOdjVgMqV+rN6htGv+h4mixzpahOp7bnDIylvt380uhENehAauSEQvlhG7eCGDSYr1sOBFBSnB1NoR2rMSnLrYBBDHTmg+tedlZoNW4RjavhU0ifMjgFYMwJwDy5y1v90BxNsUnbia89qUFPcfltrre/g6kgALHtX0MWahp4efiJTWHnufakEdqmgfsO56RxexGCN/iuwvWu8jxu7Y0RkmJkhA7UbEZPxC5UYzS+9OuTpl+0D+SEd1GU3kKWnatiIJV32zeM7GJXVWyTtiGxA+X9zPf4HWmcIVFI2yoX2m0OsWFkMtF85jltmAOOBJwxXY/EKTzccUGGxUQFW4Ij9M2ciGiRb4X7VmvQc3eehvCoWPqQtWlCn2nXhnA9NBVF9mjBMbcnuIc7czKyQxPLyVnF8BEZPlHG93HG7Hmjcd8="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 28:</b> Kết quả học tập của $500$ học sinh khối $11$ trường THPT Phạm Phú Thứ học kì I năm học $2024-2025$, trong đó có $82$ học sinh đạt điểm giỏi môn Toán; $76$ học sinh đạt điểm giỏi môn Văn và $35$ học sinh đạt điểm giỏi môn cả $2$ môn Toán, Văn. <i>(dữ liệu từ CSDL ngành giáo dục, trường THPT Phạm Phú Thứ, Đà Nẵng)</i><br> Chọn ngẫu nhiên một trong số $500$ học sinh nói trên. Tính xác suất để chọn được học sinh đạt điểm giỏi ít nhất Toán hoặc Văn <i>(làm tròn kết quả đến hàng phần trăm)</i>.</div></div><div class="options"><div class="short-ans-group"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_28_1" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_28_2')" onkeydown="movePrev(event, this, null)"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_28_2" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_28_3')" onkeydown="movePrev(event, this, 'P3_Cau_28_1')"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_28_3" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_28_4')" onkeydown="movePrev(event, this, 'P3_Cau_28_2')"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_28_4" oninput="this.value=this.value.replace('.', ','); moveNext(this, null)" onkeydown="movePrev(event, this, 'P3_Cau_28_3')"></div></div><div class="solution-box" data-sol="5/GUaZMdxVr/TsR+RCizwSt7SRkSSvkLDgCGeBxOmGLLC9+Yya6kgSLNvqU/2Nv9Vbk1qqQpLU8HYFmnchoQ3qyfd+xQvpk0oIPIkWY3UhNpCtzBYntwgIzYN29cHJgPT7PVrmIT1inaopl3EUK3vXPYUxuqLwmwoQxP5XWKPAyzEhUX7Emxqx/lVAYUgt8BdJlkvT60Kqe7RllOjtreFStIl/HVUKiP4y5UKWmq4CywNUITYmGpaufCtIXp8cJLxEyBI13c3pcN7+mRI5O9BHDPVukpXdBmX0khRHRlnuOC2cNruC5NnFEmorRDuVZ4lTIe7NahUtDy0lFM1bFETxA+eMlvEdPdRdlJ4bJeDNRqNw+EXl+Cvs8FkoBpBb28GwN7z5K6B23i3jeDmdOdpeBHixMXtkfrCsunn4bAFbFhOKnMxge6VqTC1qpJycB5Im0DmT4XEaUyNQAv92U0bBS12gEMqS27QG2lDKuEzYM2w4i8QLvzJ74kqftA4heZEgOmr290EoIWWhYG5e+WjuaOGbAkGCZD8OBeOUi5Prmmn8j7y4szdxLG56YN2MFkWQnKbpB4l/FLiRge1jD/yh7Nex5Rb8cysrgFWQPmTtavf1Iwc7hckRn7OBZueTxnv4N1EuNmoERgPqjOdBTuuqImaqVQa+7G1jde6/aiD+NW/5+5nBm3rNhx/Y79Hx0UyPchKMTys+qk/nlhVkXLLIDFRKc2ag741ajrnTZV/CFGNzKL6vXjYGQosWhDddYgnSx8Hv8iKDPVBNXPf8ZIYg=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 29:</b> Một hộp đựng $20$ tấm thể được đánh số từ $1$ đến $20$, hai tấm thẻ khác nhau đánh hai số khác nhau. Rút ngẫu nhiên một tấm thẻ, tính xác suất để rút được thẻ mang số chia hết cho $3$ hoặc $4$ (kết quả viết dưới dạng số thập phân).</div></div><div class="options"><div class="short-ans-group"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_29_1" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_29_2')" onkeydown="movePrev(event, this, null)"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_29_2" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_29_3')" onkeydown="movePrev(event, this, 'P3_Cau_29_1')"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_29_3" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_29_4')" onkeydown="movePrev(event, this, 'P3_Cau_29_2')"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_29_4" oninput="this.value=this.value.replace('.', ','); moveNext(this, null)" onkeydown="movePrev(event, this, 'P3_Cau_29_3')"></div></div><div class="solution-box" data-sol="fKbt44tJdDpRkT26lzzJiydbVeN/axxJdCRRLXEPwKl4mmTgboMGec7yMmFdy7PP9dVErEZ9N9fahLJQRjYNKEByQVU8N21icFMt5e9SKDhBeO7+Xq7S2smhQT7uk6tsX5FWNuMznf86EVU/D9/VDlM0wvR3cZSZr4PeA71TxUxk2EeENFiiY82kQ5TmV/WT3OAoHPeEFFH501QHwpnnTM2cUrF8t48wbGTR6+ElsqEJ8J0mGXoXZv9lTndOqxy2KmATcmGO6D5x7JdAATfKz2+w3Scq84bGPnA5bwnCSXLiMXQZvAUq5jJwGgm09bZ7SURK8g/nmlo73W6puZbWvrU97pSDDowH0bYm69hirER9vOuWeZtJpdhEFwlTEKFgjVo92fZNfecdVjCqRqAn5WDJrVV1tWnHaS025GWzkfDnaXdWS8mnzETeWm9uKDQBkOIVUMfuvAEVyTXWm3AYdd9AZ0jjG4d8SGzvKiaxz+lGxcNYJl7sRufgynBkNKDnoEXZ4JYl9qoHZOKSfSypTYpQbasqUjVgEPGW0E1UZzvVypNpfyE5D+GijTi/O2ARNcSbHvgXxBRraYF8rXj2BxybAR7faPIGRNti/Pibbgqi81z6PWIKPMzzX83ar2J+HCLxI5e3J1Mhm8x+LGlDxgO5JbK5CO6cLKL0nHrDjHc56WUTdp+jZI6PblJY4kXdq1coHgJclF2bboUYzjS9HXk0zkCMEr7WbO44Wm51e5bJag758vJCmvekxyNDkRthTSZSTe+yeJ+FxoIM8E0MFWc9YKGFgSQMqPY2GTDDcVZxbmTOxAYpNTEumEMxZioZqPLXKJLLBEntOZw40T6ZT9+wWRJF+JGfTDSJJYIlV5xLxmZQQjfns/Y+fYxusKuRztyvTfCulZAt8Khzy5L9WOQdCfWoTOXmn8TTldNkNeAyxGcZOmUr4wDTdRyiXCbxjw7KA/gp9IZZ/TFfF23G/HOPI/SqWmO4ywhfAamH+TdUuJz4/7fhqu+K9HxtxFi+xW4SWC1JIXliFhJXPgVRhQyNcadJXxfCjt0GwQrEx2+KFoqh6PxxN+vLYB3w3e+RqBz6/Wc/35qMP2CbY87RhjD2u6W3x+R5/R8/i17ugJ7HF2pIb3tS7wvZrNwfng6VX2FlnEAlHOVMpiy28mQJxbbFBxb+A/UA+B2OHixZr+OY6BOfGw44sNN479UwvpLlzx48k9vEd7u+b4jlP7ok58D1+fIIgNOtT4xm95BvPXyNxsm7"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 30:</b> Gieo ngẫu nhiên $3$ con xúc xắc cân đối và đồng chất. Tính xác suất của biên cố $A\colon$ “Tích số chấm xuất hiện trên mỗi con xúc xắc chia hết cho $15$”.</div></div><div class="options"><div class="short-ans-group"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_30_1" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_30_2')" onkeydown="movePrev(event, this, null)"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_30_2" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_30_3')" onkeydown="movePrev(event, this, 'P3_Cau_30_1')"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_30_3" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_30_4')" onkeydown="movePrev(event, this, 'P3_Cau_30_2')"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_30_4" oninput="this.value=this.value.replace('.', ','); moveNext(this, null)" onkeydown="movePrev(event, this, 'P3_Cau_30_3')"></div></div><div class="solution-box" data-sol="u5wweIvOC1QINvEYjzHn1Zb8Q51rYU40hzvLebjKqPH3GZ/9dn4Q+eqvPaje1PBjpk5oTHvsXf+eQ1EzG801OOB2+xvVJg2bXVlj7xJeHBTIpdnZlcs4QdX2kRe7+s3Nl05resC5zqweVDRcB/s47FGnY1TMf99HQoxWtjw/9r2xfA0V5ZKuoI9OV9d1cwWxVAiaz6fnae0klzPSmlEUNORc6jMA/9qccgFDrj200o/JiZLbq74vE6w9SQFQZNUaJupOjLTB+lX6tvzU71snnrtF3w3RDnOx0xkLVCP2Ty2YwLZ4UobJpQr+kM8t85Jn1tFBnE69O2zZ+u4Fq1MQiZJBZkPAlGYC7JTZq+GCn2frh2bMjdT5IJ6sXF8fxtghwGfWCagulmvykmgJ5kP+4w9Yb7Wc7e5s1jk6P9IaT4lZ+eqZIM8bjaGcggCw3V/8VHtqAuo7Hss5nU1wfRMf4Tv8FrU6HDjeKSXGWqQyhYNYoJqQyeK9dcMsCaS5u0ngKWlKK7arVoOTawc8f5sgOUrosTsUl3LVjVzHfoPvPI41j9jdieGuJptDN+HBRZyZhq7aQQHkyuL5NdQgoCcMIp7HvFJ4WbB7cdAVcJcRbls5NP4gaQXleAlFcvHbAe8QQhHP/8wjKall5SEVt8bcjos6LXPawaeDzSmEqvDQEWQX+aN+BwiFXXahaDme1YyM53kb61+xzcQBi2LjDg5miJ8KXy+iQ4LkpD6YeUECM39Tdg8uxiF7JAiAAH+BrqJhZXzkRCPJEgmVxnu52pv+5IzTN7MDQo79nkY8MXkNvuqbKF6Ilkubhzp5IKHf5wL72ZExR0Cq0gaooMSYJvelfRvbarY852oCyFZ7ayeELYgV3GHWlTpjQFe17mql+YCGDSLld9QSL7lNq6o458DvrWXPyQccrR7K7DllKVpA3TkYxWCK0a25wNpCnaq2Ch1CekOLhm2BmPY63RIHKFU257FnN4orUb3DHIXE2NUJ2sovmGGHVEXcB716j/DEw/m2eK4J0s2FKT7+bofSY1vcI90Oass9khQdX5GXyECDaMRXIVVGJylHmx1ib0pCY/PIFWxJ9Ls1mdguydEMSBs9o5sZP9ECMcZPg+32C/c+/JIOCHbfn04KjHGzbMSQOEVi0SF7Gc7tXGTpDIH56aXhJbS7z/eu7FSLxl6nn2dRJp5Pvlhtj7USxcELSxvU2lDaV1+JxpcWPNcp95mG1J+05q8uvysxY5Z8MQY35rsZOlaqTDbnbpffjDU="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 31:</b> Hai vận động viên bắn súng $A$ và $B$ mỗi người bắn một viên đạn vào tấm bia một cách độc lập. Xác suất bắn trúng của vận động viên $A$ là $0{,}75$ và của vận động viên $B$ là $0{,}8$. Tính xác suất để có ít nhất một người bắn trúng.</div></div><div class="options"><div class="short-ans-group"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_31_1" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_31_2')" onkeydown="movePrev(event, this, null)"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_31_2" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_31_3')" onkeydown="movePrev(event, this, 'P3_Cau_31_1')"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_31_3" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_31_4')" onkeydown="movePrev(event, this, 'P3_Cau_31_2')"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_31_4" oninput="this.value=this.value.replace('.', ','); moveNext(this, null)" onkeydown="movePrev(event, this, 'P3_Cau_31_3')"></div></div><div class="solution-box" data-sol="HIu1mnmcqMy7zirmqWoOU1kHJl+5EuswYwrmL3rTbaHCPBU906FEmai/MiigRTp8/+kjqkHtcM0vu2QumZjx1OVKI0mMY0yaI4c6Uv7dkKV5S4jqu3ALnUFMBaAo5KrgL4HD4ZoD0p9hr5UbiQ3WEhuJAsHaLAIvy4z+GEN7Wo+aFmH7dR4PdeoCaopL60JFlxSqeTR3QU7oOnoaH4rvoHKokTG/UfGBPLLR0p1CAvdhDvEvYxPVtw815KmewsjQ2P2FaGzKJZN8i7k5Q3KK5lZLFcFnikciVmbebQ2EFcbyoTqP3kXyE41sCuHan9vMFaYXHb7RYJG+LtjSG3FqDz2NTLVj5ocUQ1P0DxziHBYK6H8TMPghiobA+HYp8cc0Okj2fFJqpAmjAm5OczhESglEr8rNs+GJMHXj3PPTze/2Zxja1nTCqoEh5loWbXfZLA+l3tJeIEs5V7Ghj0QYpYy6cw/AWP8MDJiya/HewYQ1gYQsf02AlKebUUK56itt4h9WdTDaH2qh9THkTPKVXlIkaWhFtqy4zZdhmeCMbo6slrBaIJaCbs63iC4A3LEUu82dnBpljxY43eSJOwttw9HyEfBwNi6GPt4O9TWCCxaIOg5hFDkvLhEnjIvyLV7CnspxE1AY89w7M09e7fGUtyCMn1AMyVskm1L709Y50QehT/NkfU5ds/r4ypUWA2CTg3XdLqedHTnRrgGa3dGPeQVxoLNNfnG9xvUaXJxK471JjkARGfqhUfISiDoWGuTqfbbtfj8cZoSjDy85/9XU9rz6L5GJlCPbnzTuBKnulIx7b4HoPAHvF/WDm8n/ige3rXcJML4WUiYqobOn+Cv/EThntK33f623QTJw6t7TaazMfUYdpCVgWvjOwiULPQQKDI17kyRF/bZ+aWZgrXnJL8IkW/rGB6iU8HcAHU+f6/iDhBtBDUuanhUifLmfmSol"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 32:</b> Một nhóm $35$ học sinh đi cắm trại, trong đó có $23$ học sinh đem theo bánh ngọt, $30$ học sinh đem theo nước uống và $20$ học sinh đem theo cả bánh ngọt lẫn nước uống. Chọn ngẫu nhiên một học sinh trong nhóm đó. Tính xác suất để học sinh đó không đem theo cả bánh ngọt và nước uống. (<i>Kết quả làm tròn đến hàng phần trăm</i>).</div></div><div class="options"><div class="short-ans-group"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_32_1" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_32_2')" onkeydown="movePrev(event, this, null)"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_32_2" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_32_3')" onkeydown="movePrev(event, this, 'P3_Cau_32_1')"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_32_3" oninput="this.value=this.value.replace('.', ','); moveNext(this, 'P3_Cau_32_4')" onkeydown="movePrev(event, this, 'P3_Cau_32_2')"><input type="text" class="short-ans-box" maxlength="1" id="P3_Cau_32_4" oninput="this.value=this.value.replace('.', ','); moveNext(this, null)" onkeydown="movePrev(event, this, 'P3_Cau_32_3')"></div></div><div class="solution-box" data-sol="HiqYZ351Zl95YvBiYKwIdNhscQB2qO5A61t0BQOOkW1yt55pcstk/VqDYywFwm0ICmUhtjH8KpJzgJgWnfadz7rX2mBZNb6MT4ktA8ommDdTNOngGWSEGcbox3cmfTGCuDLYUVmowabTe7Ur0Zix8EK7v18xoCp+bkmQlOgp76/hiuTxgTojsHXmqHcVmzuhpIPppz0dh4oKVoVhYFvGfdqZcxQBAissb+j3apN/bHoRjfnNdOGG5tBwju7CXakhCu26VBBHUMdwhzW/iUSN8Uy+sOdhYUbDh7TEziYgEWy5l7ZbSNhE1cjLGZ08eeGmKx9drbOYhbl70Hbw7SKwLEh2T1wvSFS5wZmX+O2VCDtW+KFHvk7gh3pc7nTyDjclvv3hK/SWppejxt00fpZceiEidIYAsy6ViQN3/hhQ1I7zx/FQCcubM8HDzmYpKv3p/Tytq6yWNJ3/jYtOtXirNVyDOipxkrNB09iEeC9TksuRyvm7Z2wb4kkMzqkXU3cgxMT0l4XBk5+nAYlqixqhXkEVm+z+FCBrdvxhFWLxHYdDugInvY67i/sEmquoKu0miJPx8c48s/k8biW2ZlVDBloLFdJkIJkvTZDCJLPyPVLCOLa1L9DiV+h1vMbL/uRNv+s235kOij/cwe2FRC/jrWqTgGHnciGJIZwNt3wVzC7zhFmLa+3z8FihUgFhxlXZWn+jaCuTHy2+UScVURDdP0NhQn/WErcHZ5MDlg8vyMZnXn/QcB4ID+q1IqvcvFmtbg9WFYxM++2BIiSBgJhN0YU2y5SKmJxA/k43xJ3dS8KVERBipbYuytL2GXrVV2aM3cQBGQz7Iw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<h3>PHẦN 4. Tự luận</h3>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 33:</b> Tại các trường trung học phổ thông của một tỉnh, thống kê cho thấy có $63 \%$ giáo viên môn Toán tham khảo bộ sách giáo khoa $A$, $56 \%$ giáo viên môn Toán tham khảo bộ sách giáo khoa B và $28{,}5 \%$ giáo viên môn Toán tham khảo cả hai bộ sách giáo khoa $A$ và $B$. Tính tỉ lệ giáo viên môn Toán các trường trung học phổ thông của tỉnh đó không tham khảo cả hai bộ sách giáo khoa $A$ và $B$.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="diC9p2A0kvl8v0hlD1ZHK5GLiZB2y7AzUv+ppFz8BMcCm4hnVoNsaQ7mZi8hs4bDu5UXa0Gk+fhSxMovs9vM34CPGV30xQlDUR69dab2NYcexF+js4WQW8dlvewJWECwIoD2h5jjw05LA0HKCHXrIJn3Dff/Gl3VM/+dYSeACeNZNgAn4hQA0CJqzj83f3Olv3MkIXc/vxVNtm6EcNwnmww+rJZHvdiWNk2qTglQZPiF2TRl/iEijCMLIKVs57jmRwGIZ4XkvyqXR6k2M7OzAXDXgApH8QvcdiipI03LddtAXX+TWrOOSFR/Bkcn7SnTCJ29cbybroHm26nqNMXlsmBHX3nY4wv7pcoyN+Eeco4fzSnaGtfxpuwrkTG+tpktJT9SEKlYJRnv8IgyDD8eCdWXVat1jHEhRVl09xRpS/R4fTtQahdq+fGyt6e4vRRQSHJ9T9+lIg5ulzr9TCLBO0AlJY6QSxkURCyX2FmnKS8FA1gFz5RMLfgkWfmttoK3glyrlXexv2CNykgQh3MqkVxtH13WmUlzEt3dD6yl2BRDsy3WjNqHXToK+Mx5iMxGsm9rlGcN4ngoFW2eWY7fRzWdgjakal4ItOg7Tl22yeBko7LIwD+LAM66TmqYWWNWjVdIqvhdpS37aEUWsXsUtR2kobUq6wKu/X8Hy+OcHPcyk/6hhdGBrDp/Q2diDn7jEzD00YzxSqxEF7AiYpxGb7atH/glmVrzI2xRmPRLsZrV4O5EoW711jAsW3jw+u8C6tw+mbyHXmcz6tzQR9IKExYmhIDCgECKUKewMijpJ2Ih3KxKQpA9zLLLQWgORmh9R8RpbQenL1Phglpjzo8zfBKIW/SwWzecWuFo0hZguUWw4sbYeuWzznaoWdvbtynu4zqQtq+zxVI8MGuNxUz+wTR/epoUxLFaLz8Z1qW2CT1hWTcKjaLPcHuAFCSEhYrUkF4FB261+K7fOxRt71It/WkUzIAyPbnW3eiDHdNhbkwgPvI4BuIblTtqVMVQGZXzoHlpYhV2Z/7e7+yIVUeXOrgyglbTIbP09cfrBFXotV1z/w0eGZy1xzgPbrK/xt7n/BiO1GnjRc9Lga5k/6mM3esdumPFCL3OYKBr0F5kkw+ys8YAKgAPqVmtplmmgXVKlvh16VOJAj/XMOgtHby9+aAW8XJNDNoCGKtJwHvkQXRQisvsXNYg0I/nGUnDhoGqjZwjq5XrbNd533ndUVvMP9trCwado+V/X1VCDoaB03RPtvWOxF4Nl8oS6XdQJ/PgDfRNV8XpIfVKeUDpQQWYFElFgrQsoQYYbtPh3crTZiphhUX+n/7JapRngZJ20Z/ZPSX3UxRgWNMujYhFPnlYnEakfWPB9qASD/tEM/a30JWGkx8+w3fVXjMJgv1YcxDWoqIQTzUGy0UpiyXSk+j5RHjOGZpHk6IoNlQH7mlwYmJUMMw4QiUmsTOw7BKHgad1rKpgMNbskb4/gJ9XbDeHXXoSiMFirSnT1yEiCECaiRUnnivu4u9MLInbZ9V6ZjMzNVl14Skbvnf5j65FJySbLpauBI+VNJ0fEQg7ru0SHEqtYYy20hjavGak4xAYKeUuelmvW3I3OJqimEk="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 34:</b> Cho $A$ và $B$ là hai biến cố độc lập và $\mathrm{P}(A)=0{,}5$; $\mathrm{P}(B)=0{,}4$. <ul style="column-count: 2; -webkit-column-count: 2; column-gap: 20px; -webkit-column-gap: 20px;"><li>Tính $\mathrm{P}(A\cap B)$.</li><li>Tính $\mathrm{P}(A\cup B)$</li></ul></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="wxEJTRba46tHse3mnsRuQ5D1NRDXSmEQd3RasHSJdIFk4IFGwvgpZLP9eZGH/VRSkH2VfLmUT/LUJ29V5d5fdgy7fUZHKt52/xJ+DwEziue+fCZw3NgLI8zjjEqQQjtB7Qe4TgWKo9qn8se7J6nFs93TY0ojAwKx8fQFwFMSDThL0EjD1C1YumbQ3E7+7NGC+PGWJdnhM5KgctcDHVYr215ZP300/2nKrneNSGiQ47tparnf6OErotbPnURL74OTjD97H2HkjBmMAuaV2Yb+IkSSzHG+OPYAz8Vai2vUKpSV8pKWI1Kv7TIIfdknHH9aJkIxKsZzoE4LBchS0mD7DqLFGI196STr/HxcKjUyxj6waU8rPsYG"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 35:</b> Cho $\mathrm{P}\left(A \right)=0{,}4$; $\mathrm{P}\left(B \right)=0{,}5$; $\mathrm{P}\left(A\cup B \right)=0{,}6$. Hỏi $A$ và $B$ có độc lập hay không?</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="pgoPf6VuY0wy+emoPXokeiOcPX9ttDN+3sHTUdjRq8ieZonVD4TK2oPBb7/9k+TCfQtygNWy8PWYyl3QJ+QlX7a//xpU5+NsinLDWL0dqFGou3FqCWeIGLDREUjOFSvh5XmeTN9yofIH2UFpkLPHk5bsj6kfaf7p7oFVJMoOfJIHNUVMO2mMDiFqN9j7anl2zmLEQeFtDkbm9JLYgj7JN20rEaFGx849cXw5PoC+Nj38gdpV8FB4bxBr/XFwvk1SCP2gvyp/iCUHWD2WOMO+z3au4G3Hkk0rSi2t++TkoKsmhqT4TLJlK3yV3EmARD7rrjX3X4sHVbGHLEuOHgXiBITqDJ4w3ctfm44UK5+M1Ub6xyisgMF20tUq0A5TAMD9jmSnHngIxQ=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 36:</b> Gieo hai con xúc xắc cân đối. Xét các biến cố:</div><div class="tp"><ul><li>$A$: “Có ít nhất một con xúc xắc xuất hiện mặt $5$ chấm”;</li><li>$B$: “Tổng số chấm xuất hiện trên hai con xúc xắc bằng $7$”.</li></ul></div><div class="tp">Chứng tỏ rằng $A$ và $B$ không độc lập.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="VPJPCfn8b08g7maf8pQNngvpqVm3gC+Rd4KrHsUQfZFPrdKz4/f6UJGdj1Ge/ePz4TJcdoMOFbq7OgQKLhNflnOJMn3aBA/QVLa73jsw5Q5G75JwWTtdt3lZKIKKqE1U43IDk5lnGY3T7b50Vzrz4ODWChRlBWJwp0ZTk7xWsRAtC5ZLwW3kYjtPvFkVRJQxLdKg4vgcTgBCLNUfD7bYmmIF349TmYzjmrF9K+WYacDxbaQsg3CPelMV81nURl8TLicSgxh/X9g7oFhjab5HpJfBADwq0R3OuXxQ9Inz8DwYiaKOUt/57bbiDZdfZDqK3Uk1C0aoy2DENngIr1QGdCYBa6Ki1/++PzUlqGAEqqivo9/mZotOrt1acS/tXKvuvRa7mtiSHJrB9SA1J6oU7YX7ZAsPYfqi3vweoK9rOzJWxqdkwWOqc4OujmA+0X7LkalZwBOIqOTXTcwN8tHe3I4/wLLWq0cr9K50Y2bnQnuizOgWYGa0mWf11/FgDAdAJD7qEzjntwviigv1H7k6hy1Pl+LCC/iy5o2k1+P8McMhlEf79FnKlgUyUDNrPpvYWr9L5Ap+WiwzYAzwMQq21DfiNJqVLuefGFcMpEOjPm44EPqUqe3NkV/JJoaq0/oMYnZyzxgvSNA3iB43FFrWHnN9b6NwL52/Ku7uovv6zeX9EDig3G3xbHyO84/CRGJyGwS94QbKQshlg/GQzqKg/5lwFk4ByLcu8Io3vMxAdeLEevFWH/QiX94yniNr312zHmLAQCfT90yvXkUZZdzkuUcgqEkJNgHo1TSD8lLLb1L/j2ddXlULPgiqW1yFnR4sevB75+chtIIWoCy2pOr5koBfJGrAbSONaqFy8p5ts8yeDSMB0xH7Cx34zTfCKw2NMGOaOL4oion5T0PzxbYxoTs7za6/CvmxXYkHK888cQoyEyvTzn3Ev+IuOb0lyKEcnrn892PJlcOQTj/uZ0qOOrGYjGRg5jKc7wshxHuW8EhN343dJzQeYc+ZwIbRY99X0aTY8RczF8K2sTdUlDiN5MmyJXx6dlhtUQdHMMGIVOcmFBHg3luOC+sgmiOvzBA/dWtFccoezZlH3yua5RDAHd0vYMSexKMX36ciJv1QhF/qC2BnEMjsnJYqPI2NRVLg1j01YhQzBek/S5/SgXUexWHKLPMuRr1HBOnjU76qJcDcGonZLHrb4LlSZPf9D54QjNFPCI0InL9Izhz/Y65MibsVKrD+SLQMdFqxrHIaRL0r1up+NjkREp6hUOAhT5hNhJW8LCeCKqqlKeiaw3Ylxe2U10hez+gPvDVYm2T3tOLM0fekqlSITN00VX9ZbDFDM8w="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 37:</b> Có $3$ hộp I, II, III. Mỗi hộp chứa ba tấm thẻ đánh số $1,2,3$. Từ mỗi hộp rút ngẫu nhiên một tấm thẻ. Xét các biến cố sau: <ul><li>$A$: “Tổng các số ghi trên ba tấm thẻ là $6$”;</li><li>$B$: “Ba tấm thẻ có ghi số bằng nhau”.</li></ul> <ul><li>Tính $\mathrm{P}(A), \mathrm{P}(B)$.</li><li>Hỏi $A$, $B$ có độc lập không?</li></ul></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="RgSzeQVZAyT/U1nSLYKFn2fGsjDdchAQBOIq/iLEQnUb/HiZMjjNdT5Cv87W4FCcEE27cVSYwxLP3w60yHBpMSqtYJEUVeaxmFdDamNWaL3Ah41WrUK/M61qj2ta8JG8Mq6YO37o09wblB72wizP6HRoYDe16TVAJUtaWm6Upp4c7cwBq4AQWaQulZuLW8JhTk2CIHmvhL2FaNIg5q+DckXenLIEEgUVifd1VQSPdHfJDj4cisTSGz2BUv9cyidBpd2p9r6q5DpL5w1e2AG+koMthHL6TeW2gFF7W+3OXuKcK63vr9jQKUWoN91jokU7TD3lQYvAg05/QG3hFgW7uz/TUwN6a+2NDVz72CcF5lpVsk7mtnu9NuVdSc0XK65r7PRxV34cfBO4eUR6yD8BditamRiarNAG4Hxxjz7OBM0gHoukEFMQqEC1Hforo3l88m1fnIYM9L29hossuCBw7TXZjoHRGri/rgQUFnGYVZBHZ8HI1zTGb7McbP09P9VMOwmwyKqsOfNhPGPPs62SPOgYtmZppSiZ9aWbyQlAjwiLvxw6o5GWAWr/i+LLtYfgS2j4BJVN/PCKwmmAFtMo8YwlSQGl+XIXrDqibUW/LHeNeEwY2vCL1IrLnvILJ6KFo3S09EkFoBSAhSMlVu9BjuZkh2LSVCCdaqMZpm0u1O83EwIrQIxX8bYe4v+2P4qW5yJmEb15wLvPUXSIy4R3XS556bz9KZxuh+guJoU9toHxbbILsOMRgxPaow8UHCMUeQXKJ5drrc8No/m8UnLcQlEA6736C2JPxErRdxC7KVCLqLz85no3Vnyldx+gDWa8r+UFj/eASZ0c2IsL+GaY4nRu3Yindl5pmu7A1woQY9EyzG+F7Pqj5Q4tQ4+HE/xaaWzv4n9JhAdFC1N8oVuiHJOkXkIE3bKVmNglno60QzH1FwmdUhRZUJo8AITmLOvE5Kcq3qOZbVo="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 38:</b> Cho $A$, $B$ là hai biến cố độc lập và $\mathrm{P}(AB)=0{,}1$; $\mathrm{P}\left(A \overline{B}\right)=0{,}4$. Tìm $\mathrm{P}\left(A \cup\overline{B}\right)$.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="JSj03Ecnckuw4CEqBqbatXdwNs9Wk9I/6XzdZZzSipX4YUhNu+LpeBJOpPG8TKjV8nkZnruIsPWEcmavImSzQHM4E9j7NNaQAb7WeCMpUkZN7g4ieaeYnYJNq09PKJUshIIKOTrIZy1fII4iw0hxoZacKlrL4WKBlev9uvNubWfm8eTV6T8Wr12OqEEHB9ip2LQcv1HPC5CZfv9EqIrdXv2bD0on5t5lNR6QGm63X9hZI9a1nH85CwgNjqPFVtBa1iVtt0+LUTs+rtMUYN+wYCNcTI0VmXgb+eTdnlmXchMdhDcU6D8dvyjOqmEdsqacWIjwHHIBUIkgtmR/XQbWLWcJQzpPy9UBnh7rb0lbBpllLJgbh7h/2MNkWCgxnmI09ZWpuD5vW0XSN8CpgMC8BW3F1SgT1mPEYPfanTAEBp+lkJ6766e+UlWnvVXNsgUvr4FVsCI7qwQgLo00cxHnuX9jLddudr6ItshRRBPvF+BS748DhjBQsXMi/pbfZoyEAZmu1IYiTqR75864DS981oxevuUUx0VM28vfjorhXJrJMfGt2RsyITaseQwcGKhHx50NYBA5snq9r2ZpEAhObQIhYT7k6K9Vj0OZS+NF59FRpjOjJ/aHatylJa0SFwpbtFBsVmK5Oo24fVoY7cIjyKD+QQSiTq4ZIEI7/eknKTMjTiKSt+AHp+qHYTNj78oI4Uq0tzWFrkd6CErMApZ0i9mDjOzE7CnwRZo1S95V4nYC/+J7APl0llW121JYWuTziqKJJIW7SFwjY48CYIemnNmvab+883uuEqwNW1/ooWKJZkVG1etc/77waExH5P1NwrCGU9SQa6Ga1z9CbffabY4a7npshJ6dbdbvLLjCtCL6k6Z75GOK"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 39:</b> Cho $A$ và $B$ là hai biến cố độc lập với nhau. <ol><li>Biết $\mathrm{P}(A)=0,4$ và $\mathrm{P}\left(\overline{A} B\right)=0,3$. Tính xác suất của các biến cố $B$ và $A\cup B$.</li><li>Biết $\mathrm{P}\left(\overline{A} B\right)=0,4$ và $\mathrm{P}(A\cup B)=0,9$. Tính xác suất của các biến cố $A,B$ và $AB$.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="pU6hukltTN4mhLb1Ody/WWCpalQKEisXx+2tDn8AQnRGQRoHpg2v9uWeOJy1Pv1uZ0nZYPQnXJxkPjPmzTO+NUbQQKY4JQwDk3NCsNRSw072HaOQbh6z+0y1gZif++gYW2Yevkp7WE0GgxiFQP392RKv80jiiQgjwaEuzBCgk5EKwFgl3qlNgfYH63Cc5NkEzr7Yexy0PDiv2XDl92axYe5nm8GpA0Yeo43bBsW8hbz6VnXIne/LptX+EhImevH8TQrdk8T6G9eq0YNDJ7cPgIEfMmrMdpeAeumuzGlyNL0rumvorzc3n0A0179SFZh0ztZUvwu0KIrKizl1QLO9Z2J0FK3JqYipZL/idnlvnqQt/qKBlqVQts6TFgArq/aIqINJrtrNHCmzRN9d+sh6llRtujJ/XpPKetMcK41JO+KA7rA4qK7gbeSikZfcs6+PPKagr8ewSVEHrWYOnDgMLdkzzU0I6RkpMxoheVFhamEZRBvVstRW/flUZwzoNihmhaOPsUUOeJszBGGRVFWJgNxlYaeGFjMGGrumW2047TveCTLXlH7/IzwHLDOprjPeiW2l16duqZLi0teHL0DUPJ45YgyVz58h0qazAoMepv8Jh/25GDoxKJQTXKwZ5EyFCWy781Rbg+QBZBvl99euIKWsTi9t/6BTozOlYaJyccz4M3touKdVZrvvTYuRtTEudUjgb8pu8k3Cftnq"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 40:</b> Có hai chuồng nuôi thỏ. Chuồng I có $5$ con thỏ đen và $10$ con thỏ trắng. Chuồng II có $3$ con thỏ trắng và $7$ con thỏ đen. Từ mỗi chuồng bắt ngẫu nhiên ra một con thỏ. Xét hai biến cố sau:</div><div class="tp"><ul><li>$A$: “Bắt được con thỏ trắng từ chuồng I”;</li><li>$B$: “Bắt được con thỏ đen từ chuồng Il”.</li></ul></div><div class="tp">Chứng tỏ rằng hai biến cố $A$ và $B$ độc lập.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="Ocybh/exWbfH2fg75+g4ikpylRNH4KLPbM3aTlssYF1jx/luXKcmbjfRuuTqu53/JrHqBhnu8ImL6bORppnvVAYqcVzf0sxCdf/v9MvcKbyiEDCfvX+tUuPJNfxTPWN91kssZymVBG9lyK2mT5T4t+RYkcxEna85kyvvwCC01Ve/ccqwdQbSNSxkzlOHG976AmqKENxqujZiRYT6q0ISMzCX2rYjVjAw8AvYtykxSXmh2L9Y10fX5/f6Ybh6xctu+ajAvZCmRqJhXhwcmxrjHgmYY/KSxcFceIWXsIVRm1kP74/VM7TXHgx4Pl7k2mznREzKo0rhFfGI+Jgnae2+pW4Z7tLgxmcASVFlaOFzYtbfvpy1CMF4QPB0TqOYqkDcCmB44Tvv0sToEkufKuTh7ArqmF3RrzbiqQEoZvNialqNHVEA5GvxoFFaG2Mm+aV/TYDy+ks977AyRuF3ROWIdj3651kn+jmixx08i2I5bx5321wa1ICaNjD0bDGR8O7w+1TX1m8ShctasMl2mnWj4Mb+UxMkOTjFUKaOReeR0at/g88wrgJsI6IXImqyHG4JL4NZ9gTpdfOLLfrOv8UWK85ir0pLsJSpccl7MWmHELEqf72wKOK4dkTYSDFa2Lh8ciAZQDC25/UmOvDF9w2ay11veoF4fzb4+SFYiXUJSNCfyL4o0Xe9m4NILc8I6naeEGXZqtV6sZPa8wVLduEFgGpag2U8W6R5KU0Sfb773eWlW3ReahusMWvUMefRyK7AGcrm/WeQn0Wr+HYvkt4LDSDJLWQW6DRIy6bLdUbr7oB26v/EPljBlG+d86Z65ruhmy5Kk/SctiO/JUPavNlMXIY/EXH4USVWO5GT9krss/QmnBb2Fg+3slYCQ/E7Gtu49cG2XHXIaYO7f+dBZcN2KZShfLih1DpvZfd3XLXgVcfRUrM3kfccu4R8A3uBrpUJtFLhHxIEF+zT6qMgwt68SMUtNqCh6hf0v9GEnGzlsZmTS1JH0C8np/CSYOxcrot+kD1Xjfp3IDDLz+mieJYJMCm/8vQ3XYBT"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 41:</b> Có hai chuồng nuôi gà. Chuồng I có $9$ con gà mái và $3$ con gà trống. Chuồng II có $3$ con gà mái và $6$ con gà trống. Bắt ngẫu nhiên một con gà của chuồng I để đem bán rồi dồn các con gà còn lại của chuồng I vào chuồng II. Sau đó bắt ngẫu nhiên một con gà của chuồng II. Xét hai biến cố sau:<br> $E$: “Bắt được con gà trống từ chuồng I”;<br> $F$: “Bắt được con gà mái từ chuồng II”.<br> Chứng tỏ rằng hai biến cố $E$ và $F$ không độc lập.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="r3Qh8L3qG8K/VndVK5asn6+LZLBMpr+4yEEAPNeKU915nSYJYnvOFqGYKEC6HyHPw3Itac8JRnMhtsXXWbwP9zlpYo3v00CX9GWO9r1UFUcCEfi0kRvtl/uQzI3GUyuUh0s6xOA4DdKO/G+JdTA23REeDLDzBrYxnVNNbbVsXiqPGG4pSARGp/Go/yPpFau/R0MDU8ZOx+y2sbJIMyw+C0EVfztBakyzT8CwqkxmuQX//K1w3NA10WX6mjjGIERmIIAPEKVzyj4jRYURxuJG7jWQTh6dqVL14Ci2mNtBVJW5Z5Y16fnrsDyRWuTNROt7jIOkIKU3SP6uKAi9tDRU3pr6XA10UAJNeIuTBhzQWLkW1zYqGQ4AsfylEj31fbVtLJEuAKT88WNQ4ZH/UpD+wBXhPBcdmwCp06Ej3raYDAQYQz/fFtMsHD5I7680fRxfZu1iwEXubLYPIslUzKJU07uHnIm9c3nhq0Fmlzso7caUgUi3dD7jFekBN3/hP/ehYIxV0Q47cDLLmoqR4UO8X/+4HqqtD3uFHwwKKFQ46Mw5PdQ9DZlHvopbXgngIjLNA+VMvBhgyWed4aZy2+u1w+kRnEJURt/mmdatfsGrZQPbFqqagM3OW16RF59ru6zikYag8eLnCNi0ugqWdHNxCgzhQQ88bg0EfHhx7186cRVOl5plQfdjBAnu8Fn13CFwkh7t5P0h0uRkej6ZzacXKf7JFRGqQCL182JGTYj8mj5PkJTJ2O+KGtGdvxirYdn1djb9P21jG7sxRZUjMIfubFZfO7jPEGXqHwag2IJ5gUBuvHXRxkMZRBYak+SYcFkQJYm6/GPWGcnu3xiPDbBhTggu6npYLamC+LxLYEHFBt+DuGPHqN09ggzTqw14yLQYzXzIh/0v0ZXUfiBfnMvgghaorLZm3cW1QXgvRre4pel1goDj1SzWvLHo+kJSn383yO9RP8s+TDNDdI9SfQPlEADc0Y17Kk51Bttl2MCtiOAdX3N7YUsigH4khjZzryXXIGN86JOli5J1NIUOefW3U3KKgLpozhsSWAtBFfNH613SofDk2g0VbbRBn18YoXLCFNLPqA3LGub5i4ZeUKVQfS2zQe2VFaG64p31/7YpLAw3Z07GdYv7BNrjZc2KC58xfQ5gpsFU8BcubHyMuGObER8DwzTa"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 42:</b> Một đề thi trắc nghiệm gồm $50$ câu, mỗi câu có $4$ phương án trả lời trong đó chỉ có $1$ phương án đúng, mỗi câu trả lời đúng được $0{,}2$ điểm. Một thí sinh làm bài bằng cách chọn ngẫu nhiên $1$ trong $4$ phương án của câu. Tính xác suất để thí sinh đó được $6$ điểm.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="6Kk0jtPWoPr1myHlrE7Pb9UI8Zjn39oP6qAggAxVPsyjYBYWeSwCvMR631/Wr6th39xr7TXRL2YZcPMNdqC7UX30IcHkjywdGdDQb2+8OcIBOfJn9Zn5XNjasuEHXYk8e3en9U2oZdQudPer/J6HkGuMNAA6W2gwOnxelejBdaBMDaQpPiCCAky/aVhoUgX8p6zo970bd9riVoxu9nbKHm6kC7qqMSMOv6xJaaKvu5hhRM255cPMQ67OLxDNPjmjXmoBVOQIbrAoK4/L8F1gV4xxRmKs16dvwu3G2SYRDQqs2CVfsgoVBclM04FZT0MFsTy3qzalUOmCRuZviWmDH88SyXQbAT5I7iMHjev7p2jLgxjRRrJ1anP2AWAdJlMOp64XSFmmkqhJkOVPvgJytqu6epBcYWSvV+6DkK7lY6ghPHgJYZzaazm64cVEzyuVLkh6wk1YzNmgnziXcPfw0VL61itWffQi53Vva8CBTwEpQwwaj7uodLlnzzD+KYnPx1CqACTKN3cdFCm/I/E+BwUETXh6hZDmDkSf2+JZFIlKgCwTLTJfxQh3cPPeKFUgQ60+K5IV06ghBCi9axPvwSGi5mk4nk3bpwPk6ZOe5Abaa/uO/HW7J8RhmNo5N+kScYEfGdUpHAUda3R/U1ACFVp/pltdGb2kn03biCc7oKz1K2pXtMW4xTSfPcNN75bG/TF5KCUKwdAMSqMccjuPvdOvKJaDT/9y/XssVnoqi5PuNKrPjeux5HRu8pjqAmwjI5dBlXRbFpA1li5u5Zrdbk0docgQhpdNO/upRK9UvPPSGc5KPsyCLeyu3vf3ry0txmdd9u/Yq7YIt/hCc3TkroidRbGh8vhd0awvcTXRSP1YB9OyTZZtJZckDDeHoQ26xaYyRUVpCYrLUt8Tfm0nDsBNv6GDa28aNF7q1AaPv/HHePW4ZO1F39xCiaHSvIwk66Wkh8/Qi4T16yO1ARjqiqMyfrxmhDbaiIKJBkb8Vv8dUBk5izg/Pw3Dfm+NEZMMzkaqbtfT5Q=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 43:</b> Một hộp đựng $8$ viên bi màu xanh và $6$ viên bi màu đỏ, có cùng kích thước và khối lượng. Bạn Sơn lấy ngẫu nhiên một viên bi từ hộp (lấy xong không trả lại vào hộp). Tiếp đó đến lượt bạn Tùng lấy ngẫu nhiên một viên bi từ hộp đó. Tính xác suất để bạn Tùng lấy được viên bi màu xanh.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="usGPQmrZDdbNrJrAYSL97SrPaH+yseFHmkTQMZR2fsEYeNtg6hC5vU+lI5tglf03oRlplOjgJGnKKQAIGg9gUQYTf0MphkCw6g6QJT3niHvkiUxhqo+HivWQu1MiA1+K3ocvNWiIWjCCEU00PxCR1pzKaeSeV7iSkfcS38RjbaN9xtKaRBHxJNZ4nF7G9yooUSgnckBCsdnC4SbAnjF56LGMIFS4Y4X0T7YiwZFUBmkIMN+0N8s7ashMqsgS41zFTlFFWxpSt0bUtkLVAWvs/0/jBjb3o1NymHrPwRJZoIaeRaxCAw/LcHp57N32gunmrtYRmfCt8pXC0MlYC9aYMmpHl6NI9reI1NSUsGDI3pJ47P2X4zpt54o+nysWkvq8R4PHWaBMR9Sadss76/UIEM8IFEqQTTr9e/h6CbluyfmDqKkoRxH+x2Vc0eiMtlcCYRJpIUg2A8z+Fz0THHUVudhF+bM/8AkPQ3eGlAOorcg/SrUhHgx8Y4YN08Y2da1G8KAeyd6Vyu+kJvLMX1l7gR0GH+5pkgrL9VudlV4/lh5KD+6vZU+r91uDYvRXUWtrebCd30p1HBrPG0DIAow5JvIdY7N9SVsXZTLxgZJuA3qTRZ5xEZNMnILFrLC2FgoablK138ZVjAa+7ctUvMohvRYYVtEBE9ZxbJSx90pzp4pteQMzL+JkNJ0J1/Kw6zRK6BvOtLQHOS2MxBmRpK98WB90fKDUt1uabPaberbpPO1t21h9U/WIUvQA5LMOJnNYWFO3z/W4LFAzRS5W5feDexxWLU6axOAso6lu5T3crQtJnm460QnzkrlU6UJP5YjKCyCqeZna1HJeC1lwwSpRjCeqtxd8RNvRoEb4R5J/1eptL+Enst1nQIApABflEOogBRyE2PU6XWsEzNswfs3JavaG8hz/wBjb5kKBS8AJ+H7bK9KbXZjmkGB4FoP0NieTaNgvFW4Z+Kw3FZMnR0Jlcl/Fbj5zDt9oqr6wBpbwOiAnzcDX293/iDFtjlLcrpslMz0thy1aVXwUza3MW+mGDkudEFcdhJDu5/BeE6gloHcyF599Vrf9nNsPG4FF8GLl6X7950Km6A2JEWv1TA3OpR2xNCKY9LSWegIx4wngi9gvPSFfmQheMZeT+pLsq1l30h57kMGBQUESOFwSl1dgSe9Cjss0vbcCWy/7i2gpUW7kVe3DECkVyYMvFxnVW6yjbQZl93VM94uz/XGIpWA0bddZkXholOUkqLC56wQmY9kTnUA/Mwq01AdA0KjbGmZ1DvjDjvtbw4F19n6QSTxkIAykS0+C4QpFaeaZsRspVYkKdmN/FncT3TLT87N/1Q5YVHQF99p7259spm0TLTmQj+5pjHvNw71Uof64Dv1GfMZRxca6V4hTXNG7Ghj/mhrAOsAb4oB4G/Gm9NojkFTX0aC4+ahkJYPqgRg+yYrE+mQ6Lu4aehwZWysJUU2FpR0r95Q3v14Vh6Asvl0wr2r6mrpaODvucsNhaaiXyN2OYpo7PMBZdcvXju3f+BXSMmE4PgQDgDrWLyBUu9xpjEdb1/3xuAKtCqA0FBFkzOIeoqUx+D2jdoz3d+tT/A=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 44:</b> Lớp $11A$ của một trường có $40$ học sinh, trong đó có $14$ bạn thích nhạc cổ điển, $13$ bạn thích nhạc trẻ và $5$ bạn thích cả nhạc cổ điển và nhạc trẻ. Chọn ngẫu nhiên một bạn trong lớp. Tính xác suất để: <ol><li>Bạn đó thích nhạc cổ điển hoặc nhạc trẻ;</li><li>Bạn đó không thích cả nhạc cổ điển và nhạc trẻ.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="Rt5OUYXvtWp+odgbVKdEMMzGlEouUo1XYzRatPzCAkkKUD6/2K1kjufxl4548TKkNogOfuQq7UOPMbZR2AFe2oChIURuxz48lfZh7vrLfDgnqlU9X8ZMGdk7EvcZ/1g0XamztI1Ag/jFzfJDZNG6ElsX3YnoqNPbef2sBguH73XItOOzPeB7p8KV/V6SgjS85i18Hywkvq+C7C3B4UP1PXSKAl5plhNOBqbgKVRfEZzIijMVCSjQaoM/QMi4m9xjllQw6yHwiox3tat0tnL6ER2B2dNn4LvvWvdUCezz1Z1yH0LBeLy0VXx8zCHEsXfUZ+qgLRni28e2RhqrqGckSMJdDNb03/Z6Lu69RkGIAMJHe9fZT6ZIKbS+OZbSa+ZwVcY/UdEIvR4pg2pJTQcAvn5L+xQCOh56wniB4jIoM2QwjgawIs1Z0xz4CWL8wTgq8M1ywQU9iyujE1ANEoyhXMV600CAaECe/6BPIOA/cTUAKK9TN5p62rjKPRnYlsmudjaWl5I1JVVA3NOA6i30yQe0dS85JcSx+OSs01V2f0y/mkbTtd36J6ejyruvicEJKBn1MRFhXJSUtqWbeNHUNto9VIRl3pCUuRiJynsuZfUEIuc3dfD6aP6Q9LRIGCQm24xPkjNMo2KWuTzweBGKVI9nKLOiSwU7uyiJ2RBS+t9LiRf7EZSgi7tv+xvRNjfQNWJ8Z6aQUtJvHB8y08t6jTlC6d3AUBvFbCv7XthK9tCx9Ri0kiuflvY/YC8lwS1kxFKL02d6jqb5mTOsOayOXdsBdRK4iQmy8versIBlCdRx4y1x5/bkaO6wNWTv7uiNkijbM9KUMdxtwODM6cPP3DS5F/+84eoNzRpNCMCPRvqa6s55uhbasPMp607cIoklJQ6gCtwSKHIUJXe5h4CqMrvuZSiZvqMg/uRfzZ+qsvbf9YopHeNC+gvZ+z5m2RrSMUF/Uj6pXzwo0Ku9+yxtW60+ZVBcTzjW8W8LrocAZ5yZheX4jpZKZkfzJ7cko1sq/wuR3Fk+SSms23o/fd7mahxCHOKJDa5LMOQuIvl7wHnkob3JWYfGuQy9t0c0DI1/nKSaTGDXHry9gAPgg5YjjCILbcYeUbsuzle3RpqztGLqZ/ZgrhHvoYXESNiPVQQ+7LDZ5mxunISiiqH/YqGPIXOf8ERDtpFE4o7Eg2CgXV3KMglslsdCktWXa72Uj4sycYosOo3zphJIIjXNq2xHrIkcZe1KKwfsnGjmaPjzXEIZPAuRlaxnCudB/+8jQfFEmYZ81iL2b2qyLPEAms4L+cBc9D3wVsQ3zOR+BCL5m2b6jRsYd2VhvgVlThRkuCs+AX26RRkwGFLO6lFKX0KGSCCv3IO8bC75EJUtLaxH4AH/+lBeo3BkPbmYl5OyKp4M+iHBpaLlGz8Vi0oyHF2LbnArDzUPZABNTkGHaVN23qoHGOny5Yq6KgJXiysQi0Hda+uwokfEkR8YfDN5DS7pbjvuiOCpQnmF3fEMLkn1c2ZN5X2+X8cT8IKwW3bRZWUD2j0iTWOq6/8yyZBxWNdjUA9OdJN0Ls2k1Xy6JSm3vuzIT6RQ9KS50/zOvtLCoL6l6NMSGAWZ7mLCz1KiMA089bm2UfNks8xzez7kO0xTgX1cVUEuE5zrago9iMyv8oTJu0a/KEU4ofc8Ic7RvppsE3uKlRf2T8TNHBFOejiUAs3r6Xis8+a7bitdml5rgPifSHLzLkZSe0ZXLemEUzO0oWZG2AEwzr7M4kv3vxEra5ZDmnk="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 45:</b> Một khu phố có $50$ hộ gia đình nuôi chó hoặc nuôi mèo, trong đó có $18$ hộ nuôi chó, $16$ hộ nuôi mèo và $7$ hộ nuôi cả chó và mèo. Chọn ngẫu nhiên một hộ trong khu phố trên. Tính xác suất để <ol><li>Hộ đó nuôi chó hoặc nuôi mèo;</li><li>Hộ đó không nuôi đồng thời cả chó và mèo.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="P6Is+82IWrQIy6WpEvmzajezEqCItdo41IsXqiQWlXsjW9PM4p8apXnfo59+pOazzRvjU7JU4HaoPauBFphmIfJj+NSoTmQgnwjJNzhmeRgsK0H88S08nVV9fu/lqQKpbsD3Xfjq9NKtXz66ySlKuTijhKPua/PE0P0bZY5xUmEFVLtYWdbwdceppmYq9gOEyNm3cpqWCEDavb/4XHCkYWYvghhuoQEZ5wXUNq77NKkvR0qzCcRkxv3wNETyy0FpLwOtmXeM/JO9bH66s/MLxDMQoZ3X8MqZ+7lPHJcS81zmw6Rcw8auOSQAbml6tmDSaybr45dbOJtQW+z57bXfWrYrh46QVWx9yJlLb4bOaGY9uZGSvZOVD6w/BiDCB2xLfPVF/L/ozDCs6ItcYrAFiLgl6lSB8i9NDT+MrZ9W5MlNR0bifEj8HIHYXVtUks6wBJy6B9g2cQaciy4RJk2kRYblW3P53xSBrMwEbaeHxgFPZjPspNMakzD1sGa5ahvaOy/3WJsDZ/NQYTNsLxzUdKhgSzoIx/dyX64cgfvd3N9WRn9R/Ns33ifkYq+sStUomMecxv4YeLsb3IGWWWndPd53RoD9jnz/XB/HggROkp0kUaQDUgA2WCCQ+9Od8/rbQpSXvvTKx9epbY9X8CzP/wOwoSEssYhej/hTVQZjvQI8EKiFyrZIdbGAy37wfWN+JuXoEZWX8Y7kvHQifljgBcUJ+s31X4Adu3xmZ6Q18UhvqdwzS5qzgXDMKzvsz7jdNxKdhu++VIpS2bYaS39w9OajnY1p2U/nJFTNiQVrCinoG0/h6SCviIfAsNdEcxC3LlAqQtjSDziSrRarCnnBjKfQ8dlRM+gV/hMiv4OJNAjO5Ufr9RiJFF5N33SvEXlG/cf2SS6isTz/G99JsRwSSMsBs4ZLA6ROyK/ZSc+QGXtoS2NuyRpCt7jVHAXZ4OblM3cgARUqyjAUqbiv9oi/CoBidCpb/oksSm5yVpyCZQNSEeMKQjEKdYdvApyUmCnS9DTjDRXSR6i5kINNUD4Z6ZlZ6MG4WtIju+Eabqw0SBlERpYMmbkkaWjWh+oT+VhS5lp5rPljcduGG1LlPT/bICauHkzUG/QzyMaZwIzaUPOVLRwnbB5iv77iJdBuEzDOg2ok5zBWM9Dc4IGo9XEJmESPz9Y7QX1D7UbNcTS2EBN9imDUv/TxmFD+BgWMDoau4QaZBIUJ1KZqCogZqyQ9e1i6XiG6eQuKV5YoYCQS0/M/V9qjK+J0f5df6E0V3tVPKJPxw4GyCH1hUFqjOuF1XxN52zwHapiaNlsIuwoh9nT11wTsdOmquJEJOK3zIBGNrpuaE+T2IGukPj4YLPqG4Pe2QAn0+ncJlKq+mzJmlf86cGOsa1GJ1SM1TJRPHXZAyiHSiEXK63+35h+iqu3QkaS3xpOTbL1DYGN9Q1gz3QO5dYnmdpO3wK1vEuzbgscmEfBSjWJ8b9OXU5bHXaosEjgvlQdXlv36MMw/T+F6b3NsZpV6zmpoHmRt+kXbtr83n+9YPH9M440CHcBn7kTNhTAxYIiAJsP+C5Jl3iFzaJ2J"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 46:</b> Một nhà xuất bản phát hành hai cuốn sách $A$ và $B$. Thống kê cho thấy có $50 \%$ người mua sách $A$; $70 \%$ người mua sách $B$; $30 \%$ người mua cả sách $A$ và sách $B$. Chọn ngẫu nhiên một người mua. Tính xác suất để: <ol><li>Người mua đó mua ít nhất một trong hai sách $A$ hoặc $B$;</li><li>Người mua đó không mua cả sách $A$ và sách $B$.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="MTm344/mZWy4ZN5yUrQYAOiJ/6bsX9NnNF+HKgnnWx+X862D3/DyCZ9Os5ISXR187bVOhxT8fR+d841tdI9cCgymW8LRXuHiw7qS90bqcphJirYsjt3BSZR3xaXunBWoEoTMVr8n8U94yis0QAARAnT57DTszVgP8XcaR9+N3IUgWlDRF+NZXvR1EAKOsLcomenTd6gnPhQe3B5fdmej4ey/1qPUb4+nZVmZzMxXnuMn8c6QvmNw9Dq2dzTWvaOAtRw7OAp4xvvt0ltZbvH+v4b0rrAqJ//D4LpbgMe3xpC3dJRUMNyEfPBFxItXdUDvUbSOiXy5GfSppp9RFMIRAxbVXAQrLVGOoVHLewVPFnbLZKUPmBOWBEti24IpyOSPkExAChYDhZV7YyCwfH2X8EGseXqk9bvOXRVm0V2hzhUCaXPZM2vHhs/hlJugvPYDKgUgOLCjRtD9Bu3n+GUzC2w3NWWsfs7MZ3VF/ZSVnhrAd1mYlPK7lFceZcy+YI/YX/u2biBVYKpv2M0JA5nIHCXKjN3mBVxbZkdBt7RD1VSLZITqQV3KG77GFQTGzshF3pRSkrpaSN4Avutam5oZ+clLCmq6mE5lpOS1UTX/uWPyspQBZn0y5JiyT19Nhg67SdaExgMwmp8Tbk1ga6SYjNZ5cHzmYZPFef5k5oOS4L7haiFVUvVNX1Da33Z9cxRAMYfD9fr3jw5B6wYpthTC9iy4ByaRkQ8ENd/brQCVOX9S9Kiv4viyPCI1K547WrVXWZsIj+PdOl9f0h31HqRh18+DViXIdaVAYvNLYA2ofOBCUC7VegcPSvJLyFSiDZ60gM5EL6jZqmqSlcf2b/VNfYxNVPJU4eSIeGCKuSv2sb4Y6JTqjxk6NZlY3GC88QMkrNZ8aOwlPDURH+TSooJqvE+Rb9IM7hmUwJ6dsRmOda7tZRnIh6wdagKmR4Z1tma4qLwSrch8dsDJZdEGfPgNFwJFIimYTdL89hYXIx8q2dW39s/1U7Po9V/2HyfyGhmZjD9eiYfIwRlKNckQ8vPkOphsR2cM1/5ajuBpnNlLZQSaV9EjF5omz2dPXpIudjvAnfHpPVXlgvRXOVjDyyuL9ruo4cVUEDIpjRHVREQBonwkit2jxKhDqdtJe2XoenyObWYTBKBsqnVxSj+KI5O0hTsg+fBEQF2SUw7GbwQEiK8eClN5Fb85/cB+vS5d3HwrjIRWbGiFSl2utNBJoMRawgujfSjbWxaqisfZTrUKmu9YdSmeV8lifEplLeZKraPAh4dqxsNyBq1D07JylTeor4l4ZTnTz+PDxBDqF68R2mTiZaPQz9c3VoZlr/Np9BH+cz6xmmNj+xQmYO0bXqc38/hEBwaY7VMoJ8lhni1frRCnGekOSs+6h+5l0Ynlrr750Zq8C1uulpYNlaIAN2DDiMdbsRQn4bR0SxkZPuDPOUoo5seExOloF9nao94="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 47:</b> Hai đội $A$ và $B$ thi đấu trận chung kết bóng chuyền nữ chào mừng ngày 20 - 11 (trận chung kết tối đa $5$ hiệp). Đội nào thắng $3$ hiệp trước thì thắng trận. Xác suất để đội $A$ thắng mỗi hiệp là $0{,}4$ (không có hòa). Tính xác suất $\mathrm{P}$ để đội $A$ thắng trận.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box" data-sol="j/6Z/cYTBZMRi2X46fYXow+4Y6E/U9tAwRLuubFQm/qiAalvwMil3BLg29fexD/xQMmeSN0Y0ddiV7zZZm6qmPGjdgTo37Jkhfj0trBk0QTeErz7QZ2LMztZKSw+83O5dFP/O6miBKrcvnvwpSD4J8oVRV6lHJjtYsZRImFP1kyq0sXH3GEbAZvyp3SU57bsZiqCeUEUZ9gRJusuQlZpYtFHdR+ywRRcPguGHDgoa89ryVajzlxJuC3DQb+EhmWmZ8z9H+wpUggHGMGWD6lsybe/eEl260H2AHSJm1VD4UKWoYVcxRBl7zrTWyfcUW93XpPLsXqqS0+9KbtwJdYGkrMvLz3lj4y2QiYFrLxhSQaUhwig2zcPuT2XM/tmBa+NLWOt5Benaql4uaAMLDLW/Nn8+7VnlGacyiIPbYxkAVr51fntcXqtcZZzrgcOQsc8ElkvZyIqNLoozVaSHMy3P9DQVVwOZwLO4cNJzeMMEZxlpeayyBgAmGkeMCKPQpEpY+DE5jgPsF95JIV+tYV2IvyLRm9I8F0LTMrhKMrRyoD4TQNOMbKdN3TX5dY11zZLGSsPY+XWnciF/zbICpGzU3MGTFoI/xSpEjOUsSlB+Wd2fayVnFPOBeWb7V2Zq4T1yIamEn4Z888jtH92CM3FvZuRqHqUOCuNaJjgkp5fdlCBwgvVtdnLkXlBfKqW4vCophoammUdrKdnrE1fS9o/9mYsxcrWsshl4LRutjyCtygqVoskdI0L96YmwGiqXEB9yhmcgxF1kEIGRU4wJpl0KxBjVoPNDC2iae3m7A0HckBHIbYvmu1ICkzyY+egmICRrlzTN09P3YS5LIEvMWFsVX6jofHuOajlxdetaaV3Q+IPrMgIuw+S3Q/eksaRPRuznETH11137DLJuoM0F1RGryUoqwFKj/Vdz3hbmFcQCmnTQr3go+35jkFXHdnWChK2Om6BauQlnWQVihYjII+JvBsT59/PpXOoaHRy7faDAwU01QRuIUnQc/uMMZZA3lT0HPEUYezWEEzVA+xKefzo4YVAGZO/7S4D9S3B1CgjSHujV/epkQzVFFvfwRsIBKz9ZUVm1bOjYDPKh918eVQvRU39juVFYn8q/3gJH9r60gNJH1WQnTeqBSpsWgzDumLGdPu5spB+5iMET6oMiuiJYcoxdfAiO8HMgiiRY6PsZfWxdtNMeKLJOonO4soRxfAkU6Bifd2wJHiyaHRne+ONGBo53AxT2o0cSwyyPJNDgNJuwYN10dnAq8XewmEdZVup5wSK3pvGOc94g0DbrWN8lqoR+s31ihvc6YlB/gtIkVVxtXZkgdkHNu9kBBVpIB8of7aqhrBIzeBFZfE97Fcehhoyboc/mcCaZpemd4amughtLlpvVzcF4uouLiV01I3EsOzMgmuledLqeCDSTFar92KStcNJQbkGvhptTwsfBYeieAqqGDCbwiV/dqnf+wBvonRjRciWiKF9OcjDSZvYgq21leaS2kJDzaagRPGesFTh5QyWJ1jh3Vl+K+0gUxGH7BQV32GBhvTF/8CD4nkHWbaZhh3WqPPgxgqp2JrKpb1w6bFzHxRBrlMB3+H9bOXR2M9/AffqddQcGeBleWvVLd46gn3dv0ENMD7HOuelSzr5dUxxe7o/g1SUuFFBxi5IQ/hnS27PuAOsrIJCwHkmyFWRete9GPLPsYe3kfdaLrliVqs/m5flgLa2p4EmsAunUswaTFPQzzzonobewDMif2eID+067Fulq9KayzknFcZHj8bDr0Go6/Rzw1F1WGZF3dQI1SvbNw10i7fBwaNfWCfusYfVZsjgt4h5DBoXs/XrmxXPktYM6ZwlzpgtL6annrPibt9WXkuRatpExo6uxu8wsnJi/ABG6Gnkny3TRmcK2+ENC9HkLbs8kR5dOH4UgfOvbM8cy64WrvZNZJL4DHhNcFkQvCHxhK2jKpq99iXlD2qvuHjjbWYKOsxTsMgAyRQVRZatiCrJVdRRC1PwecUQdoiqHWoeOhh6w9lm1WBC5vnuEar5LbPgcQ4yNyPk5lNAqVJzdx6omr6Ai0oEVjl2yqG886LK8wsmQBHzhQcIhl9Db+glaQQnRwqdm5O55ug+6gE5wcPTQxAjDTReJp2sBfKDunT/wBTs9CuLPRd63gN9a9oYBqIXt1pFYZEx+x47BFpVa7VTHKxYAAA1Tr6JrG1/IWJjywHtHQ8DYJ5lT+PY4da+nuMTERUIpL2TWXlijgX6cymxC6KiTKHEfY4yyS2/"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+        <button type="button" class="submit-btn" id="submitBtn" onclick="submitQuiz()">Nộp Bài</button>
+        <button type="button" class="submit-btn" id="viewSolBtn" onclick="revealSolutions()" style="background: #17a2b8;">Xem Đáp Án & Lời Giải</button>
+    </form>
+    
+    <div id="result"></div>
+    
+    <div id="passwordPrompt">
+        <h4>Mở Khóa Lời Giải</h4>
+        <p style="color: #856404; font-size: 14px; margin-top: 0;">Nhập mật khẩu từ Giáo viên để xem đáp án chi tiết.</p>
+        <input type="password" id="solPassword" placeholder="Nhập mật khẩu...">
+        <button type="button" onclick="checkPassword()">Xem</button>
+    </div>
+
+    <footer class="author-footer">Liên hệ Trần Lê Nam - 0947306694</footer>
+
+    <script>
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+        if ((ua.indexOf("FBAN") === -1) && (ua.indexOf("FBAV") === -1) && (ua.indexOf("Zalo") === -1)) {
+            document.getElementById("zaloWarning").style.display = "none";
+        }
+
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbzoNg4GUkucQ2idQfZb8nw80d-ygExHkX67cFcBSYeP27CXA5RR7CSTrEuw0jiZU_R_WQ/exec"; 
+        const correctAnswers = {"P1_Cau_1": "A", "P1_Cau_2": "C", "P1_Cau_3": "A", "P1_Cau_4": "B", "P1_Cau_5": "B", "P1_Cau_6": "B", "P1_Cau_7": "C", "P1_Cau_8": "A", "P1_Cau_9": "A", "P1_Cau_10": "C", "P1_Cau_11": "A", "P1_Cau_12": "D", "P1_Cau_13": "B", "P1_Cau_14": "C", "P1_Cau_15": "A", "P1_Cau_16": "D", "P1_Cau_17": "B", "P1_Cau_18": "D", "P1_Cau_19": "B", "P1_Cau_20": "C", "P1_Cau_21": "A", "P1_Cau_22": "C", "P2_Cau_23_a": "Sai", "P2_Cau_23_b": "Đúng", "P2_Cau_23_c": "Sai", "P2_Cau_23_d": "Đúng", "P2_Cau_24_a": "Đúng", "P2_Cau_24_b": "Sai", "P2_Cau_24_c": "Đúng", "P2_Cau_24_d": "Đúng", "P2_Cau_25_a": "Đúng", "P2_Cau_25_b": "Đúng", "P2_Cau_25_c": "Sai", "P2_Cau_25_d": "Đúng", "P2_Cau_26_a": "Đúng", "P2_Cau_26_b": "Sai", "P2_Cau_26_c": "Đúng", "P2_Cau_26_d": "Đúng", "P3_Cau_27": "0,16", "P3_Cau_28": "0,25", "P3_Cau_29": "0,5", "P3_Cau_30": "0,25", "P3_Cau_31": "0,95", "P3_Cau_32": "0,06"};
+        let isSubmitted = false;
+        
+        function moveNext(current, nextId) {
+            if (current.value.length > 1) current.value = current.value.slice(0, 1);
+            if (current.value.length === 1 && nextId) document.getElementById(nextId).focus();
+        }
+        function movePrev(e, current, prevId) {
+            if (e.key === "Backspace" && current.value === "" && prevId) document.getElementById(prevId).focus();
+        }
+
+        // =====================================================================
+        // LƯU TRẠNG THÁI (tải lại trang không mất bài, không reset đồng hồ)
+        // Thêm ?reset=1 vào đường dẫn để xóa trạng thái khi giáo viên muốn thử lại.
+        // =====================================================================
+        function hashStr(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+        const STORE_KEY = 'quizstate:v2:' + location.pathname + '|' + document.title + '|' + hashStr(JSON.stringify(correctAnswers) + '|' + 90);
+        if (/[?&]reset=1(&|$)/.test(location.search)) { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+
+        function loadState() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; } }
+        let state = loadState() || {};
+        function saveState(patch) {
+            Object.assign(state, patch);
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}   // bị chặn lưu (chế độ riêng tư...) thì chạy bằng bộ nhớ tạm
+        }
+        function newId() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); }
+
+        const DURATION_MS = 90 * 60 * 1000;
+        if (!state.endTime) saveState({ endTime: Date.now() + DURATION_MS });
+        if (!state.attemptId) saveState({ attemptId: newId() });
+
+        function formFields() { return Array.from(document.querySelectorAll('#studentName, #studentClass, #quizForm input, #quizForm textarea')); }
+        function collectAnswers() { return formFields().map(el => (el.type === 'radio' || el.type === 'checkbox') ? (el.checked ? 1 : 0) : el.value); }
+        function restoreAnswers(arr) {
+            const f = formFields();
+            if (!Array.isArray(arr) || arr.length !== f.length) return;
+            f.forEach((el, i) => { if (el.type === 'radio' || el.type === 'checkbox') el.checked = !!arr[i]; else el.value = arr[i]; });
+        }
+
+        let saveTimer;
+        function scheduleSave() {
+            if (isSubmitted) return;
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => saveState({ answers: collectAnswers() }), 250);
+        }
+        document.addEventListener('input', scheduleSave);
+        document.addEventListener('change', scheduleSave);
+        window.addEventListener('pagehide', () => { if (!isSubmitted) saveState({ answers: collectAnswers() }); });
+
+        const resDiv = document.getElementById('result');
+        function showResult(html) { resDiv.style.display = 'block'; resDiv.innerHTML = html; }
+        function lockForm() {
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('viewSolBtn').style.display = 'block';     // trang không đặt mật khẩu: nút xem lời giải chỉ hiện sau khi nộp
+            document.querySelectorAll('#quizForm input, #quizForm textarea, #studentName, #studentClass').forEach(el => el.disabled = true);
+        }
+        const scoreSpan = s => `<span style="font-size: 24px; color: red;">${s}</span>`;
+
+        // Gửi kết quả; mất mạng thì giữ lại và tự gửi lại (khi có mạng, hoặc mỗi 15 giây)
+        let sending = false;
+        function sendPayload() {
+            const finalScoreString = state.finalScore;
+            if (!GAS_URL) {
+                saveState({ sent: true });
+                showResult(`Đã chấm xong (chưa cấu hình nơi nhận kết quả).<br>Điểm của bạn: ${scoreSpan(finalScoreString)}`);
+                return;
+            }
+            if (sending) return;
+            sending = true;
+            fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                keepalive: true,
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(state.payload)
+            }).then(() => {
+                sending = false;
+                saveState({ sent: true });
+                showResult(`Nộp bài thành công!<br>Điểm của bạn: ${scoreSpan(finalScoreString)}`);
+            }).catch(() => {
+                sending = false;
+                showResult(`Đã chấm xong nhưng <b>chưa gửi được</b> kết quả (mạng yếu).<br>Em hãy giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.<br>Điểm của bạn: ${scoreSpan(finalScoreString)}`);
+            });
+        }
+        function retryPending() { if (state.submitted && !state.sent) sendPayload(); }
+        window.addEventListener('online', retryPending);
+        setInterval(retryPending, 15000);
+
+        // Đồng hồ tính theo giờ kết thúc nên không lệch khi tab ở nền hoặc điện thoại khóa màn hình
+        const timerEl = document.getElementById("timer");
+        let timeoutFired = false;
+        const countdown = setInterval(tick, 500);
+        document.addEventListener('visibilitychange', tick);
+        function tick() {
+            if (isSubmitted) { clearInterval(countdown); return; }
+            const remain = Math.ceil((state.endTime - Date.now()) / 1000);
+            if (remain <= 0) {
+                if (timeoutFired) return;
+                timeoutFired = true;
+                clearInterval(countdown);
+                timerEl.innerHTML = "HẾT GIỜ!";
+                alert("Đã hết thời gian làm bài. Hệ thống tự động nộp bài!");
+                submitQuiz(true);
+            } else {
+                const m = Math.floor(remain / 60), s = remain % 60;
+                timerEl.innerHTML = m.toString().padStart(2, '0') + ":" + s.toString().padStart(2, '0');
+            }
+        }
+
+        // Khôi phục khi mở lại trang
+        restoreAnswers(state.answers);
+        if (state.submitted) {
+            isSubmitted = true;
+            lockForm();
+            timerEl.innerHTML = "ĐÃ NỘP BÀI";
+            if (state.sent) showResult(`Nộp bài thành công!<br>Điểm của bạn: ${scoreSpan(state.finalScore)}`);
+            else { showResult('Đang gửi lại kết quả...'); retryPending(); }
+        } else {
+            tick();
+        }
+
+        function submitQuiz(autoSubmit = false) {
+            if (isSubmitted) return;
+            const name = document.getElementById('studentName').value.trim();
+            const className = document.getElementById('studentClass').value.trim();
+            
+            if (!autoSubmit && (!name || !className)) {
+                alert("Vui lòng nhập đầy đủ Họ tên và Lớp trước khi nộp!");
+                return;
+            }
+
+            isSubmitted = true;
+            if (typeof timerEl !== 'undefined' && timerEl) {
+                timerEl.innerHTML = "ĐÃ NỘP BÀI";
+            }
+            
+            const form = document.getElementById('quizForm');
+            let score = 0;
+            
+            let payload = {
+                'name': name || "Vô danh (Hết giờ)",
+                'className': className || "N/A"
+            };
+
+            for (let i = 1; i <= 22; i++) {
+                const qName = `P1_Cau_${i}`;
+                const selected = form.querySelector(`input[name="${qName}"]:checked`);
+                let ans = selected ? selected.value : "K";
+                const correctVal = correctAnswers[qName];
+                
+                let isCorrect = (selected && selected.value === correctVal);
+                if (isCorrect) score += 0.25;
+                
+                let statusStr = isCorrect ? "Đúng" : (selected ? "Sai" : "K");
+                payload[qName] = `${ans} (${statusStr})`;
+            }
+
+            const labels_tf = ['a', 'b', 'c', 'd'];
+            for (let i = 1; i <= 4; i++) {
+                let correctCount = 0;
+                let questionDetail = [];
+                
+                labels_tf.forEach(l => {
+                    const qName = `P2_Cau_${i}_${l}`;
+                    if (correctAnswers[qName]) {
+                        const selected = form.querySelector(`input[name="${qName}"]:checked`);
+                        let ans = selected ? selected.value : "K";
+                        const correctVal = correctAnswers[qName];
+                        let isSubCorrect = (selected && selected.value === correctVal);
+                        if (isSubCorrect) correctCount++;
+                        
+                        let subStatus = isSubCorrect ? "Đ" : (selected ? "S" : "-");
+                        questionDetail.push(`${l}:${ans}(${subStatus})`);
+                    }
+                });
+                
+                let p2ScoreEarned = 0;
+                if (correctCount === 1) p2ScoreEarned = 0.1;
+                else if (correctCount === 2) p2ScoreEarned = 0.25;
+                else if (correctCount === 3) p2ScoreEarned = 0.5;
+                else if (correctCount === 4) p2ScoreEarned = 1.0;
+                
+                score += p2ScoreEarned;
+                payload[`P2_Cau_${i}`] = `[${correctCount} ý đúng] ${questionDetail.join(' ')}`;
+            }
+
+            for (let i = 1; i <= 6; i++) {
+                const qName = `P3_Cau_${i}`;
+                if (correctAnswers[qName]) {
+                    let ans = "";
+                    for (let j = 1; j <= 12; j++) {
+                        const box = document.getElementById(`${qName}_${j}`);
+                        if (box && box.value) ans += box.value;
+                    }
+                    
+                    let studentAns = ans.replace(/,/g, '.').replace(/\s+/g, '');
+                    let trueAns = correctAnswers[qName].replace(/,/g, '.').replace(/\s+/g, '');
+                    let isCorrect = (studentAns === trueAns && studentAns !== "");
+                    
+                    if (isCorrect) score += 0.5;
+                    
+                    let statusStr = isCorrect ? "Đúng" : (studentAns !== "" ? "Sai" : "K");
+                    payload[qName] = `${studentAns || 'Bỏ trống'} (${statusStr})`;
+                }
+            }
+
+            const finalScoreString = `${score.toFixed(2)}/12.5`;
+            payload['score'] = score.toFixed(2);
+            payload['maxScore'] = '12.5';
+            payload['attemptId'] = state.attemptId;   // để Apps Script bỏ các lần gửi trùng
+
+            lockForm();
+            saveState({ answers: collectAnswers(), submitted: true, sent: false, payload: payload, finalScore: finalScoreString });
+            showResult('Đã chấm xong, đang gửi kết quả...');
+            sendPayload();
+        }
+
+        function showPasswordPrompt() {
+            document.getElementById('passwordPrompt').style.display = 'block';
+            document.getElementById('viewSolBtn').style.display = 'none';
+            document.getElementById('passwordPrompt').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function checkPassword() {
+            const entered = document.getElementById('solPassword').value;
+            if (entered === null) {
+                document.getElementById('passwordPrompt').style.display = 'none';
+                revealSolutions();
+            } else {
+                alert("Mật khẩu không chính xác! Vui lòng liên hệ Giáo viên.");
+            }
+        }
+
+        function revealSolutions() {
+            isSubmitted = true;
+            
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('viewSolBtn').style.display = 'none';      // đã mở: bấm lần nữa sẽ lặp dòng "Đáp án đúng"
+            const allInputs = document.querySelectorAll('#quizForm input, #quizForm textarea');
+            allInputs.forEach(input => input.disabled = true);
+
+            const form = document.getElementById('quizForm');
+            
+            for (let i = 1; i <= 22; i++) {
+                const qName = `P1_Cau_${i}`;
+                const correctVal = correctAnswers[qName];
+                const allRadios = form.querySelectorAll(`input[name="${qName}"]`);
+                allRadios.forEach(radio => {
+                    const lbl = radio.closest('label');
+                    if (radio.value === correctVal) {
+                        lbl.style.backgroundColor = '#d4edda';
+                        lbl.style.borderColor = '#28a745';
+                    } else if (radio.checked) {
+                        lbl.style.backgroundColor = '#f8d7da';
+                        lbl.style.borderColor = '#dc3545';
+                    } else {
+                        lbl.style.opacity = '0.5';
+                    }
+                });
+            }
+
+            const labels_tf = ['a', 'b', 'c', 'd'];
+            for (let i = 1; i <= 4; i++) {
+                labels_tf.forEach(l => {
+                    const qName = `P2_Cau_${i}_${l}`;
+                    if (correctAnswers[qName]) {
+                        const correctVal = correctAnswers[qName];
+                        const allRadios = form.querySelectorAll(`input[name="${qName}"]`);
+                        allRadios.forEach(radio => {
+                            const lbl = radio.closest('label');
+                            if (radio.value === correctVal) {
+                                lbl.style.backgroundColor = '#d4edda';
+                                lbl.style.color = '#155724';
+                            } else if (radio.checked) {
+                                lbl.style.backgroundColor = '#f8d7da';
+                                lbl.style.color = '#721c24';
+                            } else {
+                                lbl.style.opacity = '0.5';
+                            }
+                        });
+                    }
+                });
+            }
+
+            for (let i = 1; i <= 6; i++) {
+                const qName = `P3_Cau_${i}`;
+                if (correctAnswers[qName]) {
+                    let ans = "";
+                    let boxes = [];
+                    for (let j = 1; j <= 12; j++) {
+                        const box = document.getElementById(`${qName}_${j}`);
+                        if (box) {
+                            boxes.push(box);
+                            if (box.value) ans += box.value;
+                        }
+                    }
+                    
+                    let studentAns = ans.replace(/,/g, '.').replace(/\s+/g, '');
+                    let trueAns = correctAnswers[qName].replace(/,/g, '.').replace(/\s+/g, '');
+                    let isCorrect = (studentAns === trueAns && studentAns !== "");
+                    
+                    boxes.forEach(box => {
+                        if (isCorrect) {
+                            box.style.backgroundColor = '#d4edda';
+                            box.style.borderColor = '#28a745';
+                            box.style.color = '#155724';
+                        } else {
+                            box.style.backgroundColor = '#f8d7da';
+                            box.style.borderColor = '#dc3545';
+                            box.style.color = '#721c24';
+                        }
+                    });
+
+                    const group = document.querySelector(`#${qName}_1`).closest('.options');
+                    let correctDiv = document.createElement('div');
+                    correctDiv.style.marginTop = '10px';
+                    correctDiv.innerHTML = `<span style="color:#28a745; font-weight:bold; font-size:16px;">Đáp án đúng: ${correctAnswers[qName]}</span>`;
+                    group.appendChild(correctDiv);
+                }
+            }
+
+            const solutions = document.querySelectorAll('.solution-box');
+            solutions.forEach(box => box.style.display = 'block');
+
+            // Chuẩn hóa lại SVG vừa hiện ra (lúc này mới đo được kích thước)
+            initMedia();
+            if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().then(initMedia);
+        }
+
+        const MEDIA_SCOPE = '.question, .solution-box';
+        // =====================================================================
+        // XỬ LÝ SVG / ẢNH (dùng chung cho quiz và trình chiếu)
+        // Mỗi template khai báo trước: const MEDIA_SCOPE = '.vung-chua-hinh, ...';
+        // =====================================================================
+        const MEDIA_SVG_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' svg').join(', ');
+        const MEDIA_ALL_SEL = MEDIA_SCOPE.split(',').map(s => s.trim()).flatMap(s => [s + ' svg', s + ' img']).join(', ');
+
+        // Chỉ nhận số thuần hoặc "px"; "10cm", "50%", "auto"... trả về NaN để không đọc sai đơn vị
+        function svgNum(v) {
+            if (v == null) return NaN;
+            const m = String(v).trim().match(/^([0-9]*\.?[0-9]+)(px)?$/i);
+            return m ? parseFloat(m[1]) : NaN;
+        }
+
+        // Đổi id trong từng SVG thành duy nhất để các hình không dùng nhầm clipPath/marker/gradient của nhau
+        let __svgSeq = 0;
+        function uniquifySvgIds(svg) {
+            if (svg.dataset.idsDone) return;
+            svg.dataset.idsDone = '1';
+            const withId = svg.querySelectorAll('[id]');
+            if (!withId.length) return;
+            const prefix = 'svg' + (++__svgSeq) + '_';
+            const map = {};
+            withId.forEach(n => { map[n.id] = prefix + n.id; });
+            const ids = Object.keys(map);
+            const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const urlRe = /url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g;
+            const fixUrls = str => str.replace(urlRe, (m, q, id) => map[id] ? `url(${q}#${map[id]}${q})` : m);
+
+            svg.querySelectorAll('*').forEach(n => {
+                if (n.tagName.toLowerCase() === 'style') {
+                    let css = fixUrls(n.textContent);
+                    css = css.replace(new RegExp('#(' + ids.map(esc).join('|') + ')(?![\\w-])', 'g'), '#' + prefix + '$1');
+                    n.textContent = css;
+                    return;
+                }
+                Array.from(n.attributes).forEach(a => {
+                    if (a.name === 'id' || a.value.indexOf('#') < 0) return;
+                    if ((a.name === 'href' || a.name === 'xlink:href') && a.value.charAt(0) === '#') {
+                        const id = a.value.slice(1);
+                        if (map[id]) n.setAttribute(a.name, '#' + map[id]);
+                    } else {
+                        const nv = fixUrls(a.value);
+                        if (nv !== a.value) n.setAttribute(a.name, nv);
+                    }
+                });
+            });
+            withId.forEach(n => { n.id = map[n.id]; });
+        }
+
+        // Chuẩn hóa SVG: id duy nhất + thêm viewBox nếu thiếu để SVG co giãn đúng
+        function normalizeSvgs() {
+            document.querySelectorAll(MEDIA_SVG_SEL).forEach(svg => {
+                if (svg.closest('mjx-container')) return;
+                uniquifySvgIds(svg);
+                if (svg.dataset.normalized) return;
+                const w = svgNum(svg.getAttribute('width'));
+                const h = svgNum(svg.getAttribute('height'));
+
+                if (!svg.hasAttribute('viewBox')) {
+                    if (w > 0 && h > 0) {
+                        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                    } else {
+                        try {   // đang bị ẩn thì getBBox lỗi -> sẽ thử lại khi phần chứa nó hiện ra
+                            const b = svg.getBBox();
+                            if (b.width && b.height)
+                                svg.setAttribute('viewBox', `${b.x - 2} ${b.y - 2} ${b.width + 4} ${b.height + 4}`);
+                        } catch (e) { return; }
+                    }
+                }
+                if (svg.hasAttribute('viewBox')) {
+                    if (w > 0) { svg.style.width = '100%'; svg.style.maxWidth = w + 'px'; }  // kích thước gốc làm trần
+                    svg.removeAttribute('height');
+                    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    svg.dataset.normalized = '1';
+                }
+            });
+        }
+
+        // Zoom: phóng to bằng cách tăng chiều rộng thật, khung tự cao theo, cuộn bằng thanh cuộn gốc
+        const __zoomRefresh = new Set();
+        let __zoomResizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(__zoomResizeTimer);
+            __zoomResizeTimer = setTimeout(() => __zoomRefresh.forEach(fn => fn()), 150);
+        });
+
+        function setupImageZoom() {
+            document.querySelectorAll(MEDIA_ALL_SEL).forEach(el => {
+                if (el.closest('.zoom-container') || el.closest('mjx-container') || el.classList.contains('no-zoom')) return;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'zoom-container';
+                const viewport = document.createElement('div');
+                viewport.className = 'zoom-viewport';
+                el.parentNode.insertBefore(wrapper, el);
+                viewport.appendChild(el);
+                wrapper.appendChild(viewport);
+                el.classList.add('zoom-media');
+
+                let scale = 1;
+                const STEP = 0.25, MIN = 1, MAX = 4;
+
+                const toolbar = document.createElement('div');
+                toolbar.className = 'zoom-toolbar';
+                const mk = (txt, title) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'zoom-btn'; b.innerHTML = txt; b.title = title;
+                    b.setAttribute('aria-label', title);
+                    return b;
+                };
+                const btnIn = mk('➕', 'Phóng to'), btnOut = mk('➖', 'Thu nhỏ'), btnReset = mk('↺', 'Mặc định');
+
+                function apply(newScale) {
+                    const cx = viewport.scrollWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth : 0.5;
+                    const cy = viewport.scrollHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight : 0.5;
+
+                    scale = Math.min(MAX, Math.max(MIN, Math.round(newScale * 100) / 100));
+
+                    el.classList.remove('zoomed');
+                    el.style.removeProperty('--zw');
+                    const base = el.getBoundingClientRect().width;   // chiều rộng vừa khung hiện tại
+                    if (scale > 1 && base > 0) {
+                        el.style.setProperty('--zw', (base * scale) + 'px');
+                        el.classList.add('zoomed');
+                        viewport.scrollLeft = cx * viewport.scrollWidth - viewport.clientWidth / 2;
+                        viewport.scrollTop = cy * viewport.scrollHeight - viewport.clientHeight / 2;
+                    }
+                    viewport.classList.toggle('can-pan', el.classList.contains('zoomed'));
+                    btnIn.disabled = scale >= MAX;
+                    btnOut.disabled = scale <= MIN;
+                }
+
+                btnIn.onclick = () => apply(scale + STEP);
+                btnOut.onclick = () => apply(scale - STEP);
+                btnReset.onclick = () => apply(1);
+                __zoomRefresh.add(() => { if (scale > 1) apply(scale); });
+
+                // Ctrl + lăn chuột để zoom, nhấp đúp để phóng to/reset
+                viewport.addEventListener('wheel', e => {
+                    if (!e.ctrlKey) return;
+                    e.preventDefault();
+                    apply(scale + (e.deltaY < 0 ? STEP : -STEP));
+                }, { passive: false });
+                viewport.addEventListener('dblclick', () => apply(scale > 1 ? 1 : 2));
+
+                // Kéo thả bằng chuột (cảm ứng dùng cuộn gốc của trình duyệt)
+                let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
+                viewport.addEventListener('pointerdown', e => {
+                    if (e.pointerType !== 'mouse' || !el.classList.contains('zoomed')) return;
+                    dragging = true; sx = e.clientX; sy = e.clientY; sl = viewport.scrollLeft; st = viewport.scrollTop;
+                    viewport.setPointerCapture(e.pointerId);
+                    viewport.classList.add('dragging');
+                });
+                viewport.addEventListener('pointermove', e => {
+                    if (!dragging) return;
+                    viewport.scrollLeft = sl - (e.clientX - sx);
+                    viewport.scrollTop = st - (e.clientY - sy);
+                });
+                const stop = () => { dragging = false; viewport.classList.remove('dragging'); };
+                viewport.addEventListener('pointerup', stop);
+                viewport.addEventListener('pointercancel', stop);
+
+                toolbar.append(btnIn, btnOut, btnReset);
+                wrapper.appendChild(toolbar);
+                apply(1);
+            });
+        }
+
+        // Bọc từng <table> trong khung cuộn ngang (bỏ qua bảng của MathJax hoặc bảng đã được bọc)
+        const MEDIA_TABLE_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' table').join(', ');
+        function wrapTables() {
+            document.querySelectorAll(MEDIA_TABLE_SEL).forEach(t => {
+                if (t.closest('mjx-container, .table-scroll, .table-responsive, #tblOverlay')) return;
+                if (!t.parentNode) return;
+                const w = document.createElement('div');
+                w.className = 'table-scroll';
+                t.parentNode.insertBefore(w, t);
+                w.appendChild(t);
+            });
+        }
+
+        // ---- Bảng rộng: gợi ý vuốt ngang, cột đầu cố định, nút xem toàn màn hình ----
+        const __tblRefresh = [];
+        window.addEventListener('resize', () => __tblRefresh.forEach(fn => fn()));
+        function tblState(box, sc) {
+            const over = sc.scrollWidth > sc.clientWidth + 2;
+            box.classList.toggle('has-scroll', over);
+            box.classList.toggle('at-end', !over || sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+        }
+        function enhanceTables() {
+            document.querySelectorAll('.table-responsive, .table-scroll').forEach(sc => {
+                if (sc.dataset.tblDone || sc.closest('#tblOverlay')) return;
+                const table = sc.querySelector('table');
+                if (!table || !sc.parentNode) return;
+                sc.dataset.tblDone = '1';
+                const box = document.createElement('div'); box.className = 'tbl-box';
+                const hint = document.createElement('div'); hint.className = 'tbl-hint';
+                const msg = document.createElement('span'); msg.textContent = '\u2194 Vuốt ngang để xem thêm';
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tbl-open'; btn.textContent = '\u26F6 Xem toàn màn hình';
+                btn.addEventListener('click', e => { e.stopPropagation(); openTableOverlay(table); });
+                hint.append(msg, btn);
+                const wrap = document.createElement('div'); wrap.className = 'tbl-wrap';
+                const fade = document.createElement('div'); fade.className = 'tbl-fade';
+                sc.parentNode.insertBefore(box, sc);
+                box.append(hint, wrap);
+                wrap.append(sc, fade);
+                const first = table.rows[0];
+                if (first && first.cells.length >= 4 && first.cells[0].colSpan === 1 && first.cells[0].rowSpan === 1) table.classList.add('sticky-first');
+                const upd = () => tblState(box, sc);
+                sc.addEventListener('scroll', upd, { passive: true });
+                if (window.ResizeObserver) new ResizeObserver(upd).observe(table);
+                __tblRefresh.push(upd);
+                upd();
+            });
+        }
+        let tblOv = null, tblScale = 1;
+        function closeTableOverlay() {
+            if (!tblOv) return;
+            tblOv.classList.remove('open');
+            document.documentElement.style.overflow = '';
+        }
+        function openTableOverlay(table) {
+            if (!tblOv) {
+                tblOv = document.createElement('div'); tblOv.id = 'tblOverlay';
+                tblOv.innerHTML = '<div class="tbl-ov-bar"><span class="ttl">Kéo để xem; A+ / A\u2212 đổi cỡ chữ</span>'
+                    + '<button type="button" class="zoom-btn" data-a="-">A\u2212</button><button type="button" class="zoom-btn" data-a="+">A+</button>'
+                    + '<button type="button" class="zoom-btn" data-a="x">\u2715 Đóng</button></div><div class="tbl-ov-body"></div>';
+                document.body.appendChild(tblOv);
+                tblOv.addEventListener('click', e => {
+                    const b = e.target.closest('button[data-a]');
+                    if (!b) return;
+                    if (b.dataset.a === 'x') { closeTableOverlay(); return; }
+                    tblScale = Math.min(2.6, Math.max(0.6, tblScale + (b.dataset.a === '+' ? 0.2 : -0.2)));
+                    tblOv.style.setProperty('--tbl-s', tblScale);
+                });
+                window.addEventListener('keydown', e => {                 // đang xem bảng: không để phím chuyển câu / slide
+                    if (!tblOv.classList.contains('open')) return;
+                    e.stopImmediatePropagation();
+                    if (e.key === 'Escape') closeTableOverlay();
+                }, true);
+            }
+            const body = tblOv.querySelector('.tbl-ov-body');
+            body.innerHTML = '';
+            const c = table.cloneNode(true);
+            c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+            c.classList.remove('sticky-first');
+            body.appendChild(c);
+            tblScale = 1;
+            tblOv.style.setProperty('--tbl-s', 1);
+            tblOv.classList.add('open');
+            document.documentElement.style.overflow = 'hidden';
+            body.scrollTo(0, 0);
+        }
+
+        function initMedia() { wrapTables(); enhanceTables(); normalizeSvgs(); setupImageZoom(); }
+
+        window.addEventListener('load', () => setTimeout(initMedia, 300));
+
+    </script>
+<script>
+(function () {
+    'use strict';
+    var CFG = {"s": "eG3sLA/EdxlYprWPU1GHeQ==", "i": 60000, "c": "XZaK98zB2z6n6xZm", "m": "quiz", "g": "#viewSolBtn", "r": false, "t": false};
+    // ---------------- SHA-256 / PBKDF2 (thuần JS, dùng WebCrypto khi có) ----------------
+    var K = new Int32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+        0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb,
+        0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f,
+        0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+    var IV = new Int32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    var W = new Int32Array(64);
+    function blk(H, m, o) {
+        var i, x, y, t1, t2;
+        for (i = 0; i < 16; i++) W[i] = m[o + 4 * i] << 24 | m[o + 4 * i + 1] << 16 | m[o + 4 * i + 2] << 8 | m[o + 4 * i + 3];
+        for (i = 16; i < 64; i++) {
+            x = W[i - 15]; y = W[i - 2];
+            W[i] = (W[i - 16] + ((x >>> 7 | x << 25) ^ (x >>> 18 | x << 14) ^ (x >>> 3)) + W[i - 7] +
+                    ((y >>> 17 | y << 15) ^ (y >>> 19 | y << 13) ^ (y >>> 10))) | 0;
+        }
+        var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+        for (i = 0; i < 64; i++) {
+            t1 = (h + ((e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0;
+            t2 = (((a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+            h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H[0] = H[0] + a | 0; H[1] = H[1] + b | 0; H[2] = H[2] + c | 0; H[3] = H[3] + d | 0;
+        H[4] = H[4] + e | 0; H[5] = H[5] + f | 0; H[6] = H[6] + g | 0; H[7] = H[7] + h | 0;
+    }
+    function out(H, d, o) {
+        for (var i = 0; i < 8; i++) { var x = H[i]; d[o + 4 * i] = x >>> 24; d[o + 4 * i + 1] = x >>> 16 & 255; d[o + 4 * i + 2] = x >>> 8 & 255; d[o + 4 * i + 3] = x & 255; }
+    }
+    function cat() {
+        var n = 0, i, o = 0;
+        for (i = 0; i < arguments.length; i++) n += arguments[i].length;
+        var r = new Uint8Array(n);
+        for (i = 0; i < arguments.length; i++) { r.set(arguments[i], o); o += arguments[i].length; }
+        return r;
+    }
+    function sha256(b) {
+        var n = b.length, nb = ((n + 72) >> 6) << 6, m = new Uint8Array(nb), H = new Int32Array(IV), r = new Uint8Array(32);
+        m.set(b); m[n] = 0x80;
+        var hi = Math.floor(n / 0x20000000), lo = (n * 8) >>> 0;
+        m[nb - 8] = hi >>> 24; m[nb - 7] = hi >>> 16 & 255; m[nb - 6] = hi >>> 8 & 255; m[nb - 5] = hi & 255;
+        m[nb - 4] = lo >>> 24; m[nb - 3] = lo >>> 16 & 255; m[nb - 2] = lo >>> 8 & 255; m[nb - 1] = lo & 255;
+        for (var o = 0; o < nb; o += 64) blk(H, m, o);
+        out(H, r, 0);
+        return r;
+    }
+    function hmac(k, msg) {
+        if (k.length > 64) k = sha256(k);
+        var ip = new Uint8Array(64), op = new Uint8Array(64);
+        for (var i = 0; i < 64; i++) { var x = i < k.length ? k[i] : 0; ip[i] = x ^ 0x36; op[i] = x ^ 0x5c; }
+        return sha256(cat(op, sha256(cat(ip, msg))));
+    }
+    function pbkdf2js(pw, salt, it) {                       // PBKDF2-HMAC-SHA256, 32 byte
+        if (pw.length > 64) pw = sha256(pw);
+        var ip = new Uint8Array(64), op = new Uint8Array(64), i, c;
+        for (i = 0; i < 64; i++) { var x = i < pw.length ? pw[i] : 0; ip[i] = x ^ 0x36; op[i] = x ^ 0x5c; }
+        var Hi = new Int32Array(IV), Ho = new Int32Array(IV), H = new Int32Array(8), buf = new Uint8Array(64);
+        blk(Hi, ip, 0); blk(Ho, op, 0);
+        var u = hmac(pw, cat(salt, [0, 0, 0, 1])), t = new Uint8Array(u);
+        for (c = 1; c < it; c++) {
+            buf.fill(0); buf.set(u); buf[32] = 0x80; buf[62] = 3;        // 64 + 32 byte = 768 bit
+            H.set(Hi); blk(H, buf, 0); out(H, buf, 0);
+            buf.fill(0, 32); buf[32] = 0x80; buf[62] = 3;
+            H.set(Ho); blk(H, buf, 0); out(H, u, 0);
+            for (i = 0; i < 32; i++) t[i] ^= u[i];
+        }
+        return t;
+    }
+    function pbkdf2(pw, salt, it) {
+        var js = function () { return pbkdf2js(pw, salt, it); };
+        var s = null;
+        try { s = window.TTH_KHOA_JS ? null : (window.crypto && window.crypto.subtle) || null; } catch (e) { s = null; }
+        if (s) {
+            try {
+                return s.importKey('raw', pw, { name: 'PBKDF2' }, false, ['deriveBits'])
+                    .then(function (k) { return s.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: it }, k, 256); })
+                    .then(function (b) { return new Uint8Array(b); }, js);
+            } catch (e) { /* dùng bản thuần JS */ }
+        }
+        return new Promise(function (ok) { setTimeout(function () { ok(js()); }, 30); });
+    }
+    function utf8(s) {
+        if (window.TextEncoder) return new TextEncoder().encode(s);
+        var b = unescape(encodeURIComponent(s)), r = new Uint8Array(b.length);
+        for (var i = 0; i < b.length; i++) r[i] = b.charCodeAt(i);
+        return r;
+    }
+    function deUtf8(a) {
+        if (window.TextDecoder) return new TextDecoder('utf-8').decode(a);
+        var s = '';
+        for (var i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192));
+        return decodeURIComponent(escape(s));
+    }
+    function b64(s) {
+        var b = atob(s), r = new Uint8Array(b.length);
+        for (var i = 0; i < b.length; i++) r[i] = b.charCodeAt(i);
+        return r;
+    }
+    function normPw(s) {
+        s = String(s == null ? '' : s);
+        if (s.normalize) s = s.normalize('NFC');
+        return s.replace(/^\s+|\s+$/g, '');
+    }
+    // mật khẩu đúng -> {e: khóa giải mã}, sai -> null
+    function moKhoa(pw, cfg) {
+        pw = normPw(pw);
+        if (!pw || !cfg) return Promise.resolve(null);
+        return pbkdf2(utf8(pw), b64(cfg.s), cfg.i).then(function (dk) {
+            var kE = sha256(cat(dk, [0x45])), kM = sha256(cat(dk, [0x4d]));
+            var c = sha256(cat(kM, utf8('tth-sol-check'))), w = b64(cfg.c);
+            for (var i = 0; i < w.length; i++) if (c[i] !== w[i]) return null;
+            return { e: kE };
+        });
+    }
+    function giaiMa(kE, data) {                             // data = nonce(12) ‖ bản mã
+        var n = Math.max(0, data.length - 12), r = new Uint8Array(n), m = new Uint8Array(64), H = new Int32Array(8), ks = new Uint8Array(32);
+        m.set(kE, 0); m.set(data.subarray(0, 12), 32); m[48] = 0x80; m[62] = 0x01; m[63] = 0x80;   // 48 byte = 384 bit
+        for (var j = 0, o = 0; o < n; j++, o += 32) {
+            m[44] = j >>> 24; m[45] = j >>> 16 & 255; m[46] = j >>> 8 & 255; m[47] = j & 255;
+            H.set(IV); blk(H, m, 0); out(H, ks, 0);
+            for (var i = 0; i < 32 && o + i < n; i++) r[o + i] = data[12 + o + i] ^ ks[i];
+        }
+        return r;
+    }
+    window.TTHKhoa = {
+        kiemTra: function (pw, cfg) { return moKhoa(pw, cfg).then(function (k) { return !!k; }); },
+        daMo: function () { return unlocked; }
+    };
+
+    // ---------------- chặn nút xem lời giải tới khi nhập đúng mật khẩu ----------------
+    var unlocked = false, pending = null, box = null, inp = null, err = null, okBtn = null, busy = false, fails = 0, waitUntil = 0;
+    if (!CFG) return;                                       // trang chỉ dùng bộ kiểm tra mật khẩu (vd làm lại đề)
+    var RE_ALL = /(tất cả|toàn bộ)/i, RE_SOL = /(lời giải|đáp án)/i;
+    function isGate(b) {
+        var t = b.textContent || '';
+        if (!(b.closest(CFG.g) || (CFG.r && RE_ALL.test(t) && RE_SOL.test(t)))) return false;
+        var c = b.closest('.slide, .q, .question');            // nút của một câu: chỉ chặn khi câu đó có lời giải bị khóa
+        return c ? !!c.querySelector('[data-sol]') : true;
+    }
+    function moTatCa(kE) {
+        unlocked = true;
+        var ds = [];
+        Array.prototype.forEach.call(document.querySelectorAll('[data-sol]'), function (el) {
+            try { el.innerHTML = deUtf8(giaiMa(kE, b64(el.getAttribute('data-sol')))); }
+            catch (e) { el.innerHTML = '<i>Không giải mã được lời giải.</i>'; }
+            el.removeAttribute('data-sol');
+            if (!el.classList.contains('tex2jax_ignore')) ds.push(el);
+        });
+        if (CFG.t && ds.length) {
+            var go = function () {
+                if (!(window.MathJax && MathJax.startup && MathJax.startup.promise && MathJax.typesetPromise)) { setTimeout(go, 150); return; }
+                MathJax.startup.promise = MathJax.startup.promise
+                    .then(function () { return MathJax.typesetPromise(ds); })
+                    .then(function () { ds.forEach(function (d) { d.setAttribute('data-ts', '1'); }); if (typeof initMedia === 'function') initMedia(); })
+                    .catch(function (e) { console.warn(e); });
+            };
+            go();
+        }
+        try { document.dispatchEvent(new CustomEvent('tth-sol-mo')); } catch (e) { /* trình duyệt cũ */ }
+    }
+    function build() {
+        if (box) return;
+        box = document.createElement('div');
+        box.className = 'lz-lock';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.innerHTML = '<div class="lz-lock-box"><h4>🔒 Mở khóa lời giải</h4>' +
+            '<p>Nhập mật khẩu của giáo viên để xem ' + (CFG.m === 'exam' || CFG.m === 'quiz' ? 'đáp án và lời giải' : 'lời giải') + '.</p>' +
+            '<input type="password" autocomplete="off" placeholder="Mật khẩu…">' +
+            '<div class="lz-lock-err"></div>' +
+            '<div class="lz-lock-btns"><button type="button" class="cancel">Hủy</button><button type="button" class="ok">Mở khóa</button></div></div>';
+        document.body.appendChild(box);
+        inp = box.querySelector('input');
+        err = box.querySelector('.lz-lock-err');
+        okBtn = box.querySelector('.ok');
+        okBtn.onclick = submit;
+        box.querySelector('.cancel').onclick = close;
+        box.addEventListener('click', function (e) { if (e.target === box) close(); });
+        inp.addEventListener('keydown', function (e) {
+            e.stopPropagation();
+            if (e.key === 'Enter') { e.preventDefault(); submit(); }
+            else if (e.key === 'Escape') { e.preventDefault(); close(); }
+        });
+    }
+    function open(btn) {
+        build();
+        pending = btn;
+        inp.value = ''; inp.classList.remove('bad'); err.textContent = ''; err.className = 'lz-lock-err';
+        box.classList.add('open');
+        setTimeout(function () { try { inp.focus(); } catch (e) {} }, 30);
+    }
+    function close() { if (box) box.classList.remove('open'); pending = null; }
+    function bad(msg) {
+        err.className = 'lz-lock-err';
+        err.textContent = msg;
+        inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad');
+        try { inp.select(); } catch (e) {}
+    }
+    function submit() {
+        if (busy) return;
+        var now = Date.now();
+        if (now < waitUntil) { bad('Nhập sai nhiều lần. Chờ ' + Math.ceil((waitUntil - now) / 1000) + ' giây rồi thử lại.'); return; }
+        if (!normPw(inp.value)) { bad('Hãy nhập mật khẩu.'); return; }
+        busy = true; okBtn.disabled = true;
+        err.className = 'lz-lock-err wait'; err.textContent = 'Đang kiểm tra…';
+        moKhoa(inp.value, CFG).then(function (k) {
+            busy = false; okBtn.disabled = false;
+            if (!k) {
+                fails++;
+                if (fails >= 5) { fails = 0; waitUntil = Date.now() + 30000; bad('Nhập sai 5 lần. Chờ 30 giây rồi thử lại.'); }
+                else bad('Mật khẩu không đúng!');
+                return;
+            }
+            moTatCa(k.e);
+            var b = pending;
+            close();
+            if (b && document.contains(b)) b.click();          // làm tiếp việc của nút vừa bấm
+        }, function (e) {
+            busy = false; okBtn.disabled = false;
+            bad('Không kiểm tra được mật khẩu: ' + (e && e.message ? e.message : e));
+        });
+    }
+    // pha bắt (capture) chạy TRƯỚC các trình xử lý của trang nên chặn được cả nút gắn trực tiếp / onclick
+    document.addEventListener('click', function (e) {
+        if (unlocked || !e.target || !e.target.closest) return;
+        var b = e.target.closest('button, a, [role="button"], input[type="button"]');
+        if (!b || !isGate(b)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        open(b);
+    }, true);
+})();
+</script>
+</body>
+</html>

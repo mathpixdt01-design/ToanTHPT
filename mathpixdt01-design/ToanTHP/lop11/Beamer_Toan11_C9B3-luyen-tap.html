@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐẠO HÀM CẤP HAI - Luyện tập</title>
+    <style>
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f7fbff; color: #1c2b3a; line-height: 1.6; }
+ 
+        .topbar { position: sticky; top: 0; z-index: 50; background: #1e88e5; color: #fff; padding: 8px 14px 6px; box-shadow: 0 2px 6px rgba(30,136,229,.25); }
+        .topbar .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; max-width: 820px; margin: auto; }
+        .topbar h1 { margin: 0; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+        .stats { font-size: 13px; opacity: .95; }
+        .bar { max-width: 820px; margin: 6px auto 0; height: 6px; background: rgba(255,255,255,.35); border-radius: 3px; overflow: hidden; }
+        .bar > i { display: block; height: 100%; width: 0; background: #fff; transition: width .3s; }
+        .tbtn { background: #fff; color: #1565c0; border: none; border-radius: 4px; padding: 5px 12px; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .tbtn:hover { background: #e3f0fb; }
+ 
+        main { max-width: 820px; margin: auto; padding: 14px; }
+        details.settings { background: #fff; border: 1px solid #b3d4fc; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; }
+        details.settings summary { cursor: pointer; font-weight: bold; color: #1565c0; }
+        .setrow { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 6px; font-size: 14px; }
+        .setrow label { cursor: pointer; }
+        .setbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .sbtn { background: #1e88e5; color: #fff; border: none; border-radius: 4px; padding: 7px 14px; cursor: pointer; font-weight: bold; }
+        .sbtn:hover { background: #1565c0; }
+        .sbtn.warn { background: #ef6c00; }
+        .sbtn.warn:hover { background: #e65100; }
+        #note { font-size: 12px; color: #8a5a00; margin-top: 6px; min-height: 1em; }
+ 
+        h3.parttitle { color: #1565c0; border-bottom: 2px solid #b3d4fc; padding-bottom: 5px; margin: 26px 0 12px; text-transform: uppercase; font-size: 17px; }
+ 
+        .question { background: #eef6fc; border: 2px solid #b3d4fc; border-radius: 6px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+        .question:not(.shown) { display: none; }
+        .question.s-correct { border-color: #28a745; }
+        .question.s-wrong { border-color: #dc3545; }
+        .question.s-partial { border-color: #ff9800; }
+        .hide-done .question.done-hide { display: none; }
+        .qtext { margin-bottom: 12px; word-wrap: break-word; }
+        mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+ 
+        #moreWrap { text-align: center; margin: 6px 0 26px; }
+        #moreBtn { background: #fff; color: #1565c0; border: 2px dashed #1e88e5; border-radius: 6px; padding: 10px 22px; font-weight: bold; cursor: pointer; }
+        #moreBtn:hover { background: #e3f0fb; }
+ 
+        .opt { display: flex; gap: 8px; align-items: flex-start; background: #fff; border: 1px solid #b3d4fc; border-radius: 4px; padding: 9px 11px; margin: 7px 0; cursor: pointer; transition: .2s; }
+        .opt:hover:not(.locked) { background: #e3f0fb; border-color: #1e88e5; }
+        .opt:focus-visible, .tfb button:focus-visible { outline: 3px solid #ff9800; outline-offset: 1px; }
+        .opt.locked { cursor: default; }
+        .opt.locked:not(.correct):not(.wrong) { opacity: .55; }
+        .opt.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .lab { font-weight: bold; min-width: 1.7em; }
+        .ob { flex: 1; min-width: 0; overflow-x: auto; }
+ 
+        .tfrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid #b3d4fc; border-radius: 4px; padding: 8px 10px; margin: 7px 0; }
+        .tfrow.r-ok { border-color: #28a745; }
+        .tfrow.r-bad { border-color: #dc3545; }
+        .tfc { flex: 1 1 60%; min-width: 0; overflow-x: auto; }
+        .tfb { display: flex; gap: 8px; }
+        .tfb button { padding: 6px 16px; font-weight: bold; border: 2px solid #b3d4fc; background: #fff; border-radius: 5px; cursor: pointer; }
+        .tfb button:hover:not(:disabled) { background: #e3f0fb; }
+        .tfb button:disabled { cursor: default; }
+        .tfb button.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .tfb button.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+ 
+        .shortrow { display: flex; gap: 8px; flex-wrap: wrap; }
+        .sans { width: 190px; max-width: 100%; padding: 9px 12px; font-size: 18px; font-weight: bold; border: 2px solid #1e88e5; border-radius: 5px; color: #1565c0; }
+        .sans.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .sans.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .chk { background: #ffc107; border: none; border-radius: 5px; padding: 0 18px; font-weight: bold; cursor: pointer; min-height: 42px; }
+        .chk:disabled { background: #ccc; cursor: default; }
+        .true-ans { margin-top: 10px; color: #28a745; font-weight: bold; }
+ 
+        .fb { margin-top: 8px; font-weight: bold; min-height: 1.2em; }
+        .f-correct { color: #28a745; } .f-wrong { color: #dc3545; } .f-partial { color: #ef6c00; }
+        .qtools { margin-top: 6px; }
+        .sol-btn { background: #17a2b8; color: #fff; border: none; border-radius: 4px; padding: 6px 14px; cursor: pointer; font-weight: bold; }
+        .sol-btn:hover { background: #138496; }
+        .solution-box { display: none; margin-top: 12px; padding: 14px; background: #e8f4fc; border-left: 5px solid #0288d1; border-radius: 4px; overflow-x: auto; }
+ 
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px; }
+        .modal.open { display: flex; }
+        .mbox { background: #fff; border-radius: 10px; width: 100%; max-width: 440px; padding: 22px 22px 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-height: 92vh; overflow-y: auto; }
+        .mbox h2 { margin: 0 0 4px; color: #1565c0; }
+        .bigscore { font-size: 40px; font-weight: bold; color: #e53935; line-height: 1.2; }
+        .pct { font-size: 18px; color: #555; margin-bottom: 6px; }
+        #sumMsg { margin: 4px 0 10px; color: #333; }
+        .plist { list-style: none; padding: 0; margin: 10px 0 14px; text-align: left; }
+        .plist li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed #cfe0f1; padding: 6px 0; font-size: 14px; }
+        .mbtns { display: flex; flex-direction: column; gap: 8px; }
+ 
+        /* --- SVG / ẢNH + KHUNG ZOOM DÙNG CHUNG (khung tự co giãn, không đặt chiều cao cố định) --- */
+        :root {
+            --zoom-accent: #1e88e5; --zoom-accent-hover: #1565c0;
+            --zoom-border: #b3d4fc; --zoom-bar-bg: #eef6fc; --zoom-max-h: none;
+        }
+        svg { max-width: 100%; height: auto; display: block; margin: 10px auto; overflow: visible; }
+        svg text { font-family: Arial, sans-serif; }
+        img { max-width: 100%; height: auto; }
+        .zoom-container { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; }
+        .zoom-viewport {
+            flex: 1 1 auto; min-width: 0;
+            overflow: auto; -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--zoom-border); border-radius: 4px; background: #fff;
+            box-sizing: border-box; padding: 4px;
+        }
+        /* chỉ giới hạn chiều cao và giữ cuộn bên trong khi ảnh đang được phóng to */
+        .zoom-viewport.can-pan { cursor: grab; max-height: var(--zoom-max-h); overscroll-behavior: contain; }
+        .zoom-viewport.dragging { cursor: grabbing; user-select: none; }
+        .zoom-toolbar { display: flex; flex-direction: column; gap: 5px; background: var(--zoom-bar-bg); padding: 5px; border-radius: 4px; border: 1px solid var(--zoom-border); flex-shrink: 0; }
+        .zoom-btn { background: var(--zoom-accent); color: #fff; border: none; padding: 6px 10px; font-size: 14px; border-radius: 4px; cursor: pointer; transition: background .2s, opacity .2s; white-space: nowrap; }
+        .zoom-btn:hover:not(:disabled) { background: var(--zoom-accent-hover); }
+        .zoom-btn:disabled { background: #ccc; cursor: not-allowed; opacity: .6; }
+        .zoom-media { display: block; margin: 0 auto; max-width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+        .zoom-media.zoomed { width: var(--zw) !important; max-width: none !important; height: auto !important; }
+        /* --- BẢNG DÀI: bọc trong khung cuộn ngang, không làm tràn lề --- */
+        .table-scroll { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 10px 0; }
+        .table-scroll > table { margin: 0; max-width: 100%; border-collapse: collapse; }
+        .table-scroll th, .table-scroll td { overflow-wrap: break-word; }
+        /* .table-responsive do TeX2HTML tạo ra: trước đây chỉ mẫu làm bài có CSS này nên bảng rộng bị tràn ở trình chiếu / luyện tập */
+        .table-responsive { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 15px 0; }
+        /* --- BẢNG RỘNG TRÊN ĐIỆN THOẠI: gợi ý vuốt ngang, cột đầu cố định, xem toàn màn hình --- */
+        .tbl-box { position: relative; margin: 12px 0; max-width: 100%; min-width: 0; }
+        .tbl-box > .tbl-wrap { position: relative; }
+        .tbl-box .table-responsive, .tbl-box .table-scroll { margin: 0; }
+        .tbl-hint { display: none; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 12.5px; color: #5f7b94; }
+        .tbl-box.has-scroll > .tbl-hint { display: flex; }
+        .tbl-open { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--zoom-border); background: var(--zoom-bar-bg); color: var(--zoom-accent-hover); cursor: pointer; white-space: nowrap; }
+        .tbl-fade { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 30px; pointer-events: none; background: linear-gradient(to right, rgba(255,255,255,0), rgba(120,140,160,.28)); }
+        .tbl-box.has-scroll:not(.at-end) .tbl-fade { display: block; }
+        .tbl-box.has-scroll table.sticky-first tr > :first-child { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 2px 0 4px -2px rgba(0,0,0,.35); }
+        @media (max-width: 600px) {
+            .tbl-box td, .tbl-box th { font-size: 14px; padding: 4px 7px !important; }
+        }
+        #tblOverlay { position: fixed; inset: 0; z-index: 99999; background: #fff; display: none; flex-direction: column; }
+        #tblOverlay.open { display: flex; }
+        .tbl-ov-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--zoom-bar-bg); border-bottom: 1px solid var(--zoom-border); }
+        .tbl-ov-bar .ttl { flex: 1; min-width: 0; font-size: 13px; font-weight: bold; color: #333; }
+        .tbl-ov-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px; touch-action: pan-x pan-y; }
+        .tbl-ov-body table { margin: 0; width: auto; max-width: none; border-collapse: collapse; font-size: calc(15px * var(--tbl-s, 1)); }
+        .tbl-ov-body td, .tbl-ov-body th { font-size: inherit !important; padding: 5px 9px; }
+
+        
+        /* ===== Bổ sung của bộ chuyển đổi TeX2HTML (PyQt6) ===== */
+        .tp { margin: 6px 0; }
+        .center { text-align: center; }
+        /* Huy hiệu mức độ khó (suy ra từ ID câu hỏi, HTML bài giảng) */
+        .lvl { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 12px; border: 1px solid; font-size: 12px; font-weight: bold; line-height: 1.6; white-space: nowrap; vertical-align: middle; cursor: help; }
+        .lvl .dots { letter-spacing: 1px; margin-right: 4px; }
+        .lvl.lv1 { background: #e6f4ea; border-color: #34a853; color: #1b6b32; }
+        .lvl.lv2 { background: #e3f0fb; border-color: #4a90d9; color: #0d47a1; }
+        .lvl.lv3 { background: #fff3e0; border-color: #fb8c00; color: #8a4b00; }
+        .lvl.lv4 { background: #fdeaea; border-color: #e53935; color: #a31515; }
+        .figure svg, .figure img { max-width: 100%; height: auto; }
+        .fig-error { color: #b00020; border: 1px dashed #b00020; padding: 6px 10px; text-align: center; margin: 8px 0; font-size: 14px; }
+        .fbox { border: 1px solid currentColor; padding: 0 4px; }
+        blockquote { margin: 8px 20px; }
+        img { max-width: 100%; height: auto; }
+        ul, ol { margin: 6px 0; padding-left: 24px; }
+        ul.desc, li.cl { list-style: none; }
+        li.cl .lbl { font-weight: bold; margin-right: .4em; }
+        ol[class^="paren-"] { list-style: none; counter-reset: pc; padding-left: 2.2em; }
+        ol[class^="paren-"] > li { counter-increment: pc; position: relative; margin: 4px 0; }
+        ol[class^="paren-"] > li::before { position: absolute; left: -2.2em; width: 2em; text-align: right; font-weight: bold; }
+        ol.paren-a > li::before { content: counter(pc, lower-alpha) ")"; }
+        ol.paren-A > li::before { content: counter(pc, upper-alpha) ")"; }
+        ol.paren-i > li::before { content: counter(pc, lower-roman) ")"; }
+        ol.paren-I > li::before { content: counter(pc, upper-roman) ")"; }
+        ol.paren-1 > li::before { content: counter(pc, decimal) ")"; }
+        table.tex-table { border-collapse: collapse; margin: 8px auto; }
+        table.tex-table td { padding: 4px 10px; }
+        table.tex-table.bordered td { border: 1px solid #555; }
+        .tex-fa { margin: 0 .25em; font-style: normal; }
+        .nbox { border: 1px solid #b3d4fc; border-left: 4px solid #1e88e5; border-radius: 6px; margin: 8px 0; background: #f7fbff; text-align: left; }
+        .nbox-h { font-weight: bold; padding: 4px 10px; background: #e8f4fc; border-radius: 6px 6px 0 0; }
+        .nbox-b { padding: 2px 10px 6px; }
+        .nbox-sub { font-weight: normal; font-style: italic; }
+        .nbox.n-k-def { border-left-color: #1e88e5; }
+        .nbox.n-k-thm { border-left-color: #8e44ad; }
+        .nbox.n-k-note { border-left-color: #43a047; }
+        .nbox.n-k-warn { border-left-color: #e53935; }
+        .nbox.n-k-key { border-left-color: #fb8c00; }
+        .nbox.n-k-sum { border-left-color: #00838f; }
+        .nbox.n-k-try, .nbox.n-k-ask { border-left-color: #6d4c41; }
+
+
+ 
+        /* ---- THANH ĐIỀU HƯỚNG CỐ ĐỊNH Ở CUỐI TRANG (kèm footer) ---- */
+        body { padding-bottom: 64px; }
+        .question { scroll-margin-top: 84px; }
+        .question.flash { animation: flash 1.6s ease; }
+        @keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,152,0,0); } 30% { box-shadow: 0 0 0 6px rgba(255,152,0,.7); } }
+        .navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 2px solid #b3d4fc; box-shadow: 0 -2px 8px rgba(0,0,0,.08); padding: 6px 12px; }
+        .navin { max-width: 820px; margin: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nbtn { background: #1e88e5; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap; }
+        .nbtn:hover { background: #1565c0; }
+        .jump { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #1565c0; font-weight: bold; white-space: nowrap; }
+        .jump input { width: 62px; padding: 5px 6px; border: 2px solid #1e88e5; border-radius: 4px; font-size: 14px; text-align: center; }
+        .nav-credit { margin-left: auto; font-size: 12px; color: #5f7b94; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40%; }
+        .nav-credit:empty { display: none; }
+        #tocModal .mbox { max-width: 540px; }
+        .tocleg { display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; margin: 8px 0 10px; font-size: 12px; }
+        .tocleg span { padding: 1px 9px; border: 2px solid; border-radius: 12px; }
+        .tocgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 7px; margin-bottom: 14px; }
+        .tocitem { min-height: 40px; border: 2px solid; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
+        .tocitem:hover { filter: brightness(.94); }
+        .t-none { background: #e2eefb; border-color: #1e88e5; color: #0d47a1; }
+        .t-correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .t-wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .t-partial { background: #fff3cd; border-color: #ff9800; color: #7a4b00; }
+        @media (max-width: 600px) {
+            main { padding: 10px; } .question { padding: 10px; } .tfc { flex-basis: 100%; }
+            body { padding-bottom: 92px; }
+            .navin { justify-content: center; }
+            .nav-credit { flex-basis: 100%; max-width: 100%; margin-left: 0; text-align: center; font-size: 11px; }
+        }
+    </style>
+ 
+    <script>
+        window.MathJax = {
+          tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']], processEscapes: true, macros: {"wideparen": ["\\overset{\\frown}{#1}", 1], "overarc": ["\\overset{\\frown}{#1}", 1], "colorInterval": "white", "skipInterval": "0.4cm", "Interval": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw[color=\\colorInterval] decorate[decoration={ticks,amplitude=3pt,segment length=1mm}] {(a)--(b)};\n", 4], "IntervalR": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,-3pt) -- (3pt,3pt);\n }}] {(a)--(b)};\n", 4], "IntervalL": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw decorate[decoration={\n\t\tmarkings,\n\t\tmark=between positions 0 and 1 step 1mm\n with\n {\n\t\t\\draw[color=\\colorInterval] (-3pt,3pt) -- (3pt,-3pt);\n }\n\t\t}\n\t\t] {(a)--(b)};\n", 4], "IntervalLF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\fill[pattern=north west lines,pattern color=\\colorInterval](#2,-3pt)rectangle(#4,3pt);\n", 4], "IntervalRF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\fill[pattern=north east lines,pattern color=\\colorInterval](#2,-3pt)rectangle(#4,3pt);\n", 4], "pre": "0", "next": "2", "IntervalLR": ["\n\\def\\pre{#1}\n\\def\\next{#2}\n", 2], "IntervalG": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw[color=\\colorInterval] decorate[decoration={ticks,amplitude=3pt,segment length=1mm}] {(a)--(b)};\n", 4], "IntervalGL": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,3pt) -- (3pt,-3pt);\n }}] {(a)--(b)};\n", 4], "IntervalGR": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,-3pt) -- (3pt,3pt);\n }}] {(a)--(b)};\n", 4], "IntervalGLF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\fill[pattern=north west lines,pattern color=\\colorInterval](\\pre,-3pt)rectangle(\\next,3pt);\n", 4], "IntervalGRF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\fill[pattern=north east lines,pattern color=\\colorInterval](\\pre,-3pt)rectangle(\\next,3pt);\n", 4], "tikzsetnextfilename": ["", 1]} },
+          startup: { typeset: false },
+          options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+.lz-lock { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(0,0,0,.5); }
+.lz-lock.open { display: flex; }
+.lz-lock-box { background: #fff; color: #1c2b3a; width: 100%; max-width: 360px; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); font-family: Arial, sans-serif; }
+.lz-lock-box h4 { margin: 0 0 6px; color: #1565c0; font-size: 18px; }
+.lz-lock-box p { margin: 0 0 12px; font-size: 14px; color: #555; }
+.lz-lock-box input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px; border: 2px solid #1e88e5; border-radius: 6px; }
+.lz-lock-box input.bad { border-color: #dc3545; animation: lzshake .3s; }
+.lz-lock-err { min-height: 1.3em; margin: 6px 0 2px; font-size: 13px; color: #dc3545; font-weight: bold; }
+.lz-lock-err.wait { color: #555; font-weight: normal; }
+.lz-lock-btns { display: flex; gap: 8px; margin-top: 8px; }
+.lz-lock-btns button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; color: #fff; background: #1e88e5; }
+.lz-lock-btns button.cancel { background: #6c757d; }
+.lz-lock-btns button:disabled { opacity: .6; cursor: default; }
+.sol-locked { color: #6c757d; font-style: italic; }
+@keyframes lzshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+</style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="row">
+            <h1>ĐẠO HÀM CẤP HAI</h1>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="stats" id="stStats"></span>
+                <button type="button" class="tbtn" id="btnResult">Kết quả</button>
+            </div>
+        </div>
+        <div class="bar"><i id="barFill"></i></div>
+    </div>
+ 
+    <main>
+        <details class="settings">
+            <summary>⚙ Tuỳ chọn luyện tập</summary>
+            <div class="setrow">
+                <label><input type="checkbox" id="optSQ"> Trộn thứ tự câu hỏi</label>
+                <label><input type="checkbox" id="optSC"> Trộn thứ tự phương án (phần 1)</label>
+                <label><input type="checkbox" id="optHide"> Ẩn các câu đã làm đúng</label>
+            </div>
+            <div class="setbtns">
+                <button type="button" class="sbtn" id="btnRetry">Làm lại câu chưa đúng</button>
+                <button type="button" class="sbtn warn" id="btnRestart">Làm lại từ đầu</button>
+            </div>
+            <div id="note"></div>
+        </details>
+ 
+        <section class="part" data-part="1" data-off="0" data-cont="1"><h3 class="parttitle">PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn</h3><div class="qlist"><div class="question" id="q_P1_1" data-id="P1_1" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">1</span>:</b> Nếu $f'(x)=x^5$ thì</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$f''(x)=x^4$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$f''(x)=5 x^4$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$f''(x)=20 x^3$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$f''(x)=\dfrac{x^6}{6}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="mG9sjCUcFJR+Qte6UkYKmWSeNJgUAg/0rsuKlq/S5ChXxF0MMwGiwCmhVqlAkaudTkNrsbzDpEx7jdCjaLWKvDEGFfiSzteGuB9yOsUCn92YFyGdN/Ev5PYrkMNMSTLxlvQqBxujaKSh"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_2" data-id="P1_2" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">2</span>:</b> Nếu $f(x)=x^5$ thì</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$f''(x)=x^4$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$f''(x)=5 x^4$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$f''(x)=20 x^3$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$f''(x)=\dfrac{x^6}{6}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="nYJ4tEqsDylC/meYlBH+NNjBd5oNF41a2l5J6Ll86PESvSTju98toQ8n2cfNDCF5PJLOVVP58cOdrEPYNUSQEU3tVd/gnzEnrI1HLKVhhb7RmmsK4IdPsYfO6jmdvtNLXa111NHzkU1OW14JPk03oMZwliXDXpvNrvs0+4IFapx6V90Gh7W3hTUV3wb947+gkjNGaWWUPIwt+Gpk+G6Pt6kWOKoByD5VNpkAxcejedPg9ho8CvzFmJ6cW6qGTWqVa1evvBBAB5tA1IGXWUw+Jw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_3" data-id="P1_3" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">3</span>:</b> Phát biểu nào sau đây là đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$(\sin x)''=\cos x$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$(\sin x)''=-\cos x$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$(\sin x)''=\sin x$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$(\sin x)''=-\sin x$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="5yXs/wm/gs2Mxo6wjxzUhuL2FHDFBiLkut5KbP1+V8ExEH+KurEpoNyaDxlrWyh6QSAGJCIzf8sFRxELQLc9SyKd+/cHgdxV4OXs8BL91QOH+fo8CFSPGZxe7VO0PgixFtD5SHdlmwfLvrZmEMWyn189VR1+IjbDf3SrQIN4EmD7pdAPlUgSfXrDTgONocUXZcV1h52WqeTZnZRVYvBjs7Yx7PBh4bNIIuAzuUKdFnQyBEjLYt5Lx57vqlMc1s2kpQ=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_4" data-id="P1_4" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">4</span>:</b> Phát biểu nào sau đây là đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$(\cos x)''=\cos x$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$(\cos x)''=-\cos x$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$(\cos x)''=\sin x$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$(\cos x)''=-\sin x$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="Wqg1Q6Y/Ju6XtaYsw4+S3krcDKVpPC0ksLNltbBfnkIIl7wOJWc3lDMOuYh7aBFVM+bprhX2COWa7ozYk8iTfuLQxv05EzXEIN5EH9nYiyn1sytNHa2gnnwAxaDRL+wkfsfCMH77DXb6NVxuaMk8+KVODhDaWKebGHc+2zo6aD056lweoSTVQnLGqCvAxJyTToUr2j4EHqTAKu48wvtRD40X2h7pQzOkIwTowwqT0MH/6gAMZGm8WbZ/d3Qwsk/GyqOb"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_5" data-id="P1_5" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">5</span>:</b> Cho hàm số $y=f(x)$ xác định trên khoảng $(a ; b)$ và điểm $x_0$ thuộc khoảng đó. Nếu $f(x)$ có đạo hàm cấp hai tại $x_0$ thì</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$f''(x_0)=\lim\limits_{x \rightarrow x_0} \dfrac{f(x)-f(x_0)}
+		{x-x_0}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$f''(x_0)=\lim\limits_{x \rightarrow x_0} \dfrac{f(x)-f'(x_0)}
+		{x-x_0}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$f''(x_0)=\lim\limits_{x \rightarrow x_0} \dfrac{f'(x)-f(x_0)}{x-x_0}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$f''(x_0)=\lim\limits_{x \rightarrow x_0} \dfrac{f'(x)-f'(x_0)}{x-x_0}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="lH2Z9pRETWTG++vUPhYkjmz/FecIGqlAnGGjl2pjDkZwAFcTHZE3GglE60SChVs8mT9swX5MmnSZpeZwPPAcUBB7e/5VYjc4eDV6Uq3K+BbYJAGd74RyFweYLxBXxNwdKvEPzQpeB9xkV2QhLBGdae5JMer0K2UZ7uYn2xEJ9AtowB6J/Z+RCCXKiGoA8KykEO0t9c+Z3TE9XO8sMO1BoH48G84OJ0DS4KJxnu6bMg+r/xR28rBN1Xul8G1F1SC+9dH/8xRn0QY8OuH9L/TE1B0pnERn/28ApYq8s5ARniKt2mXe8KryFlaZFbyoLkdH2/irGXQhB3qPZMDmbwfIsHsR5JY/m/zj9rsTsmOs4syXebLYDjkFKkG35YH0oMIScoNFbGz3Fpp9o/SE0bI6AfSaMPLlt6n37O+GW9xLZsX5i0/iSsvWsWocqYrksuaoZTNZ2XMKUDAF/+yxLrpS8R/bQfzs/4CGcDposcR+ELy/Xpjt9UhpqNhrX3MGE8spcJ/nG+g4ne5jgYBQ6ePsvR2E5mD4HLVuXkJNyjYYCEdJOLSjbrZ8GWzYThinLLiXGohOQLfHNqcFGkVa"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_6" data-id="P1_6" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">6</span>:</b> Cho hàm số $f(x) = \ln x$. Đạo hàm cấp hai của hàm số $f(x)$ trên khoảng $(0;+\infty)$ là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$f''(x) = \dfrac{1}
+		{x}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$f''(x) = -\dfrac{1}
+		{x^2}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$f''(x) = \dfrac{1}{x^2}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$f''(x) = \ln x$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="I2onNR3uauC5lS0WNKtD13GS2U1vPSk1QilmrthQ5lu7OgZ71QQpyMvHRK6g8tr3FHTEDrSvFV7YxAZDF8zsX4T1jhDIS6GuMefy+BVy9hnVk7v7fD2/WZdLsnqHuWCBtn3dw0y3w527XcQ/67J9Ql9JENaERBjCGbWEKlis/hUNNTlCZWsIK1UBfFDqlrbbBsqLN0+sr+PT2xUgdHmdYG+QWpOeedL4fSHvf7o4Qw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_7" data-id="P1_7" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">7</span>:</b> Cho hàm số $f(x) = \mathrm{e}^{ax}$ (với $a$ là số thực). Khi đó, $f''(x)$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\mathrm{e}^{ax}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$a^2\mathrm{e}^{ax}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$a^2\mathrm{e}^{x}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\mathrm{e}^{2ax}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="EHon37jDZu6IcfcdrUqrHsL7QDfOVZr61mi1CMKWzlk+40hvPIhgfxWj7XxX742v7K1sraYX9XOs0JNIvHA20R3UYJqoPcAg8KttsQp6rratXR1pRt7SOgZnWgwFokORMJJp6yjEqCTUwVKcQ5tAHEVCbPpfnStcyJAHdgN/AQVVemPFjbZ4+BkmMVHMQXlDkJJiMJFZrwIDvsV6/YUQBIgDNv4uxNyqsj9yTPL+ABfKbkfMlSkAVYXRRbUEgH43YJqsv7GAGTMvyf75qg=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_8" data-id="P1_8" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">8</span>:</b> Cho $f(x)=(x^2-x)\mathrm{e}^{-x}$. Giá trị của $f''(0)$ là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$4$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$-4$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$0$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$-1$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="XLdH1dP7TSrLpqexM4F3myTsuh4XAu7XZFsiAAipSDN0X3qe+3jSIyISIj9Kb9/um/06Cq6JsAr2qBMfJvMJzOC7/ZWePpy4/0ebiq9QTmWHc3GqHN5PqWHgbjqXhOLZx4ckAsVnmb2QYOwOQjrJKb/NlaMbsFSK836jNg8VhaVR6AH8or/YSIKhqEdcVK6daVWdfYpJ0vQBHhofokfTPu82K/sdFKajTy2Q2zl8BDitk9YvjXvwVojzA7h4kaoWz8wYnaQ5zyy2bSA0i+gCBFDZ+tjw+cnFw27RbLBKfieqpXdNdthkHzXYBw+8e9BylQcSDzYjFqkDDRSrPt1W/3VQE9gbTBNN9cBFMQ=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_9" data-id="P1_9" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">9</span>:</b> Cho hàm số $ y=3x $. Khi đó, $ y'' $ bằng bao nhiêu?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$3$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$3x$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\displaystyle\frac{3}{2}x^{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$0$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_10" data-id="P1_10" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">10</span>:</b> Cho $ f(x)=(x+10)^{6} $. Tính $ f''(2) $.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$f''(2) = 827440$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$f''(2) = 622080$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$ f''(2) = 0$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$f''(2)=413720$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_11" data-id="P1_11" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">11</span>:</b> Cho $ f(x)=\cos 3x $. Tính $ f''(0) $.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$ f''(0)=-9 $</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$ f''(0)= 0$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$ f''(0)=9 $</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$ f''(0)= 1$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_12" data-id="P1_12" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">12</span>:</b> Tìm đạo hàm cấp hai của hàm số $y = 5\sin x - 3\cos x$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$y'' = 5\cos x + 3\sin x$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$y'' = 5\sin x + 3\cos x$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$y'' = - 5\sin x - 3\cos x$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$y'' = - 5\sin x + 3\cos x$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_13" data-id="P1_13" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">13</span>:</b> Cho hàm số $y=5-\dfrac{3}{x}$. Tính giá trị biểu thức $M=xy''+2y'$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$M=0$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$M=1$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$M=4$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$M=10$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="nLKUDiNyzj1pF/aksStWqwGdCkRF+YGVdptd/2WsfcspxQ2HCxvqN/6THJQ3bUMIbVPPm009u4zXHIevLWR1KAaTmSEP7//V6VkzP6KNj7DS/zoIgOttEKnSzx4501hT09xOzgKLTyI63+UkqZV1v69doLKCnC3QU140D8g88vkR8nBspOywn51ccN6O1kVDxWW62xb3zf/Yw4eUJNMK+nrd3nyJN0A8LV/mPL9bt66jL5DBat9/kIU0diSasxuDbzxbpkgbfs650lJb5/MnAY4kb1/pjSjfIql1fkJG43wY/+adYtxIoJ3g+u5szvCT12LcjRPMSEVy"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_14" data-id="P1_14" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">14</span>:</b> Cho hàm số $y= \cos2x$ có đạo hàm là $y'$ và $y''$. Mệnh đề nào sau đây đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$y+y''=0$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$4y''-y=0$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$y''+4y=0$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$y+2y'=0$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="A/dYqKlqtalWNAe2aW1Ghtc1IRL9Kv4rU3WpyFEp10StqoiYBNltHh6PbstRa//2IOVgVSDbQdjfywWLNIQtK4vDeUr96vxluMOPwtjT62sOfgsNGfZsroT2bW5tgMeo1Td6qJPG6rPp3l7G6XriXk8QE8n+QPFnsf6oXJkJRe++l67J2uY1kZA="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_15" data-id="P1_15" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">15</span>:</b> Cho hai hàm số $f(x)=x^4-4x^2+3$ và $g(x)=3+10x-7x^2$. Nghiệm của phương trình $f''(x)+g'(x)=0$ là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$x=1$; $x=\dfrac{1}{6}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$x=-1$; $x=\dfrac{1}{6}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$x=-1$; $x=-\dfrac{1}{6}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$x=1$; $x=-\dfrac{1}{6}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="dD4IqONFyxnf7oV6yTbvaWgCZnMw4WF5/MBAmrdqYmCxp4dyA1xnCulCpWC/xr+fIZdLI6sLGNLiDtKagY4pYWf8Ppx4xXyJAX2BNKMYxsqgKtk3uAeznOPFgXmlzAoz0FckylJCS3x9RlCNe7RI8J5Du2yLYoFRjEHVVB2RN1aO/5fpJyg3oyBagmsLQ83JkegzwWfvvqAvdbQm9K55rSyQRxZCrBSeNlU1La8CvcrndwK3G+SMHoFfLJRgAGpDwe806891zk6A7Rvjyhr15a5M5+nO9atWGzN0Tv4kG7mb097pErNvqDtylOLFDrY955Aza2uhupJXSX5cOuPdNIiBfA3vhGQuQZc5p9QfzblrXFHZzvC62CqILnNvSXkiA9qoqyM5bXvhsn90ftekIFbUrvQL0Y3nw/xk/j6QAGvm9+a4o9ODqV916CiuNFyCZVDBtNkBsf2xNwGqCOFyl8W2FC82eTajjEzTrj7kUQuCsvqvtaitWWTOqTrDSAcZ4PC5jWn71fAiKboI5XBHpXvluwtSctkKkm0wItH87cQfj0Ki4QzdXmIxEeHXS5lz/XSoCUlt+xIgMD6tcLlSklSwh+duFENTEA9qq5WAFmxdTjdlYR+JhmNdo8RwYOACqPn0vF2orQUM7g5eG5ddc5UsBZgll2dpebwK"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_16" data-id="P1_16" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">16</span>:</b> Một chất điểm chuyển động thẳng với phương trình $s(t)=t^3-t^2+5t$ ($s$ tính theo m, $t$ tính theo s). Tính giá trị gia tốc của chất điểm tại thời điểm $t=1s$?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$a(3)=5\mathrm{~m/s}^2$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$a(3)=6\mathrm{~m/s}^2$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$a(3)=0\mathrm{~m/s}^2$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$a(3)=4\mathrm{~m/s}^2$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_17" data-id="P1_17" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">17</span>:</b> Cho chuyển động thẳng xác định bởi phương trình $s(t)=t^3+4t^2$, trong đó $t&gt;0$, $t$ tính bằng giây và $s(t)$ tính bằng mét. Gia tốc của chuyển động tại thời điểm mà vận tốc của chuyển động bằng $11$ m/s là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$12$ m/s$^2$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$16$ m/s$^2$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$14$ m/s$^2$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$18$ m/s$^2$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="XKbDGNzThA4vBWiIY4iVGjZt/l1u182S8CHwVUFo7BOF8gRSgYkNz9QemP4Ro5qTAtUmwZ2n5jLnkw/g5sdjLpV8RqKoDm44Vj07qrSc4aMyctzIpX/Y3jRBQsTa/j1qSQeBaV3EyZINofFW6TzwmodHlEY29fNvkHzkFTTlICiA2hFGqBX1C29d+HPrKH5IGpkPHHJ8Uc6eHoa0ASlkT5BnkMAXEnXdRa7vpig6E2tMZwMWLuZcxs+rHivaHbZ+cVIhIysakVzJfrlMQ/ARIOFzBP92oBL9KMhVlyRX6/FlknYCBaxZy58ZOqFEZ5txnKjdeZ0PRxVo1LyD60X0PU8pLzxekKTRUJYqwvRQ6COvGger28rpPoiH5bXeT50S3xnvNvTaaRGGfIGqqVPmA1q0+TD2YIglNLZcRhTLI8b3OEKG5aozwqusT4KwAY4O8tm2dmuKWwcYT4MUy+y607sV+SQ="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_18" data-id="P1_18" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">18</span>:</b> Cho hàm số $y=\sin 2x$. Chọn khẳng định đúng.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$4y-y'=0$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$4y+y''=0$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$y=y'\tan 2x$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$y^2=\left(y'\right)^2=4$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="FrwNx+FXXkOMqGLs25FhcQksJw4mpicTBzcDGSX99n5zdUro9D4mjkncVQzsN6qWDlfwLz98Xg713x+sh956HtPeNFgRRGkvMzMORcnoe/fqLxh/UL1jtfIWUfyujxJzrOxuSZ9z+4aZJF4XnuYlMafMonBYTZ5q6x16Besulzux"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_19" data-id="P1_19" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">19</span>:</b> Một chất điểm chuyển động theo phương trình $s=f(t)$ thỏa mãn $f''(t)=2+3t$, với $t$ (giây) là khoảng thời gian tính từ khi vật bắt đầu chuyển động và $s$ (mét) là quãng đường vật đi được trong thời gian đó. Gia tốc tức thời tại điểm $t=1$ giây của chuyển động bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$5$ m/s$^2$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$3$ m/s$^2$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$2$ m/s$^2$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$6$ m/s$^2$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="9X7llc4XRXzZaxDlCqXqJswwwoVqPb0rfcv+ReLKYouwmwLHwMliqo0KABvpKCspgiXS7PMPTM62r8Fh3hGHU7XBJk3tmIeuhgXGIivyz12WdzdFIt1MpFexLQgQd5RSqot7WNxhENmmTZZOhyce+nwQyi5sFoaS9JrSolYEALLjb3SgrmnoCF6fj2SoDe6xSsUynWjTj3tSxeF/It/RK0AnzpxpDCJyZkuDhsez5yffqcP7TfYaeRO/PWuWHT56uqhM9hGPia4fv3f5mtsxSW+ES7S37g=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_20" data-id="P1_20" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">20</span>:</b> Cho hàm số $f(x)=ax^2+bx+3$ ($a$, $b$ là các hằng số). Biết $f'(1)=0$ và $f''(1)=-2$. Tính $a+b$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$1$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$2$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$-1$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$0$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="bx1BrVS73pRFuPvyGEXKNIJlrsP08DB1JY15DvogUTzemmXhvbLqdIj3lseDOkQAjwafx6kcTV0HO6WRTH+TkgF1jFiKyxUQYfXmI+GqFWX/hnnJr4j4KQZT4//m3NxA9r5hAYkP4M5Bq1wp4q2mWhAf1MxS+RZyBYQZe8UejxRDql5pvPdvwVqo8V1C3KkFSRn7H5SVvIPJTScq/7zL6MklY9BOStrISopvHYEItMQtOFxV+HxhudcnC86KuzXNtNGu5kQrmlBeaOVrkDbUPEWFey1pE3okvkEGbTAHf+FwtNFqJIRmKPGGoXqvdjaRKxI7yHE="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_21" data-id="P1_21" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">21</span>:</b> Cho hàm số $f(x)=ax^2+bx+c$. Đồ thị của hàm số $y=f(x)$, $y=f'(x)$, $y=f''(x)$ được vẽ trong cùng một hệ trục tọa độ $Oxy$ như hình dưới. Trong hình vẽ, đồ thị $\left(C_1 \right)$ là đường cong được vẽ bằng nét mảnh nhất, đồ thị $\left(C_3 \right)$ được vẽ bằng nét đậm nhất và đường còn lại là $\left(C_2 \right)$. Khẳng định nào sau đây đúng? <div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="207.135pt" height="155.546pt" viewBox="0 0 207.135 155.546" version="1.2"><defs><g><symbol overflow="visible" id="f1_glyph0-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f1_glyph0-1"><path style="stroke:none;" d="M 5.641 -4.859 C 5.266 -4.781 5.125 -4.5 5.125 -4.281 C 5.125 -3.984 5.344 -3.891 5.516 -3.891 C 5.875 -3.891 6.125 -4.203 6.125 -4.531 C 6.125 -5.031 5.547 -5.25 5.047 -5.25 C 4.328 -5.25 3.922 -4.531 3.812 -4.312 C 3.531 -5.203 2.797 -5.25 2.578 -5.25 C 1.375 -5.25 0.719 -3.688 0.719 -3.422 C 0.719 -3.375 0.781 -3.328 0.859 -3.328 C 0.953 -3.328 0.969 -3.391 1 -3.438 C 1.406 -4.766 2.203 -5.016 2.547 -5.016 C 3.078 -5.016 3.188 -4.516 3.188 -4.234 C 3.188 -3.969 3.125 -3.688 2.969 -3.125 L 2.578 -1.484 C 2.391 -0.781 2.047 -0.125 1.422 -0.125 C 1.359 -0.125 1.062 -0.125 0.812 -0.281 C 1.234 -0.359 1.328 -0.719 1.328 -0.859 C 1.328 -1.094 1.156 -1.234 0.922 -1.234 C 0.641 -1.234 0.328 -0.984 0.328 -0.609 C 0.328 -0.109 0.891 0.125 1.406 0.125 C 1.969 0.125 2.375 -0.328 2.625 -0.828 C 2.828 -0.125 3.422 0.125 3.859 0.125 C 5.078 0.125 5.719 -1.438 5.719 -1.703 C 5.719 -1.766 5.672 -1.812 5.594 -1.812 C 5.484 -1.812 5.484 -1.75 5.438 -1.656 C 5.125 -0.609 4.422 -0.125 3.891 -0.125 C 3.484 -0.125 3.25 -0.422 3.25 -0.922 C 3.25 -1.172 3.297 -1.375 3.484 -2.156 L 3.906 -3.781 C 4.078 -4.484 4.484 -5.016 5.031 -5.016 C 5.062 -5.016 5.391 -5.016 5.641 -4.859 Z M 5.641 -4.859 " /></symbol><symbol overflow="visible" id="f1_glyph0-2"><path style="stroke:none;" d="M 3.125 1.328 C 2.812 1.781 2.344 2.188 1.766 2.188 C 1.625 2.188 1.047 2.172 0.875 1.625 C 0.906 1.625 0.969 1.625 0.984 1.625 C 1.344 1.625 1.578 1.328 1.578 1.047 C 1.578 0.781 1.359 0.672 1.172 0.672 C 0.984 0.672 0.578 0.828 0.578 1.406 C 0.578 2.016 1.078 2.422 1.766 2.422 C 2.953 2.422 4.156 1.328 4.484 0.016 L 5.656 -4.625 C 5.672 -4.688 5.688 -4.766 5.688 -4.828 C 5.688 -5.016 5.547 -5.125 5.375 -5.125 C 5.266 -5.125 5.016 -5.078 4.922 -4.734 L 4.031 -1.219 C 3.984 -1.016 3.984 -0.984 3.875 -0.859 C 3.641 -0.531 3.25 -0.125 2.672 -0.125 C 2.016 -0.125 1.953 -0.781 1.953 -1.094 C 1.953 -1.781 2.281 -2.688 2.594 -3.547 C 2.719 -3.891 2.797 -4.062 2.797 -4.297 C 2.797 -4.797 2.438 -5.25 1.859 -5.25 C 0.766 -5.25 0.328 -3.531 0.328 -3.422 C 0.328 -3.375 0.375 -3.328 0.453 -3.328 C 0.562 -3.328 0.578 -3.375 0.625 -3.531 C 0.906 -4.531 1.359 -5.016 1.828 -5.016 C 1.922 -5.016 2.125 -5.016 2.125 -4.625 C 2.125 -4.312 2 -3.969 1.828 -3.516 C 1.234 -1.953 1.234 -1.562 1.234 -1.281 C 1.234 -0.141 2.047 0.125 2.641 0.125 C 2.984 0.125 3.422 0.016 3.828 -0.422 L 3.844 -0.422 C 3.672 0.281 3.547 0.75 3.125 1.328 Z M 3.125 1.328 " /></symbol><symbol overflow="visible" id="f1_glyph0-3"><path style="stroke:none;" d="M 8.641 -5.219 C 8.641 -7.172 7.359 -8.375 5.688 -8.375 C 3.141 -8.375 0.578 -5.641 0.578 -2.891 C 0.578 -1.031 1.812 0.25 3.531 0.25 C 6.031 0.25 8.641 -2.359 8.641 -5.219 Z M 3.609 -0.031 C 2.625 -0.031 1.594 -0.734 1.594 -2.594 C 1.594 -3.672 1.984 -5.453 2.969 -6.641 C 3.828 -7.688 4.828 -8.125 5.625 -8.125 C 6.672 -8.125 7.688 -7.359 7.688 -5.641 C 7.688 -4.578 7.234 -2.922 6.438 -1.797 C 5.578 -0.578 4.484 -0.031 3.609 -0.031 Z M 3.609 -0.031 " /></symbol><symbol overflow="visible" id="f1_glyph0-4"><path style="stroke:none;" d="M 8.891 -8.281 C 8.891 -8.375 8.812 -8.375 8.781 -8.375 C 8.766 -8.375 8.719 -8.375 8.625 -8.266 L 7.797 -7.266 C 7.375 -7.984 6.734 -8.375 5.828 -8.375 C 3.266 -8.375 0.594 -5.781 0.594 -2.969 C 0.594 -0.984 1.984 0.25 3.734 0.25 C 4.672 0.25 5.516 -0.156 6.203 -0.734 C 7.234 -1.609 7.547 -2.766 7.547 -2.859 C 7.547 -2.969 7.453 -2.969 7.422 -2.969 C 7.312 -2.969 7.297 -2.891 7.281 -2.844 C 6.734 -0.984 5.125 -0.094 3.922 -0.094 C 2.672 -0.094 1.578 -0.906 1.578 -2.594 C 1.578 -2.969 1.688 -5.047 3.031 -6.609 C 3.688 -7.375 4.812 -8.031 5.938 -8.031 C 7.25 -8.031 7.828 -6.953 7.828 -5.734 C 7.828 -5.422 7.797 -5.172 7.797 -5.125 C 7.797 -5.016 7.922 -5.016 7.953 -5.016 C 8.078 -5.016 8.094 -5.031 8.141 -5.234 Z M 8.891 -8.281 " /></symbol><symbol overflow="visible" id="f1_glyph1-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f1_glyph1-1"><path style="stroke:none;" d="M 3.875 2.891 C 3.875 2.859 3.875 2.828 3.672 2.625 C 2.469 1.422 1.812 -0.531 1.812 -2.969 C 1.812 -5.281 2.375 -7.266 3.75 -8.672 C 3.875 -8.781 3.875 -8.797 3.875 -8.828 C 3.875 -8.906 3.812 -8.922 3.766 -8.922 C 3.609 -8.922 2.625 -8.078 2.047 -6.906 C 1.438 -5.703 1.172 -4.422 1.172 -2.969 C 1.172 -1.906 1.328 -0.484 1.953 0.781 C 2.656 2.219 3.625 2.984 3.766 2.984 C 3.812 2.984 3.875 2.969 3.875 2.891 Z M 3.875 2.891 " /></symbol><symbol overflow="visible" id="f1_glyph1-2"><path style="stroke:none;" d="M 3.359 -2.969 C 3.359 -3.875 3.234 -5.344 2.578 -6.734 C 1.875 -8.156 0.891 -8.922 0.766 -8.922 C 0.719 -8.922 0.656 -8.906 0.656 -8.828 C 0.656 -8.797 0.656 -8.781 0.859 -8.578 C 2.047 -7.375 2.719 -5.406 2.719 -2.969 C 2.719 -0.672 2.156 1.328 0.781 2.719 C 0.656 2.828 0.656 2.859 0.656 2.891 C 0.656 2.969 0.719 2.984 0.766 2.984 C 0.922 2.984 1.891 2.125 2.469 0.969 C 3.078 -0.25 3.359 -1.531 3.359 -2.969 Z M 3.359 -2.969 " /></symbol><symbol overflow="visible" id="f1_glyph2-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f1_glyph2-1"><path style="stroke:none;" d="M 2.016 -2.656 C 2.641 -2.656 3.031 -2.188 3.031 -1.359 C 3.031 -0.359 2.469 -0.078 2.047 -0.078 C 1.609 -0.078 1.016 -0.234 0.734 -0.656 C 1.031 -0.656 1.219 -0.828 1.219 -1.094 C 1.219 -1.344 1.047 -1.531 0.781 -1.531 C 0.578 -1.531 0.344 -1.391 0.344 -1.078 C 0.344 -0.328 1.156 0.172 2.062 0.172 C 3.125 0.172 3.859 -0.562 3.859 -1.359 C 3.859 -2.016 3.328 -2.625 2.531 -2.797 C 3.156 -3.016 3.625 -3.562 3.625 -4.188 C 3.625 -4.828 2.906 -5.281 2.078 -5.281 C 1.234 -5.281 0.594 -4.812 0.594 -4.219 C 0.594 -3.922 0.781 -3.797 0.984 -3.797 C 1.234 -3.797 1.391 -3.969 1.391 -4.203 C 1.391 -4.5 1.141 -4.609 0.969 -4.609 C 1.297 -5.047 1.906 -5.078 2.062 -5.078 C 2.266 -5.078 2.859 -5.016 2.859 -4.188 C 2.859 -3.641 2.641 -3.297 2.531 -3.172 C 2.281 -2.922 2.109 -2.906 1.625 -2.875 C 1.469 -2.875 1.406 -2.859 1.406 -2.766 C 1.406 -2.656 1.469 -2.656 1.609 -2.656 Z M 2.016 -2.656 " /></symbol><symbol overflow="visible" id="f1_glyph2-2"><path style="stroke:none;" d="M 2.234 -1.625 C 2.359 -1.734 2.703 -2 2.828 -2.109 C 3.312 -2.562 3.781 -3 3.781 -3.719 C 3.781 -4.672 3 -5.281 2 -5.281 C 1.047 -5.281 0.422 -4.562 0.422 -3.844 C 0.422 -3.453 0.734 -3.406 0.844 -3.406 C 1.016 -3.406 1.25 -3.531 1.25 -3.828 C 1.25 -4.234 0.859 -4.234 0.766 -4.234 C 0.984 -4.812 1.531 -5.016 1.906 -5.016 C 2.656 -5.016 3.031 -4.391 3.031 -3.719 C 3.031 -2.891 2.453 -2.297 1.516 -1.328 L 0.516 -0.297 C 0.422 -0.219 0.422 -0.203 0.422 0 L 3.562 0 L 3.781 -1.422 L 3.547 -1.422 C 3.516 -1.266 3.453 -0.859 3.359 -0.719 C 3.312 -0.656 2.703 -0.656 2.578 -0.656 L 1.172 -0.656 Z M 2.234 -1.625 " /></symbol><symbol overflow="visible" id="f1_glyph2-3"><path style="stroke:none;" d="M 2.5 -5.062 C 2.5 -5.266 2.469 -5.281 2.266 -5.281 C 1.938 -4.953 1.516 -4.766 0.766 -4.766 L 0.766 -4.516 C 0.969 -4.516 1.406 -4.516 1.859 -4.719 L 1.859 -0.656 C 1.859 -0.359 1.844 -0.266 1.094 -0.266 L 0.812 -0.266 L 0.812 0 C 1.141 -0.031 1.812 -0.031 2.172 -0.031 C 2.531 -0.031 3.219 -0.031 3.547 0 L 3.547 -0.266 L 3.266 -0.266 C 2.516 -0.266 2.5 -0.359 2.5 -0.656 Z M 2.5 -5.062 " /></symbol></g></defs><g id="f1_surface1"><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 3.185 -124.11 L 186.016 -124.11" transform="matrix(0.995841,0,0,-0.995841,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 187.227 123.594 L 184.051 122.004 L 185.242 123.594 L 184.051 125.18 " /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-1" x="191.308" y="132.802" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 74.623 -152.454 L 74.623 -12.713" transform="matrix(0.995841,0,0,-0.995841,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 74.312 10.676 L 72.723 13.852 L 74.312 12.66 L 75.898 13.852 " /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-2" x="64.117" y="12.083" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-3" x="60.995" y="135.812" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 46.274 -10.72 C 46.274 -10.72 46.824 -12.913 47.035 -13.745 C 47.247 -14.576 47.585 -15.906 47.796 -16.726 C 48.008 -17.55 48.346 -18.856 48.557 -19.668 C 48.769 -20.48 49.107 -21.77 49.318 -22.567 C 49.53 -23.367 49.868 -24.642 50.079 -25.426 C 50.291 -26.215 50.629 -27.47 50.84 -28.246 C 51.052 -29.023 51.39 -30.259 51.601 -31.024 C 51.813 -31.788 52.15 -33.008 52.362 -33.762 C 52.57 -34.515 52.911 -35.715 53.123 -36.456 C 53.331 -37.202 53.672 -38.382 53.884 -39.112 C 54.092 -39.845 54.433 -41.007 54.645 -41.728 C 54.853 -42.446 55.194 -43.591 55.402 -44.301 C 55.614 -45.011 55.955 -46.137 56.163 -46.835 C 56.375 -47.53 56.716 -48.64 56.924 -49.326 C 57.136 -50.013 57.477 -51.103 57.685 -51.778 C 57.897 -52.453 58.238 -53.523 58.446 -54.186 C 58.658 -54.849 58.995 -55.904 59.207 -56.556 C 59.419 -57.207 59.756 -58.246 59.968 -58.886 C 60.18 -59.525 60.517 -60.545 60.729 -61.172 C 60.941 -61.804 61.278 -62.804 61.49 -63.42 C 61.702 -64.04 62.039 -65.02 62.251 -65.625 C 62.463 -66.233 62.8 -67.197 63.012 -67.79 C 63.224 -68.386 63.561 -69.331 63.773 -69.916 C 63.985 -70.5 64.322 -71.426 64.534 -71.999 C 64.746 -72.571 65.083 -73.481 65.295 -74.042 C 65.507 -74.603 65.844 -75.494 66.056 -76.043 C 66.268 -76.592 66.605 -77.467 66.817 -78.004 C 67.029 -78.545 67.366 -79.397 67.578 -79.926 C 67.79 -80.452 68.127 -81.287 68.339 -81.805 C 68.551 -82.319 68.888 -83.139 69.1 -83.645 C 69.312 -84.147 69.649 -84.947 69.861 -85.441 C 70.073 -85.936 70.41 -86.716 70.622 -87.199 C 70.834 -87.681 71.171 -88.442 71.383 -88.913 C 71.595 -89.383 71.932 -90.129 72.144 -90.588 C 72.356 -91.047 72.693 -91.776 72.905 -92.223 C 73.113 -92.671 73.454 -93.381 73.666 -93.816 C 73.874 -94.251 74.215 -94.946 74.427 -95.369 C 74.635 -95.793 74.976 -96.468 75.188 -96.879 C 75.396 -97.295 75.737 -97.95 75.949 -98.35 C 76.157 -98.754 76.498 -99.39 76.706 -99.782 C 76.918 -100.174 77.259 -100.79 77.467 -101.171 C 77.679 -101.551 78.02 -102.151 78.228 -102.52 C 78.44 -102.889 78.781 -103.469 78.989 -103.826 C 79.2 -104.183 79.538 -104.748 79.75 -105.093 C 79.961 -105.439 80.299 -105.984 80.511 -106.321 C 80.722 -106.655 81.06 -107.18 81.272 -107.506 C 81.483 -107.827 81.821 -108.337 82.033 -108.647 C 82.244 -108.961 82.582 -109.451 82.794 -109.753 C 83.005 -110.051 83.343 -110.526 83.555 -110.816 C 83.766 -111.103 84.104 -111.558 84.316 -111.836 C 84.527 -112.115 84.865 -112.55 85.076 -112.817 C 85.288 -113.084 85.626 -113.503 85.837 -113.758 C 86.049 -114.013 86.387 -114.413 86.598 -114.657 C 86.81 -114.9 87.148 -115.284 87.359 -115.516 C 87.571 -115.747 87.909 -116.112 88.12 -116.331 C 88.332 -116.551 88.67 -116.9 88.881 -117.108 C 89.093 -117.32 89.431 -117.646 89.642 -117.846 C 89.854 -118.042 90.192 -118.352 90.403 -118.54 C 90.615 -118.728 90.952 -119.018 91.164 -119.195 C 91.376 -119.368 91.713 -119.642 91.925 -119.807 C 92.137 -119.972 92.474 -120.227 92.686 -120.38 C 92.898 -120.533 93.235 -120.768 93.447 -120.909 C 93.655 -121.054 93.996 -121.27 94.208 -121.399 C 94.416 -121.533 94.757 -121.733 94.969 -121.851 C 95.177 -121.968 95.518 -122.153 95.73 -122.258 C 95.938 -122.368 96.279 -122.533 96.491 -122.627 C 96.699 -122.725 97.04 -122.87 97.248 -122.957 C 97.46 -123.039 97.801 -123.169 98.009 -123.243 C 98.221 -123.318 98.562 -123.427 98.77 -123.486 C 98.982 -123.549 99.323 -123.643 99.531 -123.694 C 99.743 -123.745 100.084 -123.816 100.292 -123.855 C 100.504 -123.898 100.841 -123.953 101.053 -123.98 C 101.265 -124.008 101.602 -124.043 101.814 -124.063 C 102.026 -124.079 102.363 -124.098 102.575 -124.102 C 102.787 -124.11 103.124 -124.11 103.336 -124.106 C 103.548 -124.098 103.885 -124.082 104.097 -124.063 C 104.309 -124.047 104.646 -124.012 104.858 -123.984 C 105.07 -123.953 105.407 -123.902 105.619 -123.863 C 105.831 -123.82 106.168 -123.749 106.38 -123.698 C 106.592 -123.647 106.929 -123.557 107.141 -123.494 C 107.353 -123.431 107.69 -123.325 107.902 -123.251 C 108.114 -123.176 108.451 -123.051 108.663 -122.965 C 108.875 -122.878 109.212 -122.737 109.424 -122.639 C 109.636 -122.545 109.973 -122.38 110.185 -122.27 C 110.397 -122.164 110.734 -121.984 110.946 -121.862 C 111.158 -121.745 111.495 -121.545 111.707 -121.415 C 111.919 -121.286 112.256 -121.066 112.468 -120.925 C 112.68 -120.784 113.017 -120.548 113.229 -120.395 C 113.441 -120.242 113.778 -119.987 113.99 -119.826 C 114.202 -119.662 114.539 -119.387 114.751 -119.211 C 114.959 -119.038 115.3 -118.748 115.512 -118.559 C 115.72 -118.371 116.061 -118.065 116.273 -117.865 C 116.481 -117.669 116.822 -117.34 117.034 -117.132 C 117.241 -116.924 117.583 -116.579 117.795 -116.355 C 118.002 -116.135 118.344 -115.771 118.552 -115.539 C 118.763 -115.308 119.105 -114.927 119.313 -114.684 C 119.524 -114.441 119.866 -114.041 120.074 -113.786 C 120.285 -113.531 120.627 -113.111 120.835 -112.844 C 121.046 -112.582 121.384 -112.142 121.596 -111.868 C 121.807 -111.589 122.145 -111.134 122.357 -110.848 C 122.568 -110.557 122.906 -110.087 123.117 -109.785 C 123.329 -109.487 123.667 -108.992 123.878 -108.682 C 124.09 -108.373 124.428 -107.863 124.639 -107.541 C 124.851 -107.215 125.189 -106.69 125.4 -106.356 C 125.612 -106.023 125.95 -105.478 126.161 -105.133 C 126.373 -104.787 126.711 -104.223 126.922 -103.866 C 127.134 -103.509 127.472 -102.928 127.683 -102.559 C 127.895 -102.191 128.233 -101.59 128.444 -101.214 C 128.656 -100.833 128.993 -100.214 129.205 -99.825 C 129.417 -99.433 129.754 -98.798 129.966 -98.394 C 130.178 -97.994 130.515 -97.338 130.727 -96.927 C 130.939 -96.511 131.276 -95.84 131.488 -95.416 C 131.7 -94.989 132.037 -94.298 132.249 -93.863 C 132.461 -93.428 132.798 -92.718 133.01 -92.27 C 133.222 -91.823 133.559 -91.098 133.771 -90.639 C 133.983 -90.18 134.32 -89.434 134.532 -88.964 C 134.744 -88.493 135.081 -87.732 135.293 -87.25 C 135.501 -86.767 135.842 -85.987 136.054 -85.496 C 136.262 -85.002 136.603 -84.202 136.815 -83.696 C 137.023 -83.194 137.364 -82.378 137.576 -81.86 C 137.784 -81.346 138.125 -80.511 138.337 -79.981 C 138.545 -79.455 138.886 -78.6 139.094 -78.063 C 139.306 -77.526 139.647 -76.655 139.855 -76.102 C 140.067 -75.553 140.408 -74.662 140.616 -74.101 C 140.828 -73.544 141.169 -72.634 141.377 -72.061 C 141.589 -71.489 141.93 -70.563 142.138 -69.979 C 142.35 -69.394 142.687 -68.453 142.899 -67.856 C 143.111 -67.26 143.448 -66.299 143.66 -65.691 C 143.872 -65.087 144.209 -64.106 144.421 -63.487 C 144.633 -62.871 144.97 -61.871 145.182 -61.243 C 145.394 -60.611 145.731 -59.596 145.943 -58.956 C 146.155 -58.317 146.492 -57.277 146.704 -56.626 C 146.916 -55.975 147.253 -54.924 147.465 -54.261 C 147.677 -53.598 148.014 -52.523 148.226 -51.848 C 148.438 -51.178 148.775 -50.087 148.987 -49.401 C 149.199 -48.714 149.536 -47.608 149.748 -46.91 C 149.96 -46.212 150.297 -45.086 150.509 -44.38 C 150.721 -43.67 151.058 -42.525 151.27 -41.807 C 151.482 -41.085 151.819 -39.924 152.031 -39.194 C 152.243 -38.461 152.58 -37.28 152.792 -36.539 C 153.004 -35.797 153.341 -34.597 153.553 -33.844 C 153.764 -33.091 154.102 -31.871 154.314 -31.106 C 154.525 -30.341 154.863 -29.105 155.075 -28.333 C 155.286 -27.556 155.624 -26.301 155.836 -25.512 C 156.047 -24.728 156.385 -23.453 156.597 -22.657 C 156.804 -21.857 157.146 -20.566 157.358 -19.754 C 157.565 -18.946 157.907 -17.636 158.119 -16.816 C 158.326 -15.996 158.668 -14.667 158.88 -13.835 C 159.087 -13.003 159.64 -10.815 159.64 -10.815" transform="matrix(0.995841,0,0,-0.995841,0,0)" /><path style="fill:none;stroke-width:0.59776;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 90.78 -141.118 L 173.836 -24.897" transform="matrix(0.995841,0,0,-0.995841,0,0)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph1-1" x="177.293" y="37.903" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-4" x="181.827" y="37.903" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph2-1" x="190.167" y="39.689" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph1-2" x="194.879" y="37.903" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(95.684814%,66.273499%,31.373596%);stroke-opacity:1;stroke-miterlimit:10;" d="M 17.926 -81.589 L 188.008 -81.589" transform="matrix(0.995841,0,0,-0.995841,0,0)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph1-1" x="176.165" y="74.19" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-4" x="180.698" y="74.19" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph2-2" x="189.039" y="75.976" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph1-2" x="193.752" y="74.19" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph1-1" x="161.023" y="17.733" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-4" x="165.556" y="17.733" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph2-3" x="173.896" y="19.519" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph1-2" x="178.609" y="17.733" /></g></g></svg></div></div></div></div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\left(C_1 \right)\colon y=f(x)$, $\left(C_2 \right)\colon y=f'(x)$, $\left(C_3 \right)\colon y=f''(x)$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\left(C_1 \right)\colon y=f''(x)$, $\left(C_2 \right)\colon y=f'(x)$, $\left(C_3 \right)\colon y=f(x)$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\left(C_1 \right)\colon y=f(x)$, $\left(C_2 \right)\colon y=f''(x)$, $\left(C_3 \right)\colon y=f'(x)$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\left(C_1 \right)\colon y=f'(x)$, $\left(C_2 \right)\colon y=f''(x)$, $\left(C_3 \right)\colon y=f(x)$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="y1MzsiLSxu3i0FPj2XWAaSMW1p0qTJmgZS/d4ds1gXcAR5UGCMlfyWCu0TawRcv1bQ9/AevUJfganIYBcGgXlqgquSHMH+eCrX5+mDWxy8UK+PWqDdpqxMporx9pFNzqhbRyHA7HCqJYuYoyLycgEtoWYXv3sR0IH1o9lNVk8POivBg4HTCtsJwNo01Ig/SDYDYyvRxeBVMDERuHokBr3SjPjFHHob/HSoSRgvFaBcrhxk3x0GNL++WvWc1jKw84To1ybklFJL18C7PGbdeX6YmNsg/TWTBFolGd1KAwEA/3p4voffW8HNY9AB5K68PMQ93WmgAF2XeAocZfEfc6hKam4of7tT06gq6C9o3fd0eW9kpgGsg8BfWwpyT4QLRsWoc9kkqm0GDaEVP43Gdi8RX6XSDBU62u/E2Gu5Y3/7V7XadG8ISIgGoT/Mhs/KaqbFH9WwCx/s2k72DFO5lFf0tGkYOYCmQfJDjBJH4="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_22" data-id="P1_22" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">22</span>:</b> Hàm số $y=\dfrac{x}{x-2}$ có đạo hàm cấp hai là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$y''=0$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$y''=\dfrac{1}{(x-2)^2}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$y''=-\dfrac{4}{(x-2)^2}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$y''=\dfrac{4}{(x-2)^3}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="LqoVivZTmOdi6JXKeg2NZPUOuHqDQmMdo3ELmMqah4U5dbhOnBuKYa0/f0x1QZdcYqFGRo/oIDNHGrXXTJUzUplOshhSElL4qFP//I/xkqttGXP9A/Y2zycqDPqWnSkhbcX5//D/LPX0wdU8ycBQfElDyxyEDdGUjOQzkF2qlf9bofaa2uoZuBEnaiU0sZzp8+sXVpouKZqWeHOxX2Qt257fIsExpupx3HHGTnvdTSxZVIynZcpxjvnJ4G2cq0L+CyAEu5O9j9Hb+Js7W9HZwqRZR9d1oyzG8subgZ3IPKL+C08="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_23" data-id="P1_23" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">23</span>:</b> Hàm số $y=\tan x$ có đạo hàm cấp hai bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$y''=-\dfrac{2\sin x}{\cos^3x}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$y''=\dfrac{1}{\cos^2x}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$y''=-\dfrac{1}{\cos^2x}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$y''=\dfrac{2\sin x}{\cos^3x}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="xwR99OhTH4Ux6oKBdouX5qqPcw1X7f9cAbJdXWVI5AL+x74m24ydlsYOc+Mm6q9CniR+ompfoWUM7t1WQ/RCk/lgk0TOTOtALqq2FxFxGaLFMppcwNgM0WtXkwOH7/1y/9jgpmJzt2sImN8g6ckiqKDwON/aO+7DnZJZP1RmdNNtYz45EoQRdGn94LcsOxXaIlruLpLdktktXzk9/0PthtGvwbkA7FRqyXeBEONC"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_24" data-id="P1_24" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">24</span>:</b> Hàm số $y=\dfrac{-2x^2+3x}{1-x}$ có đạo hàm cấp hai bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$y''=2+\dfrac{1}{(1-x)^2}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$y''=\dfrac{2}{(1-x)^3}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$y''=\dfrac{-2}{(1-x)^3}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$y''=\dfrac{2}{(1-x)^4}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="F4/3Js71Gy59MqQnJenUo866lB6V/QodD5OAy+Wv4p3ggK5mlezkdPosPURb1qaLt7gXL7bKxUx9MbELEg3twgKzfhAB/yH2hHyIoUwaXH1OvXbDn4w5lm43qxnC42uxUZfms6krOpK1co0wuptbZmDVEALCJlGQtL7xJPT2t8N7eWQxhRtyH3HDzMcXYV/TQYydsmRrhYGj7evCnQUvzp3yxIIobPP26Q=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_25" data-id="P1_25" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">25</span>:</b> Cho hàm số $y=-\dfrac{1}{x}$. Khi đó $y''\left(\dfrac{1}{2}\right)$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$-16$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$-8$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$8$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$16$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="KdDdF+uHRRczV75XD7YwvZkVU/o5q212wAvSvIfm0bt2mhPUVdINPnz805N3aAlnodmtladdH9YW+MAhgoUK5vHW/oZavdu6Uu9HP1eizxBHkgjkpt4BQPdJeaf0NuYQu+wBVq5A2q6el6Viu3l+FpSegMRmYtpIQdr8Z178+jipnofZcJ7Ie9AUIAZoxmRWEnxEjRcQctSDn+lKI7GdXdHRhaDdygEBIuuy"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_26" data-id="P1_26" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">26</span>:</b> Chuyển động của một vật có phương trình <div class="center"><div class="tp">$s=5+\sin\left(0{,}8\pi t+\dfrac{\pi}{6}\right)$,</div></div> ở đó $s$ tính bằng centimet và thời gian $t$ tính bằng giây. Tại các thời điểm vận tốc bằng $0$, giá trị tuyệt đối của gia tốc của vật gần với giá trị nào sau đây nhất?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$4{,}5$ cm/s$^2$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$5{,}5$ cm/s$^2$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$6{,}3$ cm/s$^2$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$7{,}1$ cm/s$^2$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="rtPT6Hn76b1RYV4qSfZuHfVgtGn3n/kDhl7wVMo/du3ZLCqjJwm72tHJ2Eom/bEq8edIiXnm7L5bhT4SQF2B6dhYk72HY7mn804CTWLNqk/9l3Z5Ub0iMtq3KrCV+EVSbV+fWpeeXuR4/WfkTbNRMANx4C1CeZ88aOt/soZ17Hyfxk6wQZyzy5imMiCWBVokQiZaGDG5vXsZrnUqHKzskClT0jXdZvFRQhJhu2cQ/y0hKCxTPDNUzcWZrRv6N8pGjFKr/UVrAaU4jWFJpVlLFCdKdGD85uYMZ1grvQYBEFVUBUe1E7QWPQUNpV1fYfPLny2KHnpD4CKo13mWTJQZaFWmaI9TJxw4lKbptgc//DPKBnb0BC8bn2uQbfgla1W7chLbiw/pTj06Nqktpbnks3grXPbMXqhQ1fJzVXVNoWxXK/8wnD6QbnpgXJiLk7gJ2sTKvR41jbchc+/pt2a3Z6ZZG+fhDeuUbvqsWEtjlPNpAKTs9ryXM9h0YoMoJGVTjNKWu0fqOONIxR8DomcCaEMSi+QTAMJIQW037TSzOAh5TSNNClQrIkG0eZodm5mcvwvWENf2PoQGFnTnJR00dFQqO/dlR5f4Fm1u35fwoUJbHEf2ZWvhFjsFivT9Mt2xf2fS5xwjL30euCM1GXuAGMY="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_27" data-id="P1_27" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">27</span>:</b> Vị trí của một vật chuyển động (tính bằng mét) sau $t$ giây được xác định bởi $s=t^4-4t^3-20t^2+20t$, $t&gt;0$. Gia tốc của vật tại thời điểm mà vận tốc $v=20$ m/s là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$140$ m/s$^2$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$120$ m/s$^2$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$130$ m/s$^2$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$100$ m/s$^2$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="QyQ/s9lMrEhCLGbrG1fjDLVuNeXaC8vFuf7ZdE1dNY66PEmaY5xPFHsaSKCG+VvqFfv+rYyIEs2mTqZIGkGTjTt1redzh2qIJVnEL2ZPg+oX9rG3QFn3PTd5fZWbf82oGCW7KrnBlmJbz5CAd4ZYOU8oBKA9rsY3eovrbhnGKeP8WjEt91qlFuplqyEqfK+4qGIK7OcoeZ0YttgQt1rw+PP/138jdZ2dlGVdqziWStf71zS2SqpOBZ6TOms9fUsXtk1qYBu4BtVtAjyzpr+bV63xdrqJctvsCV96MPnz3R2aKUBTYElm/jVNgNVlxS8j2vFBERjKM+zCg6ckpjRg7RzA8lTq0nvJfBEoSfUkx8/nCnw7KmYnVb3XosrFpziuKuO3EhGqXWzYUGwzjGjuHPbjAB2AONNX+fPib+wjGDjWhxVR2XjYgHRpTsZ25oqANP9fCL+t4HwP11E3jPB7c1DHqY7vKFo58VhTnO4JaNXK2adWKowhxDdQZvMfopqV11BHZ5/A"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_28" data-id="P1_28" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">28</span>:</b> Cho $y=\mathrm{e}^x\cos x$. Đẳng thức đúng là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$y''-2y'-2y=0$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$y''-2y'+2y=0$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$y''+2y'-2y=0$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$y''+2y'+2y=0$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="tD6DclLTkcoy5AZt3FHskrkQVTwEznG7rylIkWeO3PHngDiqjEaFDF9X9dU5op9Fq6hW/PmSD6DMhF3skyJzK62UI+QMjOgwkT0/xPtm/p8+pUoHcUrde8o6Bdl+sm3ni3zqvcV+qXRzbQFuXknP2MhQhyjvLiNlnc/NSU5H/5pAozO0vg8JS5Wu5UlPGcxL9ApAWhnNxQyuBUTTbD2lLsPJ4m6nfAYyyqjkAbQ5oYahN0C69PqWFJ1YdoS8RpqtrT8MvgnUE3lo86AlVFiKngFw/MBXqxLpQJvsxQ+UKzgPmuykzP8r2SsPCK5PVVubr3to4yiJFMHvRxUW395D97bFsOKYYp5VmBX/jRh8oJ2fJn2rT3qf+7WWgBX+PokTuEJy0GvFbVH0/Cpds8J8vbGBibmFB/YXpDEl6Z9JqKI+el6ILkdSSsj4hh6R+GfpJQpr/5SgxNOGJM5aS4FRhAwY/7wqtTM="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_29" data-id="P1_29" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">29</span>:</b> Đạo hàm cấp hai của hàm số $y = \tan x$ là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$y'' = \dfrac{2\sin x}
+		{\cos^3 x}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$y'' = \dfrac{1}
+		{\cos^2 x}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$y'' = -\dfrac{2\sin x}{\cos^3 x}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$y'' = \dfrac{2}{\cos^2 x}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="QUCafX6dZbXQMjWCSYhVLBb4fkiO5jZIEvdifH/702+XWWg/Evs+M108Rx4VzbzDeJZkHbMsLmMsxNeY86PLrSqpFyBzw50eNO8PUNIRTFSWPNz6AzEhNdUbm4YxDxAjXT7nISxavhxYwq6XTOMzWMTwlMCx44gGdLmL6A1sOGb/5S6VyiHdHXSQ7JJqFzSLT9zhvCRyqQq2Eehrkz/2CpcCICrhlviEGaj2bzDiF9bSuKNjBRMm9SQ8g9popNbt5H+C3qgL7gXidjIRqwbMn8qp9Q1rzEzoQm7faKK4Db07hBh0MonwauSIgCIEP4pzaN6S4HCCO7Rdi8i41YgQ4JPVh1RPYZbIKMOU3fNLH91RdjxUxs58Y5XPydGP15t+0BJr"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_30" data-id="P1_30" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">30</span>:</b> Một chất điểm có phương trình chuyển động <div class="center"><div class="tp">$s(t)=3 \sin\left(t + \dfrac{\pi}{3} \right) $,</div></div> trong đó $t&gt;0$, $t$ tính bằng giây, $s(t)$ tính bằng centimet. Tính gia tốc của chất điểm tại thời điểm $t= \dfrac{\pi}{2}$ (s).</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$-\dfrac{2\sqrt{3}}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$-\dfrac{3\sqrt{3}}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$-\dfrac{3\sqrt{2}}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$-\dfrac{2\sqrt{2}}{3}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="khJ/0rUZMZnEaKbuapPvA7KdDxfWzkzkZvWj3nRzV5QdIIIkfpbFqiU0HAfjDA/12D9ApL6cozmJPUNPEFOT4KbYhE5pmXtpBZbqvJhrpOy/MCpbDvbFQt04pCpo+OrLG6Bh+aW8oVvYno3M411aBi9oEgreTiXrHyAkvi2bAuUPZBm/TwMt2YsVZDoZ6AItfCs7bFM9l+QmETv5fBrwLMSnD0ZGRBbtlRn7Xz+Uvk0W4/GurueLbpA6PGaNYTBSSDn94FZOCCeW6GEdGkG5Kh2wrJ6xF0uQ34ZiUDRcsTxdD1RXJxoIhRfZeIKfnSABpoTft2zAKMdFkzABTlig8YdYuhk+9E2u9F+Dq+QYI0FnSm3QqQhx1uZCwwUIW0KhrKPIIVuqmQ=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div></div></section>
+<section class="part" data-part="2" data-off="30" data-cont="1"><h3 class="parttitle">PHẦN 2. Câu trắc nghiệm đúng sai</h3><div class="qlist"><div class="question" id="q_P2_31" data-id="P2_31" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">31</span>:</b> Cho hàm số $f(x)=\dfrac{x+2}{x-1}$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> Nếu các hàm số $u(x)$, $v(x)$ có đạo hàm trên $(a ; b)$ và $v(x)$ nhận giá trị khác $0$ trên $(a ; b)$ thì hàm số $y=\dfrac{u(x)}{v(x)}$ có đạo hàm <div class="center"><div class="tp">$y'=\dfrac{u'(x) \cdot v(x)-u(x) \cdot v'(x)}{v^2(x)}$</div></div> trên $(a ; b)$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> $f'(x)=\dfrac{3}{(x-1)^2}$, $x \neq 1$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Đúng"><div class="tfc"><b>c.</b> $\left[(x-1)^2\right]'=2(x-1)$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Sai"><div class="tfc"><b>d.</b> $f''(x)=\dfrac{-6}{(x-1)^3}$, $x \neq 1$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="QxBCeZZffqtxaIE3uPd+5q4zKsWrawCuhSsU3q+uIRQQv5sZZFJHgtY+NhRW8M72TIkLTFgFr24dLf8dyWiIP+6PjH5NtBeNvSY+7bUvO8Pv7XJzwq2XX6bPf38EPj/JywDyzuNghqxrTAVmhdOTNHsZZkLDxPmJ0yOfqjP8sy3aczPNRwID2E/UutLVGTtHzHp0Oj5mVuaK98OZXxKCSoc9N4a3l2NQ5Z214C9OJqEMeQzKZrbzpxiimbjRNHGa70ItbsuM9FzSqXdkLGm5xnAfx0wMzA1Zcj3Zd+Y0OXhiB7hOPniN+/wYB2dk6eGncdoj2chT4vc5UZAXHap2YnKR8RbB8obQXC981BqosJgpAOw3LALx+QVOxooBMPMMX4YLBsk7Qxy60wxNONiSOgGliNu4YP23ZCSyyL9XZdSRn3LjGJMK1MhUCUbAvjypPBUBzOyZwfn9RTiGGP+WICUBO56ZchLjTcw+qOxbVw/Cg1TJdgdXFtf1wyqavT2oiLUKM4yI5pI1Z4Y0PBBgfyvRTi1tGqnwNnmXBrUF+LJa5mtGRIEmHF+dzpYBFnvUn5WDk6Gryw5hjOXqyDvFAgTgwBJH74OHMThGbra0qjIntB7DVVJInKufcRe1qu6W7f3H+xeNXWqQ6nArnNJt1si8+iv+jPbtw64GUf4tcQMHSJn6G+mV7WJ8LRYZunrHXYgLGdFGTmInvYIb6K2vW8BxvdO7J9+1MvWAfJHI9VPZHWJT7RYLjDEjQnKsiGrdkl3XvyH0KKah+XJNfMLdue1j8e653rxQogXmgYuQAFeUGHA3nKAJ5OZQBFP1xsibiCEim/AbY/y6R2sCL51NqhFL3PGBlgMxjXZQLiYMDa3fs4wl8a/zEVBK05jy4A=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_32" data-id="P2_32" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">32</span>:</b> Cho hàm số $f(x)=\mathrm{e}^x \cos x$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> $(\cos x)'=-\sin x$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> $\left(\mathrm{e}^x\right)'=\mathrm{e}^x$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> $f'(x)=\mathrm{e}^x(\cos x+\sin x)$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Sai"><div class="tfc"><b>d.</b> $f''(x)=2 \mathrm{e}^x \cos x$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="+Cc3Vu52TxEfMtAn2Y6NeWgBd0lBEHf8f+CJTXAZxtWasnr6KebWl3eBEIDRpjV9GnQ87rHD1uRfRWQgv7Hx80EbgJjIKJRzG7EolAcqlWFlnfHHy97bIh2xhYZf1MpvpECbI8qQe9W9Q9tOCzhWs0Jd/Hr3MQxKZ1GEIxT7JPQTzJsYyHTOisVIwB8i7KCegU2ofQPkMwPymMXcIhrFWPJQ9OSnHxMpuhFWUsgFbBN/oEjQO2dPzIEdy+/eYF6wHC4CMuZ6G2hOqOOvleY6Tc/VMpAQlOC5Qn3K8b/ikJifqiBeW+DnoXknqA1InMx/uLYsm19XepMqIncc+9q72YCgrIgQmJxtNltsb1sQGdYCtebpHHMo3zgMCOPxL9hXMaB3TaR7vVYi9QU3hV3kyGXrWOfxJXp+txson0bkjGUTABvb1Jxnh37r4tBY3qTSurLCxEG6tHI1tHSQOlK1+RWFGwqVumYPJNSaHdetVVwRRzZBqz7SLgbWA2sZAftDxgxyRMC0WYaVd8Ance/QEJ0TqaC7CEGDNhW/ca7q3U4T0gb9tcPWxwCszAQ2jHt5nKJD68FKefeVorFEnPmfswz6h9D7+mur2BkDBRkGAZxMC4Ss/AfxsbxoDoC+WdOPIZRFS2P02YAPeGK87xl+asWNMGoktBQJU+mLm+2GWSoyknhn69EnKkOUfazNM/VZbISdCUrRcH0M2E5XQQxtntvPYcTnQrFW0rEMSqzyHIQB44H5UGCk9c6qdmte7JNOixlDcnFNyxbULLPLM1k1WhlKQ5Ti2CdLyIDUSSQghtVojKwPMjUNaJfu7z172yBZegs02qvAdg=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_33" data-id="P2_33" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">33</span>:</b> Một vật chuyển động theo phương trình $s(t) = t^3 - 3t^2 + 4t + 5$ ($t$ tính bằng giây, $s$ tính bằng mét).</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> Vận tốc tức thời của vật tại thời điểm $t$ là $v(t) = 3t^2 - 6t + 4$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> Gia tốc tức thời của vật là một hằng số không đổi theo thời gian</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Đúng"><div class="tfc"><b>c.</b> Tại thời điểm $t = 2$ s, gia tốc của vật bằng $6$ m/s$^2$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Vật chuyển động có gia tốc bằng $0$ tại thời điểm $t = 1$ s</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="T/I2Z29aToZQwTN+KBQDhyZ+ekxUAEbkAstKbJvvQGs8TmE/FknhFc9Yq89HP+UCV3vdEvZhCrN/gBX0iryoIw9PGCY60OhNpHc0FroxAnfXpUsJc5PvuNIQYtFARELIr+j5eKBe4VyP6F0YESzGNxEzJxwKWnUM/XOn9agydPKu6LhEFP6JxbPuktrIH+8aP6sBt+qTrvZ3w6nf4q6T3RelG9IoYiqIzjzprm2eBR6nJ+DTwQamXGwIKQqpp242yEJvKTHzwoYFhz2IdDGC/HIaxQeSkAss39rHXtwbN+hE/AE/KL6yRXTMdkQX9Tg+EbRdWcpL0b2ZD/Xlun981YXE5a1eu98abVQP8MyimzU10obH79uEPrNLeib/WNbo1tQ7wLMU1cJ7rema6cTEZ4+DdoOgGLzJre9aiHt6sRbC4TzEK5tj5Jaz/EAduh2B/3qhDDVdD6TkS9H03fdVwak618ISacf9OqsV+Weqh/MhcO/HxRipkNkStq8SlOi58ilBrYQh/rzkVtu5jIc3X4UavF6tiGJEvonGA1f6BsWHfJkBqY6S5AKC18wFgZu8JbFgIdZTZ+8mrpZr+VX3ov4z5Wn+mI4weC9LUjSSfLXuQDj2P3IsLFhjNdJx7rIT90c0snkE6JZ942a9fu2M4cRoRXgmSKsQhnlMqkBvH4VNUjcqwQGC6+fPX6UMphXnYVUPxTJ+GQ=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_34" data-id="P2_34" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">34</span>:</b> Cho hàm số $f(x)=ax^2+bx+2$, $a\ne 0$ có đồ thị là một parabol&nbsp;$\left(P\right)$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Sai"><div class="tfc"><b>a.</b> Biết $f'\left(-1\right)=-1$ và $f''(1)=4$. Khi đó $a+b=6$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> $\left(P\right)$ có trục đối xứng là đường thẳng $x=3$, $f''(3)=2$. Khi đó $b=6$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Đúng"><div class="tfc"><b>c.</b> $\left(P\right)$ đi qua điểm $A\left(1;2\right)$, $f''(2024)=-2$. Khi đó $b=1$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> $\left(P\right)$ cắt trục hoành tại điểm có hoành độ bằng $-1$, $f''\left(-1\right)=6$. Khi đó $b=5$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="ildO33OnnpnHy9D+mK+7b+q4yUKEZvrhzP3S0UVKput1KBVqbrmtkrjdHxUXmZDvuQCiwGRK+DdP7UwFxJIJWJD0NotWCXbx+dv9E9x3tq5HUl+BZJADrbjEW6UOq3T19yWY5RIEuHv3ToriN+hiOUa3KJKQD/qx8tGJmwRWZ/fzbPxUy9D73w8/JS0C8nFhj+sCsJq02+hhIoal+R7mRo7bz0HjNE+ZUpuBwl2AbS5SKt/Izrz0a91NameMcgxAD5CPtMYQVi+UR2HnxG27KGZlUPWdQXa/s4Nj7Gd6UQocC4/dNsoogwcAr7/+K/GZ+A7preDR8ps5X/6xAbN0YCwC9DgKYaJXD59pdUvCqFVMm5lNA9719t5l9V5DwgbCUBvcxUv4vuHXCU1t+2T0jZrnvBWv0JxlleF4zdcd9Qqr4l9GIwt5cOl0Cz1RtkbrxJMJdTWkhFA93T+wqL4XCTAcOf2FM4Ua942qBrjk9WevdjrgddwJPC5ZG4vngZLd+m5szazXLMg9/p8NNr4+rvo5ra3JH8wZAhBFIkSL6r1Pj9dtLAhqc0JpPM7Q1Six+A08jygZk6xQ6BAF24Xnwhf6+fJIH9+tzuSNXVsuoe16qjucNjxYySPpr4ZGiKYyFpCTLW4rAYDahTjCJyBVHRCZojHPLoaXj3gkSDMaeGkRK579mb594rP9vRKMDa8jGN5Skrg2WC1KWxsaoMdgeEFlF0bs51tUGDqtraOF4f1Hx5txAyZ6+5Vt87Z/+Bp8BDlRdawnZducgo/OCMLp0tMUA0Lg3Nbt+dZjX0GEejbJAU6lDxKCBbWPSFLdzpJiaUnyuT/zLuOeSOe5ttadZxzsAMVxcntWiruXCdg9/3L+HLOyrVsPGyfR/8SOXtoLNBdpiF+90JvecaD32lAXBX06szL+vmra1m3d7Zinv9z8YjQFAih18axiHCmUjxCjWAJVdFkkbHXzK4bjBbcgeP1ZjWMbWHoLYjtYR7XUaKmCp4B3OnGDj6giSq/ql9RonAc3M5fNmklHTJ8irmk8oJMbNyrpdQqKotkuxFCqoUIY5FOiOiCWQ+OaQBZq7k8BdLY3+Pj+Qln/b4htOoik4Tq30EqXRfulL818678+VDl8KDPkevIS4wZhPRloww7uaprEs1vl+mOIETOv8jDUWI3u6H4pXo1DKYKj0zUkOMAL8e9Z5owxhYL40IQaeMWFfaBA"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_35" data-id="P2_35" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">35</span>:</b> Cho hai hàm số $f(x)=x^3+2x+1$ và $g(x)=\mathrm{e}^{2x+1}$. Khi đó</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> Đạo hàm cấp hai của hàm số $f(x)$ là $f''(x)=6x$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> Đạo hàm cấp hai của hàm số $g(x)$ là $g''(x)=4\cdot \mathrm{e}^{2x-1}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> Đạo hàm cấp hai của hàm số $f(x)$ tại $x_0=-2$ là $f''\left(-2\right)=12$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Đạo hàm cấp hai của hàm số $g(x)$ tại $x_0=1$ là $g''(1)=4\cdot \mathrm{e}^3$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="wjaK6xacwoA/Pt+hvFhzgFlAeZ4wc1Bg1dP6P9mI6l22E+RGh3wvVI/sSHkUyUbGh6XHCcs++/skO7AaKeUlljYHRSX1zySRDxe2n9fH/Br5Dnxj4balEeihJPg5vf4P/+D7HLWW3zM0Xrxy4R5Yq3H3Aakkva79nO6ybn2a8/tmAneQm7SgaLJT7TIo62dG/krTGlfapeYM/M8zCgq0ADZ5UgFMkcNWSiQNvCHP478ss5zUsgma6togGHogo9MFCODiEAivWaJI6IJcIAcQ1AjKh9ziijryfToRYmH3xfD5dJ4NoiYUubgZJMn6OhCQEfpYLzQSxo8RSsE1HE5Iy+CzmL01BL25p6jffyD+B7lRe0HNmCFN9EMaXmu2DicwnWlL0Do1jGTlfpHpu3QqZQPyshvEXSuypeIAm5dZLT3596lHr7ZeIo29Tiq+Me5QyNe7rBqfjyz9t91gJfvSY3V6tEMO/jRY+BLSQ4vilxdT0DQO1/hRyLtcVDlKP1iFkr4In6yqJl9Ge2Pbx2f8S8GBZ6zEqPSSKhw4cuQpSmFt/+v2dHVD6eHsSaqbndFaq0KEHuLjXjOG3hSw12u8ezl0PvkMCJs6+czPsODSSMa+D3zYQIsWpKSNDAcI+7IuR/Bjs52ErjD9Hl9wtJqv"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_36" data-id="P2_36" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">36</span>:</b> Cho hàm số $f(x)=(2x+5)^5$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> Phương trình $f''(x)=0$ có duy nhất một nghiệm $x=-\dfrac{5}{2}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> Phương trình $f''(x)=80$ có tập nghiệm là $S=\left\{-3;-2\right\}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> Phương trình $\dfrac{f''(x)}{(2x+5)^2}=0$ có duy nhất một nghiệm là $x=-\dfrac{5}{2}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Sai"><div class="tfc"><b>d.</b> Phương trình $f'(x)=f''(x)$ có duy nhất một nghiệm là $x=-\dfrac{3}{2}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="GReKYlmAHi/OkbY5qrYwdE4PpAi2LT5eJgiZkIhGaNk/onSUZKm1ukoglRazKtj5vKNibonL0dCp57Ps+9odIQdOG4hLgsMQ7/SKMSFxhtKHAA60xQE8kKC5oXl6298EWwr/z8No0YvGezolUuVgnC9ve6rIBGCArNEo7K8TXqERYxFYd+7i+HZl3NTLaJStD+QCunq2ntduOSH/s2xcJDwOr4DnybNHDed3igplm5MASjSA9ZKuDLGTtY//twH9wVBMrBJK7TXUJ+r2ppqPpLJXzOR4tcPP8Ra/5Th9WNkahANblQfeMRpwgZzd0k8GtKv3ikv9EdcH9K0SW4Ils83JOs0FA16L+AakA5JGjI+epgd8M7S6unRdxvRvh36tT1+Tohfybxf/GW7I2OYtsNU7rVX//Ij9oYUSDY4MGpu4P4kdpVQkRjHwmbCYX+YKhEGeVPOzcgUTE1WHFuOrV3sFqdLLC6P0o70AD4xTkB1IqX3bnfpa93jEyM5AYwFoVfrb7LFD39L0c4uB47TcfDEMTK/3ctgUaDNepzO3LI5x2DZ3Kw2NRXqiY+t1pleH/KhVvY6nCa/rq2EQb6o0xOnQsKy+5k+Xbm3np1BitBXyn5+SqbY3YlKQe+QDqCTEvmhU+XEhVpBz5lvw/dyzRva/OkObhravlRWUBHD3rMeikh3V/0IPcfVsajLtpJ2Hoj1dr6y1BhD2aIpyQO5+efNtfQ7HDlO7zcaN7H4k0BaSk546eWjuuV5vE/wBHREv/TIDIcMwbCYH3yiMkomqT3aHE3aovxJPzOqAE4Mq3GEhYMNRSBS5vzzA0aFK12ozH3f+5R0yH8RU71fbuA12z93TPf9+cukvEy3WO2KjaqgcjWsquXJmjPvYJI+WBRZ2u0NzAzvhz68CYEOmvKzDWnOkiie7eKywp9DeykTBjin0/a1aOksMNFHTjj5QstdnveXY0pXpoT7hwzxtdnypWppfVg8BbWGbIN4p6Lbz8o+GUe6PnYsXdIuq1PWyvpZcW1z7EkWyA8adsqd47/BLd/ROFZfRLrgR4Hv54hK3f1m21AUkdjzS7hYtzECIzqOdaEZZys4GimR54kB973jhCIYqnnNxTUj6FazsjlQJUVWfQsUGe2icjdjteUI7TRn11nmXpMj3sqtW5GYs8v2pMoEHNAIG1uee9y//1Yc5RdrbMOvaMOxaDx6F6rZSF9I51KB5Jy9Cv8WAIIpC/wdj9RQVfMu8a2e20ZnyvNUS1EXmTwEi7M7I+bUVsHPRwmkr2pDZm+QPRMEqtoThzNDIQxEbEdrR4YzQ3bnqODAxmv0rnC3IJKR9p4tqD0oniBk3evbIuBgED0TdIuhgK4THm/6vy1xDkowuBcqMlT0PPQ7TK37jMNihxfIlqGevo1g0MsQDE37vUFC9mDDyWidmI3lbvuPB6txJrTKYV7MhVycPEEG8Wp5ueY6Wjtx6r4/aMWiyuGZpMUpnDbgvpdJvluHEKq6PqcJLjI3QKD9K6slYGnUMCNhPOr5PqsdoVoLZL0pOJgbF8jyIQ8ismIAahn547cqpCU9af0EbBpfdfa7sql1EWWlto6yJIDnIGlOyAU2+EDWZGhlpW7ZVAwaFXMjcuPf+NoDwvfFh2p2MOkh8uAlMsrmnBUhBd+J+PWfLBw8iGJ1bSB4UmqylkaQ476GRMGIliUiegDFotyA4AEt6xvEifVsf+sQI+akp6FSAzJO+DjsG69pHn84slZVDkJwyuTlErej2ctPtNfO8vmmMV8jcU2SSE9Cw/acqGIXU"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_37" data-id="P2_37" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">37</span>:</b> Một con lắc lò xo dao động với phương trình <div class="center"><div class="tp">$x(t) = 5\cos\left(2\pi t + \dfrac{\pi}{3}\right)$ (cm, $t$ tính bằng s).</div></div></div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> Vận tốc của con lắc tại thời điểm $t$ là $v(t) = -10\pi\sin\left(2\pi t + \dfrac{\pi}{3}\right)$ cm/s</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> Gia tốc của con lắc là $a(t) = -20\pi^2\cos\left(2\pi t + \dfrac{\pi}{3}\right)$ cm/s$^2$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> Tại vị trí cân bằng ($x = 0$), gia tốc của con lắc đạt giá trị lớn nhất</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Độ lớn gia tốc lớn nhất của con lắc là $20\pi^2$ cm/s$^2$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="FRmAiGIO7FEyC18+7FqvOuEr/8gm/Xrh/RvN1sTLRD6LOjkcqOrf2ZkM/AskKU0fc0JG+cUWSub8J+OZLxQ1M0/oxG3HVnD9WWHKT4fTZEJAwjH1vgoB+K3TCmhzu1Hqi4Jn0WnvTAXUxV/aUSu8LtFMQFh2m+h326qFNoTBnPD3SPUvZ5ON8AXoriZPQr2wR00yF+RJGyJ4aLyay8ZCGllQ+GXSobN8LHZSy9v5UJglVDHO8nkaoO9pyHNYTeQFNRnA5LXo1FP6gV1yDd2RF64OEi9NbHTtEplVK0/t26gQumWPO01Hc9MFFyiP+G615Qe2ArmjFMbT/tM02X0mltSb2BQbqd58NOnCFRqNLjyA1AYXHcH3KSJS01RebSePUoikrTA28+LtXwXKZoFkrq2pNAxVsTEcdUiXw+r/0dqu29Mmo1DFhqLxtR2CfRuWEJQ82Byze4eIEEhFxHPso5rgOY776rjnZK+AYVosKuWkTXKqCpXaVxaqVDBATwLhLJxCsx4aJt5WfvJXaj2cHreUXCIvzziLJNnUlxfaQr8Hv9pZhkOB8MGRvQb7/3tu4gSZ2Abio4xWlgwX3M1UIdZCorjuijSaYBN0a6xs/lVFJsnN9hr+c7opitnwLGAKI3JLkbpUhuzt2jcv+PJ0R5luQn7nj68aVTqT/bSZIDDraTaob8hqbDMTVDF6gnT6FbfPwyy3psziS1XfUsSBmTGjjKz2p6w23a7AptD0b1FoWbIKSoWFKYYAmvzdzVBKjf1HNWPeJ/6vqsbJdkQK3JKkVuxjGtO3WDFdqh1jQlXNlqfim+a+Z36HTgBTR1QaBlTk3qdH/99/h0Y1xeLL2ehaWQmVuTCE"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div></div></section>
+<section class="part" data-part="3" data-off="37" data-cont="1"><h3 class="parttitle">PHẦN 3. Câu trắc nghiệm trả lời ngắn</h3><div class="qlist"><div class="question" id="q_P3_38" data-id="P3_38" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">38</span>:</b> Cho hàm số $f(x)=5 x^3-4 x^2-2 x+1$. Giá trị $f''(-2)$ bằng bao nhiêu?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="/sucsV3Kgkg7wWqS7UnfpIkOK4igtsuBIvyfsNsV86DEIJ3DD00oYciFmwPaSHzjiH77qRTnORWqYEbcoPRHRf8Gd6mySB4TdXgd92wD4zkn2b6d2711Trx3QVvaJN8ftCKAxoJaUOL4rM4zO7rYpfMJ6QTLqDhUliisyDFD5swQ9rohmPU478DZ9vcSNdouOQ=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_39" data-id="P3_39" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">39</span>:</b> Biết hàm số $y=f(x)-f(3x)$ liên tục trên $\mathbb{R}$ và có đạo hàm cấp hai với mọi $x \in \mathbb{R}$, biết $y''(3)=5$, $y''(1)=10$. Tính đạo hàm cấp hai của hàm số $g(x)=f(x)-f(9x)$ tại $x=1$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="VEFr8eBilLizcMi9vlwNWrhRCxjKY1Rl/wMFfq7L21KWmKPABhkGJu9O646Q4l3c3l5S3FiDY98Fj2K9RuhfQNXZzmdDFSyByJpWWTcQxnly0ajMIWdO64KAQ94Ti6No4iIisElaRauJ+IcGL/Ogv3HQ7/3Rq0Yfynifl4sB1lxSG3VqSEZF0cqUj0eOI1HjpSsroZXoWG28BgXgJ6YpY9bVmMG9I0ExjbXHx0c05ujsVaxRn0UhpeTiIV8Ih7v8ziho7prtaYvee6DtUotR0mlmqpu3zNAZP9gbWrbU3wqVOfZPmNq7QeBJVyT6Q0f/1xKr6zyr51ipM99zXLP0RkeDR8wSyrLGcRq3wxEVW6ADGXh5bAR2EyR4hhBY7JwnpXyH90WckKmBuwCqU2Sm5Jw6nJxN3ONLdaAkEgMJ2BxsV4mJY92lvcdClM6NtIbVt1xaHUUrxnTewHvKCvwJmmlUyjo6ExlLKMAqRVXdS0YuXOK0Fpx6jotDKU3Z5y9VQoJIXR0Gg/iinPG/EfyOkMQosYn6cuBW0YMeOldE77jhP0QCG5TY/UTuKFJ/IN3ma/h0yIIACo7a7pxkPHoJFMfkr9e8vZZEcb+SWb0RNmuqXbyYDdVkYn8knDDvbXQroBuujYy9R88V4mxOBH/Qwtinq321WgHxY9gQc9xLlNs2YfwGdFlMsD58RvaZPGdoR7JLn8SgBJq56MYC/DNnnlfTixOZ3PIeyE9SGO3Ew0V3X1LEenUwHUfI9a8Scd7CBrF4xsG2xQM2PfSJNBI0khpGwXthjdp78A=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_40" data-id="P3_40" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">40</span>:</b> Cho hàm số $f(x)=\sin 2 x$. Giá trị $f''\left(\dfrac{\pi}{12}\right)$ bằng bao nhiêu?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="O2N5YmSh8RcGnjrai3eydqMr0r17sH1HBEFpxiuAKp4pMCO36wL4E1ZxtVZHFDqEiuUfgKybYkGER8fShoHTv8sbHVCGG25zmAnDE9x5S97aU16EoIaDaUBjrFx+/vfMIj0CaNZ54Au3T+tlWQEQNS1d7OxU++pEaLF7zDqd1e5HYQG88ADeIJkUrhXx49CJABTT9bO7jk0KCAb6WKfzhoYSdrdSaPKV2dHS"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_41" data-id="P3_41" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">41</span>:</b> Một chuyển động thẳng xác định bởi phương trình <div class="center"><div class="tp">$s(t)=-2t^3+75t+3$,</div></div> trong đó $s$ tính bằng mét và $t$ là thời gian tính bằng giây. Hỏi gia tốc của chuyển động tại thời điểm $t=3$ (s) là bao nhiêu m/s$^2$?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="+48+I3BWbI5Iq7Tbhm2oKsjir5nygzI8J9ptqxK7in+q+a2RVA03mHH99rRZRJ9ud9oB0Xp0j8i3NtV7/13nUxV7/i1SATn5ZnxdM/lky7NKJAt/oemP5MBD9CBLip37SHrmwCDUoph0fJc+gKaFUoeBP9nbED58TBFDz3FhbTfTWwZIhqzl7HUO0jvoZeAp1ws5U0Ip3u02kDvIazahRWuscrsJQGWWn/g84IiirMHP1KT1AKiD118bhZ0XnkvjiEowX8OWjxSVHfmAn4sV+O2P1Gm3JJEoiuA/JIUQYDILgADv0JzhzK3FS4dGRfXuu3fXlnwle8PG"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_42" data-id="P3_42" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">42</span>:</b> Một chất điểm chuyển động có phương trình $s(t) = \dfrac{1}{3}t^3 - 2t^2 + 10t$ ($s$&nbsp;tính bằng mét, $t$ tính bằng giây). Tìm độ lớn gia tốc của chất điểm (đơn vị m/s$^2$) tại thời điểm vận tốc của nó bằng $7$ m/s.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="TpiZf/mgUTdyrZ7GyuojBefTnin+yb5wG0S1D0eAf0xlTY9/KPM4IjCpz/OR2DYqTiU+uXn79kNKN//cowPPE0/grBZPkIqKNBuWEudtNH7QjkIAJ4prR1MZgllkiGVUmYkfsKGyDWq9mojzfA1unxRhmhhfC/sIjEsPvX1sOtluinqnNiQkSk5aUKxAsOcQZIdyreKzirRcLPm1XdRzA6QFaPUCUwyVVFxhWpb5GfcgFTinhp1tnhPCm3CogmAxZ4uSUJ3yLgmEy0KbRhZkwfQm8SAufmJymp8ayDlxicxGbM2568xJD07ptB2TOPNQDv4MHDohAfxTqg6I1i6JIxYImocGvZt5K3up42iu1qGWj4X4skWpEjN1WbPUzPRX2tu/nruKV7zBoSm2sNIc9l5d0dr4iynVpeZa8mqwfl+MD9FIParNCgdUoehEhmn9TXiKj4L/KsRL/whtzs505k20Piop1BWBQxB6iWef0xfI/RNVWDkM/A5EoMBmBN1BpDBKP0s1s+br0i0TTK7OHDdBXaOvEX1Q3RrLq2DLIdL5qv6OWdxd4/Jz2DM9AxMMEfN4H1b3nMsl1E45Dq/kcHWNrTWfECBY0s1l+JsAesrlp62t8frs9rNKDX27hiIPFHxVqToJU7HNbn6FZ0fnwBvaT5QsevWnd8DEiSH748XaessRcWbpJEiuprrS+dIKBcegL1T2MyQUKAswxxNsTgOgHW1aIyMNyAI6rWg0zPXw6texaqssjbc91p8Y0CR6LlVQtuua1Zs49fMPqJCmDrlPyfhhCFsdO3L6DJ327StW9lpqmdzr7/0IIiWG5sxR5EBKNex40rwQDAE2IfqRM2nenAD+VGHF65XvXoto8Zz7N7P4UVuSJEnNwx3WazFicQOn1s4DuxPG6m9Df4WwvvdfaVpyLoKBjsKMlw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_43" data-id="P3_43" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">43</span>:</b> Cho hàm số $f(x) = \sqrt{x^2 + 1}$. Tính giá trị của $f''(0)$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="MoT31tm2gPCmQQuwp5wgO5HxqSVNGiuRDTAw5CKtOF4yNHNSwVxxkGEGlVplmR9+E8+kxNrNpkQVQ3mrAgfUlztb5dcg5qLvigGOBL8ODvjoWrGV2Go6KQxuLS37X00rCyJguc0/kLwgBx+ekiG3ABabfjTMiBs59Y1ZlfGw0GWuNHOOXOKjds4bUmd9uR1va4yAGI7YixOKVFPdfw70IApm8ES5jky05DE7C6Ab8bl01Rs/y8JPMWyqNMqmulYLax5GPb1h0Ww3/gJ9C+soVPyOUGYpT8Vr32UaZrnsRkLR+8lMUqZb7NQrbVnCZCSYsi6Dyf3LzOumP+QEaRxevY6qA4fUKw92ee2Q2PjDkdUWubZ8+XhI9450YsyEfNdtY9f5yeGaWdeaSKRlakRR8ylNL3E2HjlJf7sQJ6NNiQlY5/Z27IU="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_44" data-id="P3_44" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">44</span>:</b> Một chiếc máy bay di chuyển trên đường băng chuẩn bị cất cánh với phương trình quãng đường $s(t) = 2t^2 + \dfrac{1}{30}t^3$ ($0 \le t \le 30$), $s$ tính bằng mét, $t$ tính bằng giây. Tìm gia tốc lớn nhất của máy bay (m/s$^2$) trong khoảng thời gian này.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="wVRXEzjiBTLD3Sa5B8jXlH6ee/vCO+SMJphSSZxMxfFXVAGslqo+ZHw1RVz49B+k+SB69WXNuznoOJDIXepjJFXsRRgSFAt2P6CeRSp2c6WltHO4TQDuq8+KWIyjelSf4dQcaQVpuFBq9IAuMX0SZo4mfWQYtuRUjqwVevuuAlbKyrGfJyzyCsmtWSrHDaEuFsKBqOxPcFv/rEv3Q8btTaNsL3HSl2enQIK1e4BZYE3M7AOFHTiteraksWBpe/eSkb3DSA+/JStb8LhDKFJHw7tX3HVlJQWUlrCgNJIV23TDg7cW+iopvDA3WuKfe4U10NEp/BrI6idXvylUcPi+vZFnSPkJNnCUAbjPZdbnYDNwWddJ1lp94X912niP2QRGbrw/m803NfUzcKcgzGBGiz8DdFNszhWMBkGFLib/E4Vl4QALeWAxfe/V0cR3C5h4Fz/mm9MI3Wh76bOBnjxROhqmFWyEnThZYJF7XKfWgFiBqF95Mw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div></div></section>
+        <div id="moreWrap" hidden><button type="button" id="moreBtn"></button></div>
+ 
+    </main>
+ 
+    <!-- THANH ĐIỀU HƯỚNG Ở CUỐI TRANG: lên đầu, nhảy đến câu, mục lục, footer -->
+    <nav class="navbar" aria-label="Điều hướng">
+        <div class="navin">
+            <button type="button" class="nbtn" id="navTop" title="Lên đầu trang">⬆ Đầu trang</button>
+            <div class="jump">
+                <label for="navNum">Câu</label>
+                <input type="number" id="navNum" min="1" inputmode="numeric" placeholder="số">
+                <span id="navTotal"></span>
+                <button type="button" class="nbtn" id="navGo">Đi</button>
+            </div>
+            <button type="button" class="nbtn" id="navToc" title="Mục lục câu hỏi">☰ Mục lục</button>
+            <span class="nav-credit">Liên hệ Trần Lê Nam - 0947306694</span>
+        </div>
+    </nav>
+ 
+    <div class="modal" id="tocModal" role="dialog" aria-modal="true">
+        <div class="mbox">
+            <h2>Mục lục câu hỏi</h2>
+            <div class="tocleg">
+                <span class="t-correct">Đúng</span><span class="t-wrong">Sai</span><span class="t-partial">Một phần</span><span class="t-none">Chưa làm</span>
+            </div>
+            <div class="tocgrid" id="tocGrid"></div>
+            <div class="mbtns"><button type="button" class="sbtn" id="tocClose" style="background:#6c757d;">Đóng</button></div>
+        </div>
+    </div>
+ 
+    <div class="modal" id="summary" role="dialog" aria-modal="true">
+        <div class="mbox">
+            <h2>Kết quả luyện tập</h2>
+            <div id="sumBody"></div>
+            <div id="sumMsg"></div>
+            <div class="mbtns">
+                <button type="button" class="sbtn" id="sumRetry">Làm lại câu chưa đúng</button>
+                <button type="button" class="sbtn warn" id="sumRestart">Làm lại từ đầu</button>
+                <button type="button" class="sbtn" id="sumClose" style="background:#6c757d;">Đóng</button>
+            </div>
+        </div>
+    </div>
+ 
+    <script>
+        const MEDIA_SCOPE = '.question.shown';
+        // =====================================================================
+        // XỬ LÝ SVG / ẢNH (dùng chung cho quiz và trình chiếu)
+        // Mỗi template khai báo trước: const MEDIA_SCOPE = '.vung-chua-hinh, ...';
+        // =====================================================================
+        const MEDIA_SVG_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' svg').join(', ');
+        const MEDIA_ALL_SEL = MEDIA_SCOPE.split(',').map(s => s.trim()).flatMap(s => [s + ' svg', s + ' img']).join(', ');
+
+        // Chỉ nhận số thuần hoặc "px"; "10cm", "50%", "auto"... trả về NaN để không đọc sai đơn vị
+        function svgNum(v) {
+            if (v == null) return NaN;
+            const m = String(v).trim().match(/^([0-9]*\.?[0-9]+)(px)?$/i);
+            return m ? parseFloat(m[1]) : NaN;
+        }
+
+        // Đổi id trong từng SVG thành duy nhất để các hình không dùng nhầm clipPath/marker/gradient của nhau
+        let __svgSeq = 0;
+        function uniquifySvgIds(svg) {
+            if (svg.dataset.idsDone) return;
+            svg.dataset.idsDone = '1';
+            const withId = svg.querySelectorAll('[id]');
+            if (!withId.length) return;
+            const prefix = 'svg' + (++__svgSeq) + '_';
+            const map = {};
+            withId.forEach(n => { map[n.id] = prefix + n.id; });
+            const ids = Object.keys(map);
+            const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const urlRe = /url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g;
+            const fixUrls = str => str.replace(urlRe, (m, q, id) => map[id] ? `url(${q}#${map[id]}${q})` : m);
+
+            svg.querySelectorAll('*').forEach(n => {
+                if (n.tagName.toLowerCase() === 'style') {
+                    let css = fixUrls(n.textContent);
+                    css = css.replace(new RegExp('#(' + ids.map(esc).join('|') + ')(?![\\w-])', 'g'), '#' + prefix + '$1');
+                    n.textContent = css;
+                    return;
+                }
+                Array.from(n.attributes).forEach(a => {
+                    if (a.name === 'id' || a.value.indexOf('#') < 0) return;
+                    if ((a.name === 'href' || a.name === 'xlink:href') && a.value.charAt(0) === '#') {
+                        const id = a.value.slice(1);
+                        if (map[id]) n.setAttribute(a.name, '#' + map[id]);
+                    } else {
+                        const nv = fixUrls(a.value);
+                        if (nv !== a.value) n.setAttribute(a.name, nv);
+                    }
+                });
+            });
+            withId.forEach(n => { n.id = map[n.id]; });
+        }
+
+        // Chuẩn hóa SVG: id duy nhất + thêm viewBox nếu thiếu để SVG co giãn đúng
+        function normalizeSvgs() {
+            document.querySelectorAll(MEDIA_SVG_SEL).forEach(svg => {
+                if (svg.closest('mjx-container')) return;
+                uniquifySvgIds(svg);
+                if (svg.dataset.normalized) return;
+                const w = svgNum(svg.getAttribute('width'));
+                const h = svgNum(svg.getAttribute('height'));
+
+                if (!svg.hasAttribute('viewBox')) {
+                    if (w > 0 && h > 0) {
+                        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                    } else {
+                        try {   // đang bị ẩn thì getBBox lỗi -> sẽ thử lại khi phần chứa nó hiện ra
+                            const b = svg.getBBox();
+                            if (b.width && b.height)
+                                svg.setAttribute('viewBox', `${b.x - 2} ${b.y - 2} ${b.width + 4} ${b.height + 4}`);
+                        } catch (e) { return; }
+                    }
+                }
+                if (svg.hasAttribute('viewBox')) {
+                    if (w > 0) { svg.style.width = '100%'; svg.style.maxWidth = w + 'px'; }  // kích thước gốc làm trần
+                    svg.removeAttribute('height');
+                    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    svg.dataset.normalized = '1';
+                }
+            });
+        }
+
+        // Zoom: phóng to bằng cách tăng chiều rộng thật, khung tự cao theo, cuộn bằng thanh cuộn gốc
+        const __zoomRefresh = new Set();
+        let __zoomResizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(__zoomResizeTimer);
+            __zoomResizeTimer = setTimeout(() => __zoomRefresh.forEach(fn => fn()), 150);
+        });
+
+        function setupImageZoom() {
+            document.querySelectorAll(MEDIA_ALL_SEL).forEach(el => {
+                if (el.closest('.zoom-container') || el.closest('mjx-container') || el.classList.contains('no-zoom')) return;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'zoom-container';
+                const viewport = document.createElement('div');
+                viewport.className = 'zoom-viewport';
+                el.parentNode.insertBefore(wrapper, el);
+                viewport.appendChild(el);
+                wrapper.appendChild(viewport);
+                el.classList.add('zoom-media');
+
+                let scale = 1;
+                const STEP = 0.25, MIN = 1, MAX = 4;
+
+                const toolbar = document.createElement('div');
+                toolbar.className = 'zoom-toolbar';
+                const mk = (txt, title) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'zoom-btn'; b.innerHTML = txt; b.title = title;
+                    b.setAttribute('aria-label', title);
+                    return b;
+                };
+                const btnIn = mk('➕', 'Phóng to'), btnOut = mk('➖', 'Thu nhỏ'), btnReset = mk('↺', 'Mặc định');
+
+                function apply(newScale) {
+                    const cx = viewport.scrollWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth : 0.5;
+                    const cy = viewport.scrollHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight : 0.5;
+
+                    scale = Math.min(MAX, Math.max(MIN, Math.round(newScale * 100) / 100));
+
+                    el.classList.remove('zoomed');
+                    el.style.removeProperty('--zw');
+                    const base = el.getBoundingClientRect().width;   // chiều rộng vừa khung hiện tại
+                    if (scale > 1 && base > 0) {
+                        el.style.setProperty('--zw', (base * scale) + 'px');
+                        el.classList.add('zoomed');
+                        viewport.scrollLeft = cx * viewport.scrollWidth - viewport.clientWidth / 2;
+                        viewport.scrollTop = cy * viewport.scrollHeight - viewport.clientHeight / 2;
+                    }
+                    viewport.classList.toggle('can-pan', el.classList.contains('zoomed'));
+                    btnIn.disabled = scale >= MAX;
+                    btnOut.disabled = scale <= MIN;
+                }
+
+                btnIn.onclick = () => apply(scale + STEP);
+                btnOut.onclick = () => apply(scale - STEP);
+                btnReset.onclick = () => apply(1);
+                __zoomRefresh.add(() => { if (scale > 1) apply(scale); });
+
+                // Ctrl + lăn chuột để zoom, nhấp đúp để phóng to/reset
+                viewport.addEventListener('wheel', e => {
+                    if (!e.ctrlKey) return;
+                    e.preventDefault();
+                    apply(scale + (e.deltaY < 0 ? STEP : -STEP));
+                }, { passive: false });
+                viewport.addEventListener('dblclick', () => apply(scale > 1 ? 1 : 2));
+
+                // Kéo thả bằng chuột (cảm ứng dùng cuộn gốc của trình duyệt)
+                let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
+                viewport.addEventListener('pointerdown', e => {
+                    if (e.pointerType !== 'mouse' || !el.classList.contains('zoomed')) return;
+                    dragging = true; sx = e.clientX; sy = e.clientY; sl = viewport.scrollLeft; st = viewport.scrollTop;
+                    viewport.setPointerCapture(e.pointerId);
+                    viewport.classList.add('dragging');
+                });
+                viewport.addEventListener('pointermove', e => {
+                    if (!dragging) return;
+                    viewport.scrollLeft = sl - (e.clientX - sx);
+                    viewport.scrollTop = st - (e.clientY - sy);
+                });
+                const stop = () => { dragging = false; viewport.classList.remove('dragging'); };
+                viewport.addEventListener('pointerup', stop);
+                viewport.addEventListener('pointercancel', stop);
+
+                toolbar.append(btnIn, btnOut, btnReset);
+                wrapper.appendChild(toolbar);
+                apply(1);
+            });
+        }
+
+        // Bọc từng <table> trong khung cuộn ngang (bỏ qua bảng của MathJax hoặc bảng đã được bọc)
+        const MEDIA_TABLE_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' table').join(', ');
+        function wrapTables() {
+            document.querySelectorAll(MEDIA_TABLE_SEL).forEach(t => {
+                if (t.closest('mjx-container, .table-scroll, .table-responsive, #tblOverlay')) return;
+                if (!t.parentNode) return;
+                const w = document.createElement('div');
+                w.className = 'table-scroll';
+                t.parentNode.insertBefore(w, t);
+                w.appendChild(t);
+            });
+        }
+
+        // ---- Bảng rộng: gợi ý vuốt ngang, cột đầu cố định, nút xem toàn màn hình ----
+        const __tblRefresh = [];
+        window.addEventListener('resize', () => __tblRefresh.forEach(fn => fn()));
+        function tblState(box, sc) {
+            const over = sc.scrollWidth > sc.clientWidth + 2;
+            box.classList.toggle('has-scroll', over);
+            box.classList.toggle('at-end', !over || sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+        }
+        function enhanceTables() {
+            document.querySelectorAll('.table-responsive, .table-scroll').forEach(sc => {
+                if (sc.dataset.tblDone || sc.closest('#tblOverlay')) return;
+                const table = sc.querySelector('table');
+                if (!table || !sc.parentNode) return;
+                sc.dataset.tblDone = '1';
+                const box = document.createElement('div'); box.className = 'tbl-box';
+                const hint = document.createElement('div'); hint.className = 'tbl-hint';
+                const msg = document.createElement('span'); msg.textContent = '\u2194 Vuốt ngang để xem thêm';
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tbl-open'; btn.textContent = '\u26F6 Xem toàn màn hình';
+                btn.addEventListener('click', e => { e.stopPropagation(); openTableOverlay(table); });
+                hint.append(msg, btn);
+                const wrap = document.createElement('div'); wrap.className = 'tbl-wrap';
+                const fade = document.createElement('div'); fade.className = 'tbl-fade';
+                sc.parentNode.insertBefore(box, sc);
+                box.append(hint, wrap);
+                wrap.append(sc, fade);
+                const first = table.rows[0];
+                if (first && first.cells.length >= 4 && first.cells[0].colSpan === 1 && first.cells[0].rowSpan === 1) table.classList.add('sticky-first');
+                const upd = () => tblState(box, sc);
+                sc.addEventListener('scroll', upd, { passive: true });
+                if (window.ResizeObserver) new ResizeObserver(upd).observe(table);
+                __tblRefresh.push(upd);
+                upd();
+            });
+        }
+        let tblOv = null, tblScale = 1;
+        function closeTableOverlay() {
+            if (!tblOv) return;
+            tblOv.classList.remove('open');
+            document.documentElement.style.overflow = '';
+        }
+        function openTableOverlay(table) {
+            if (!tblOv) {
+                tblOv = document.createElement('div'); tblOv.id = 'tblOverlay';
+                tblOv.innerHTML = '<div class="tbl-ov-bar"><span class="ttl">Kéo để xem; A+ / A\u2212 đổi cỡ chữ</span>'
+                    + '<button type="button" class="zoom-btn" data-a="-">A\u2212</button><button type="button" class="zoom-btn" data-a="+">A+</button>'
+                    + '<button type="button" class="zoom-btn" data-a="x">\u2715 Đóng</button></div><div class="tbl-ov-body"></div>';
+                document.body.appendChild(tblOv);
+                tblOv.addEventListener('click', e => {
+                    const b = e.target.closest('button[data-a]');
+                    if (!b) return;
+                    if (b.dataset.a === 'x') { closeTableOverlay(); return; }
+                    tblScale = Math.min(2.6, Math.max(0.6, tblScale + (b.dataset.a === '+' ? 0.2 : -0.2)));
+                    tblOv.style.setProperty('--tbl-s', tblScale);
+                });
+                window.addEventListener('keydown', e => {                 // đang xem bảng: không để phím chuyển câu / slide
+                    if (!tblOv.classList.contains('open')) return;
+                    e.stopImmediatePropagation();
+                    if (e.key === 'Escape') closeTableOverlay();
+                }, true);
+            }
+            const body = tblOv.querySelector('.tbl-ov-body');
+            body.innerHTML = '';
+            const c = table.cloneNode(true);
+            c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+            c.classList.remove('sticky-first');
+            body.appendChild(c);
+            tblScale = 1;
+            tblOv.style.setProperty('--tbl-s', 1);
+            tblOv.classList.add('open');
+            document.documentElement.style.overflow = 'hidden';
+            body.scrollTo(0, 0);
+        }
+
+        function initMedia() { wrapTables(); enhanceTables(); normalizeSvgs(); setupImageZoom(); }
+
+        window.addEventListener('load', () => setTimeout(initMedia, 300));
+
+ 
+        // =====================================================================
+        // LUYỆN TẬP
+        // =====================================================================
+        const KEY = {"P1_1": {"k": "mc", "a": "B"}, "P1_2": {"k": "mc", "a": "C"}, "P1_3": {"k": "mc", "a": "D"}, "P1_4": {"k": "mc", "a": "B"}, "P1_5": {"k": "mc", "a": "D"}, "P1_6": {"k": "mc", "a": "B"}, "P1_7": {"k": "mc", "a": "B"}, "P1_8": {"k": "mc", "a": "A"}, "P1_9": {"k": "mc", "a": "D"}, "P1_10": {"k": "mc", "a": "B"}, "P1_11": {"k": "mc", "a": "A"}, "P1_12": {"k": "mc", "a": "D"}, "P1_13": {"k": "mc", "a": "A"}, "P1_14": {"k": "mc", "a": "C"}, "P1_15": {"k": "mc", "a": "A"}, "P1_16": {"k": "mc", "a": "D"}, "P1_17": {"k": "mc", "a": "C"}, "P1_18": {"k": "mc", "a": "B"}, "P1_19": {"k": "mc", "a": "A"}, "P1_20": {"k": "mc", "a": "A"}, "P1_21": {"k": "mc", "a": "C"}, "P1_22": {"k": "mc", "a": "D"}, "P1_23": {"k": "mc", "a": "D"}, "P1_24": {"k": "mc", "a": "B"}, "P1_25": {"k": "mc", "a": "A"}, "P1_26": {"k": "mc", "a": "C"}, "P1_27": {"k": "mc", "a": "A"}, "P1_28": {"k": "mc", "a": "B"}, "P1_29": {"k": "mc", "a": "A"}, "P1_30": {"k": "mc", "a": "B"}, "P2_31": {"k": "tf"}, "P2_32": {"k": "tf"}, "P2_33": {"k": "tf"}, "P2_34": {"k": "tf"}, "P2_35": {"k": "tf"}, "P2_36": {"k": "tf"}, "P2_37": {"k": "tf"}, "P3_38": {"k": "short", "a": "-68"}, "P3_39": {"k": "short", "a": "55"}, "P3_40": {"k": "short", "a": "-2"}, "P3_41": {"k": "short", "a": "-36"}, "P3_42": {"k": "short", "a": "2"}, "P3_43": {"k": "short", "a": "1"}, "P3_44": {"k": "short", "a": "10"}};                 // { id: {k:'mc', a:'B'} | {k:'tf'} | {k:'short', a:'-4'} }
+        const MAX_SCORE = 18;
+        const TF_PTS = [0, 0.1, 0.25, 0.5, 1];    // thang điểm đúng/sai theo số ý đúng
+ 
+        const $ = (s, r) => (r || document).querySelector(s);
+        const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+        const fmt = x => (Math.round(x * 100) / 100).toString().replace('.', ',');
+        function hashStr(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+ 
+        // ---- trạng thái được lưu ----
+        const STORE_KEY = 'practice:v1:' + location.pathname + '|' + hashStr(document.title + JSON.stringify(KEY));
+        if (/[?&]reset=1(&|$)/.test(location.search)) { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+        let state = {};
+        try { state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { state = {}; }
+        state.ans = state.ans || {};              // id -> đáp án đã chọn
+        state.copts = state.copts || {};          // id -> thứ tự phương án (chữ cái gốc)
+        state.set = Object.assign({ sq: false, sc: false, hide: false }, state.set || {});
+        function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+ 
+        // ---- dữ liệu DOM ----
+        const questions = $$('.question');
+        const byId = {};
+        questions.forEach(q => { byId[q.dataset.id] = q; });
+        const ORIG_Q = questions.map(q => q.dataset.id);
+        const ORIG_CH = {};
+        questions.forEach(q => { if (q.dataset.kind === 'mc') ORIG_CH[q.dataset.id] = $$('.opt', q).map(o => o.dataset.k); });
+        const res = {};                           // id -> {status, pts, max}
+        let summaryShown = false;
+ 
+        // =====================================================================
+        // TẢI THEO KHỐI (mỗi đợt BLOCK câu)
+        // =====================================================================
+        const BLOCK = 5;
+        let shownCount = 0;                       // số câu (theo thứ tự đang hiển thị) đã hiện
+        let io = null;
+        let pendingJump = null;                   // câu đang được nhảy tới (giữ vị trí khi các khối phía trên dàn chữ xong)
+        function keepJump() { if (pendingJump) scrollToQuestion(pendingJump, false); }
+ 
+        // Dàn chữ toán + xử lý hình cho một số phần tử; xếp hàng để không chạy chồng nhau
+        function typesetNodes(nodes) {
+            const run = () => {
+                if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+                    MathJax.startup.promise = MathJax.startup.promise
+                        .then(() => MathJax.typesetPromise(nodes))
+                        .then(() => { initMedia(); rearm(); keepJump(); })
+                        .catch(err => console.warn(err));
+                } else setTimeout(run, 150);      // MathJax chưa tải xong
+            };
+            run();
+        }
+        function typesetQuestions(els) {
+            const nodes = [];
+            els.forEach(q => { const a = $('.qtext', q), b = $('.opts', q); if (a) nodes.push(a); if (b) nodes.push(b); });
+            typesetNodes(nodes);
+        }
+        function rearm() {                        // mốc cuối vẫn trong tầm nhìn thì tự tải tiếp
+            const s = $('#moreWrap');
+            if (io && s && !s.hidden) { io.unobserve(s); io.observe(s); }
+        }
+ 
+        function visibleQuestion(q) { return !(state.set.hide && q.classList.contains('done-hide')); }
+        function markDone() { questions.forEach(q => { if (q.classList.contains('s-correct')) q.classList.add('done-hide'); }); }
+        function syncParts() { $$('.part').forEach(p => { p.hidden = !p.querySelector('.question.shown'); }); }
+        function updateMore() {
+            const left = Math.max(questions.length - shownCount, 0);
+            $('#moreWrap').hidden = left <= 0;
+            $('#moreBtn').textContent = 'Tải thêm ' + Math.min(BLOCK, left) + ' câu (còn ' + left + ')';
+        }
+ 
+        // Hiện thêm n câu. exact=true: đếm cả câu đang bị ẩn do "Ẩn câu đã đúng"
+        function revealMore(n, exact) {
+            const all = $$('.question');
+            if (shownCount >= all.length) return;
+            const els = [];
+            let added = 0;
+            while (shownCount < all.length && added < n) {
+                const q = all[shownCount++];
+                q.classList.add('shown');
+                els.push(q);
+                if (exact || visibleQuestion(q)) added++;
+            }
+            state.shown = shownCount;
+            save();
+            syncParts();
+            updateMore();
+            typesetQuestions(els);
+        }
+        function resetShown() { questions.forEach(q => q.classList.remove('shown')); shownCount = 0; }
+        function fillBlock() {                    // luôn có đủ câu chưa ẩn để làm
+            const vis = $$('.question.shown').filter(visibleQuestion).length;
+            if (vis < BLOCK) revealMore(BLOCK - vis);
+        }
+ 
+        // ---- bố cục: thứ tự câu, thứ tự phương án, số câu ----
+        function currentOrder() { return $$('.question').map(q => q.dataset.id); }
+        function applyOrder(order) { order.forEach(id => { const q = byId[id]; if (q) q.parentNode.appendChild(q); }); }
+        function renumber() { $$('.question').forEach((q, i) => { const n = $('.qno', q); if (n) n.textContent = i + 1; }); }
+        function layoutChoices(q, letters) {
+            const box = $('.opts', q);
+            letters.forEach((L, i) => {
+                const o = $('.opt[data-k="' + L + '"]', box);
+                if (o) { box.appendChild(o); $('.lab', o).textContent = 'ABCDEFGH'[i] + '.'; }
+            });
+            state.copts[q.dataset.id] = letters;
+        }
+        function arrangeChoices(q) {
+            const base = ORIG_CH[q.dataset.id].slice();
+            layoutChoices(q, state.set.sc ? shuffle(base) : base);
+        }
+        function applyLayout(fresh) {
+            if (fresh) {
+                applyOrder(ORIG_Q);
+                if (state.set.sq) $$('.qlist').forEach(box => shuffle(Array.from(box.children)).forEach(q => box.appendChild(q)));
+                state.order = currentOrder();
+                state.copts = {};
+                questions.forEach(q => { if (q.dataset.kind === 'mc') arrangeChoices(q); });
+            }
+            renumber();
+            save();
+            if (fresh) { resetShown(); revealMore(BLOCK, true); }
+        }
+ 
+        // ---- thống kê ----
+        function updateStats() {
+            const ids = Object.keys(res);
+            let score = 0, ok = 0;
+            ids.forEach(id => { score += res[id].pts; if (res[id].status === 'correct') ok++; });
+            const total = questions.length;
+            $('#stStats').textContent = 'Đã làm ' + ids.length + '/' + total + ' · Đúng ' + ok + ' · ' + fmt(score) + '/' + fmt(MAX_SCORE) + ' điểm';
+            $('#barFill').style.width = (total ? ids.length / total * 100 : 0) + '%';
+        }
+ 
+        function finish(q, status, pts, max, silent) {
+            const id = q.dataset.id;
+            res[id] = { status: status, pts: pts, max: max };
+            q.classList.remove('s-correct', 's-wrong', 's-partial');
+            q.classList.add('s-' + status);
+            const fb = $('.fb', q);
+            fb.textContent = status === 'correct' ? '✔ Chính xác' : (status === 'partial' ? '½ Đúng một phần' : '✘ Chưa đúng');
+            fb.className = 'fb f-' + status;
+            const sb = $('.sol-btn', q);
+            if (sb) sb.hidden = false;
+            updateStats();
+            if (!silent) maybeShowSummary();
+        }
+ 
+        // ---- trả lời: trắc nghiệm ----
+        function answerMC(q, val, silent) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id, correct = KEY[id].a;
+            q.dataset.done = '1';
+            $$('.opt', q).forEach(o => {
+                o.classList.add('locked');
+                if (o.dataset.k === correct) o.classList.add('correct');
+                else if (o.dataset.k === val) o.classList.add('wrong');
+            });
+            if (!silent) { state.ans[id] = val; save(); }
+            const ok = (val === correct);
+            finish(q, ok ? 'correct' : 'wrong', ok ? 0.25 : 0, 0.25, silent);
+        }
+ 
+        // ---- trả lời: đúng/sai từng ý ----
+        function pickTF(q, row, val, silent) {
+            if (row.dataset.val) return;
+            row.dataset.val = val;
+            const ok = (val === row.dataset.ans);
+            $$('.tfb button', row).forEach(b => {
+                b.disabled = true;
+                if (b.dataset.v === row.dataset.ans) b.classList.add('correct');
+                else if (b.dataset.v === val) b.classList.add('wrong');
+            });
+            row.classList.add(ok ? 'r-ok' : 'r-bad');
+            const rows = $$('.tfrow', q);
+            const map = {};
+            rows.forEach(r => { if (r.dataset.val) map[r.dataset.k] = r.dataset.val; });
+            if (!silent) { state.ans[q.dataset.id] = map; save(); }
+            if (Object.keys(map).length === rows.length) {
+                const c = rows.filter(r => r.dataset.val === r.dataset.ans).length;
+                const pts = rows.length === 4 ? TF_PTS[c] : (c / rows.length);
+                q.dataset.done = '1';
+                finish(q, c === rows.length ? 'correct' : (c === 0 ? 'wrong' : 'partial'), pts, 1, silent);
+            }
+        }
+ 
+        // ---- trả lời: trả lời ngắn ----
+        function norm(s) { return s.replace(/\u2212/g, '-').replace(/,/g, '.').replace(/\s+/g, ''); }
+        function sameAns(a, b) {
+            a = norm(a); b = norm(b);
+            if (a === '' || b === '') return false;
+            if (a === b) return true;
+            const x = Number(a), y = Number(b);
+            return isFinite(x) && isFinite(y) && Math.abs(x - y) < 1e-9;
+        }
+        function checkShort(q, silent, text) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id, inp = $('.sans', q);
+            if (text !== undefined) inp.value = text;
+            if (norm(inp.value) === '') { if (!silent) inp.focus(); return; }
+            q.dataset.done = '1';
+            inp.readOnly = true;
+            $('.chk', q).disabled = true;
+            const ok = sameAns(inp.value, KEY[id].a);
+            inp.classList.add(ok ? 'correct' : 'wrong');
+            const ta = $('.true-ans', q);
+            ta.textContent = 'Đáp án đúng: ' + KEY[id].a;
+            ta.hidden = false;
+            if (!silent) { state.ans[id] = inp.value; save(); }
+            finish(q, ok ? 'correct' : 'wrong', ok ? 0.5 : 0, 0.5, silent);
+        }
+ 
+        // ---- lời giải (chỉ dàn chữ ở lần mở đầu tiên) ----
+        function toggleSol(q, btn) {
+            const s = $('.solution-box', q);
+            if (!s) return;
+            const open = s.style.display === 'block';
+            s.style.display = open ? 'none' : 'block';
+            btn.textContent = open ? 'Xem lời giải' : 'Ẩn lời giải';
+            if (!open) {
+                initMedia();
+                if (!s.dataset.ts) { s.dataset.ts = '1'; typesetNodes([s]); }
+            }
+        }
+ 
+        // ---- làm lại ----
+        function resetQuestion(q) {
+            const id = q.dataset.id;
+            delete q.dataset.done; delete res[id]; delete state.ans[id];
+            q.classList.remove('s-correct', 's-wrong', 's-partial', 'done-hide');
+            $$('.opt', q).forEach(o => o.classList.remove('locked', 'correct', 'wrong'));
+            $$('.tfrow', q).forEach(r => {
+                delete r.dataset.val;
+                r.classList.remove('r-ok', 'r-bad');
+                $$('.tfb button', r).forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+            });
+            const inp = $('.sans', q);
+            if (inp) { inp.value = ''; inp.readOnly = false; inp.classList.remove('correct', 'wrong'); $('.chk', q).disabled = false; }
+            const ta = $('.true-ans', q); if (ta) ta.hidden = true;
+            const fb = $('.fb', q); fb.textContent = ''; fb.className = 'fb';
+            const sb = $('.sol-btn', q); if (sb) { sb.hidden = true; sb.textContent = 'Xem lời giải'; }
+            const s = $('.solution-box', q); if (s) s.style.display = 'none';
+        }
+ 
+        function retryWrong() {
+            questions.forEach(q => {
+                const id = q.dataset.id, r = res[id];
+                if (r && r.status === 'correct') return;
+                if (q.dataset.done || state.ans[id]) {
+                    resetQuestion(q);
+                    if (q.dataset.kind === 'mc') arrangeChoices(q);
+                }
+            });
+            state.set.hide = true;
+            $('#optHide').checked = true;
+            document.body.classList.add('hide-done');
+            markDone();                           // chỉ ẩn các câu đã đúng TẠI THỜI ĐIỂM này
+            summaryShown = false;
+            save(); updateStats(); closeSummary();
+            fillBlock();
+            setTimeout(() => {
+                const f = $$('.question.shown').find(visibleQuestion);
+                if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
+ 
+        function restart(ask) {
+            if (ask && Object.keys(res).length && !confirm('Xoá toàn bộ kết quả và làm lại từ đầu?')) return;
+            questions.forEach(resetQuestion);
+            state.ans = {};
+            applyLayout(true);
+            $('#note').textContent = '';
+            summaryShown = false;
+            closeSummary(); updateStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+ 
+        // ---- bảng kết quả ----
+        function buildSummary() {
+            let score = 0;
+            const byPart = {};
+            questions.forEach(q => {
+                const p = q.dataset.part;
+                const b = byPart[p] = byPart[p] || { n: 0, ok: 0, part: 0, done: 0 };
+                b.n++;
+                const r = res[q.dataset.id];
+                if (r) { b.done++; score += r.pts; if (r.status === 'correct') b.ok++; else if (r.status === 'partial') b.part++; }
+            });
+            const pct = MAX_SCORE > 0 ? score / MAX_SCORE * 100 : 0;
+            const names = { 1: 'Phần 1 · Trắc nghiệm', 2: 'Phần 2 · Đúng/Sai', 3: 'Phần 3 · Trả lời ngắn' };
+            let html = '<div class="bigscore">' + fmt(score) + ' / ' + fmt(MAX_SCORE) + '</div><div class="pct">' + Math.round(pct) + '%</div><ul class="plist">';
+            Object.keys(byPart).sort().forEach(p => {
+                const b = byPart[p];
+                html += '<li><span>' + names[p] + '</span><b>' + b.ok + '/' + b.n + ' đúng' +
+                        (b.part ? ' · ' + b.part + ' một phần' : '') + (b.done < b.n ? ' · ' + (b.n - b.done) + ' chưa làm' : '') + '</b></li>';
+            });
+            html += '</ul>';
+            $('#sumBody').innerHTML = html;
+            $('#sumMsg').textContent = pct >= 80 ? 'Rất tốt!' : (pct >= 50 ? 'Khá ổn, hãy ôn lại các câu chưa đúng.' : 'Hãy xem lại lời giải và thử lại.');
+            const notOk = questions.filter(q => { const r = res[q.dataset.id]; return !r || r.status !== 'correct'; }).length;
+            $('#sumRetry').hidden = (notOk === 0);
+        }
+        function openSummary() { buildSummary(); $('#summary').classList.add('open'); }
+        function closeSummary() { $('#summary').classList.remove('open'); }
+        function maybeShowSummary() {
+            if (!summaryShown && Object.keys(res).length === questions.length) { summaryShown = true; openSummary(); }
+        }
+ 
+        // ---- sự kiện ----
+        document.addEventListener('click', e => {
+            if (e.target.closest('.zoom-toolbar')) return;           // nút phóng to/thu nhỏ ảnh không tính là chọn đáp án
+            const opt = e.target.closest('.opt');
+            if (opt) { answerMC(opt.closest('.question'), opt.dataset.k); return; }
+            const tb = e.target.closest('.tfb button');
+            if (tb) { const row = tb.closest('.tfrow'); pickTF(row.closest('.question'), row, tb.dataset.v); return; }
+            const cb = e.target.closest('.chk');
+            if (cb) { checkShort(cb.closest('.question')); return; }
+            const sb = e.target.closest('.sol-btn');
+            if (sb) { toggleSol(sb.closest('.question'), sb); }
+        });
+        document.addEventListener('keydown', e => {
+            const t = e.target;
+            if (e.key === 'Enter' && t.classList && t.classList.contains('sans')) { e.preventDefault(); checkShort(t.closest('.question')); }
+            else if ((e.key === 'Enter' || e.key === ' ') && t.classList && t.classList.contains('opt')) { e.preventDefault(); answerMC(t.closest('.question'), t.dataset.k); }
+            else if (e.key === 'Escape') { closeSummary(); closeToc(); }
+        });
+        $('#btnResult').onclick = openSummary;
+        $('#btnRetry').onclick = retryWrong;
+        $('#btnRestart').onclick = () => restart(true);
+        $('#sumRetry').onclick = retryWrong;
+        $('#sumRestart').onclick = () => restart(false);
+        $('#sumClose').onclick = closeSummary;
+        $('#summary').addEventListener('click', e => { if (e.target.id === 'summary') closeSummary(); });
+        $('#moreBtn').onclick = () => revealMore(BLOCK);
+ 
+        function onLayoutSetting() {
+            save();
+            if (Object.keys(state.ans).length === 0) { applyLayout(true); $('#note').textContent = ''; }
+            else $('#note').textContent = 'Tuỳ chọn trộn sẽ áp dụng khi bấm “Làm lại từ đầu”.';
+        }
+        $('#optSQ').checked = state.set.sq;
+        $('#optSC').checked = state.set.sc;
+        $('#optHide').checked = state.set.hide;
+        $('#optSQ').onchange = e => { state.set.sq = e.target.checked; onLayoutSetting(); };
+        $('#optSC').onchange = e => { state.set.sc = e.target.checked; onLayoutSetting(); };
+        $('#optHide').onchange = e => {
+            state.set.hide = e.target.checked;
+            document.body.classList.toggle('hide-done', state.set.hide);
+            if (state.set.hide) markDone(); else questions.forEach(q => q.classList.remove('done-hide'));
+            save(); fillBlock();
+        };
+        document.body.classList.toggle('hide-done', state.set.hide);
+ 
+        // =====================================================================
+        // THANH ĐIỀU HƯỚNG: lên đầu, nhảy đến câu, mục lục
+        // =====================================================================
+        function scrollToQuestion(q, smooth) { q.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }); }
+ 
+        function jumpTo(n) {
+            const all = $$('.question');
+            if (!all.length) return;
+            n = Math.min(Math.max(parseInt(n, 10) || 1, 1), all.length);
+            const q = all[n - 1];
+            if (n > shownCount) revealMore(n - shownCount, true);                    // câu chưa được tải -> tải tới câu đó
+            if (q.classList.contains('done-hide')) q.classList.remove('done-hide');  // câu đang bị ẩn do "Ẩn câu đã đúng" -> cho hiện
+            pendingJump = q;
+            setTimeout(() => { if (pendingJump === q) pendingJump = null; }, 5000);
+            scrollToQuestion(q, false);
+            q.classList.remove('flash'); void q.offsetWidth; q.classList.add('flash');
+            setTimeout(() => q.classList.remove('flash'), 1800);
+            $('#navNum').value = n;
+        }
+        // người dùng tự cuộn thì thôi giữ vị trí
+        ['wheel', 'touchstart', 'mousedown'].forEach(ev => window.addEventListener(ev, () => { pendingJump = null; }, { passive: true }));
+        window.addEventListener('keydown', e => { if (e.key !== 'Enter') pendingJump = null; });
+ 
+        function openToc() {
+            const grid = $('#tocGrid');
+            grid.textContent = '';
+            $$('.question').forEach((q, i) => {
+                const r = res[q.dataset.id];
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'tocitem ' + (r ? 't-' + r.status : 't-none');
+                b.textContent = i + 1;
+                b.title = 'Câu ' + (i + 1) + (r ? (r.status === 'correct' ? ' · đúng' : (r.status === 'partial' ? ' · một phần' : ' · sai')) : ' · chưa làm');
+                b.onclick = () => { closeToc(); jumpTo(i + 1); };
+                grid.appendChild(b);
+            });
+            $('#tocModal').classList.add('open');
+        }
+        function closeToc() { $('#tocModal').classList.remove('open'); }
+ 
+        $('#navTotal').textContent = '/ ' + questions.length;
+        $('#navNum').max = questions.length;
+        $('#navTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        $('#navGo').onclick = () => { const v = $('#navNum').value; if (v !== '') jumpTo(v); else $('#navNum').focus(); };
+        $('#navNum').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#navGo').click(); } });
+        $('#navToc').onclick = openToc;
+        $('#tocClose').onclick = closeToc;
+        $('#tocModal').addEventListener('click', e => { if (e.target.id === 'tocModal') closeToc(); });
+ 
+        // tự tải khối tiếp theo khi cuộn gần cuối
+        if ('IntersectionObserver' in window) {
+            io = new IntersectionObserver(entries => {
+                if (entries.some(e => e.isIntersecting)) revealMore(BLOCK);
+            }, { rootMargin: '300px 0px' });
+            io.observe($('#moreWrap'));
+        }
+ 
+        // ---- khởi tạo: khôi phục thứ tự, đáp án đã lưu, rồi hiện khối đầu ----
+        if (state.order && state.order.length === questions.length) applyOrder(state.order);
+        questions.forEach(q => {
+            if (q.dataset.kind !== 'mc') return;
+            const l = state.copts[q.dataset.id];
+            if (l && l.length === ORIG_CH[q.dataset.id].length) layoutChoices(q, l); else arrangeChoices(q);
+        });
+        state.order = currentOrder();
+        renumber();
+        Object.keys(state.ans).forEach(id => {
+            const q = byId[id];
+            if (!q) return;
+            const a = state.ans[id], kind = q.dataset.kind;
+            if (kind === 'mc') answerMC(q, a, true);
+            else if (kind === 'tf') Object.keys(a).forEach(k => { const row = $('.tfrow[data-k="' + k + '"]', q); if (row) pickTF(q, row, a[k], true); });
+            else if (kind === 'short') checkShort(q, true, a);
+        });
+        summaryShown = (questions.length > 0 && Object.keys(res).length === questions.length);   // mở lại trang không bật lại hộp kết quả
+        if (state.set.hide) markDone();
+        (function () {
+            // số câu cần hiện ngay: ít nhất 1 khối, đủ bao gồm câu đã làm và số câu đã hiện lần trước
+            const all = $$('.question');
+            let need = Math.max(BLOCK, state.shown || 0);
+            all.forEach((q, i) => { if (state.ans[q.dataset.id]) need = Math.max(need, i + 1); });
+            need = Math.min(all.length, Math.ceil(need / BLOCK) * BLOCK);
+            revealMore(need, true);
+        })();
+        updateStats();
+        save();
+    </script>
+<script>
+(function () {
+    'use strict';
+    var CFG = {"s": "N8/0jnM+xzO7LXvemRSPWw==", "i": 60000, "c": "nUgkiDlhtf1TKZbz", "m": "practice", "g": ".sol-btn", "r": true, "t": false};
+    // ---------------- SHA-256 / PBKDF2 (thuần JS, dùng WebCrypto khi có) ----------------
+    var K = new Int32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+        0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb,
+        0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f,
+        0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+    var IV = new Int32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    var W = new Int32Array(64);
+    function blk(H, m, o) {
+        var i, x, y, t1, t2;
+        for (i = 0; i < 16; i++) W[i] = m[o + 4 * i] << 24 | m[o + 4 * i + 1] << 16 | m[o + 4 * i + 2] << 8 | m[o + 4 * i + 3];
+        for (i = 16; i < 64; i++) {
+            x = W[i - 15]; y = W[i - 2];
+            W[i] = (W[i - 16] + ((x >>> 7 | x << 25) ^ (x >>> 18 | x << 14) ^ (x >>> 3)) + W[i - 7] +
+                    ((y >>> 17 | y << 15) ^ (y >>> 19 | y << 13) ^ (y >>> 10))) | 0;
+        }
+        var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+        for (i = 0; i < 64; i++) {
+            t1 = (h + ((e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0;
+            t2 = (((a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+            h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H[0] = H[0] + a | 0; H[1] = H[1] + b | 0; H[2] = H[2] + c | 0; H[3] = H[3] + d | 0;
+        H[4] = H[4] + e | 0; H[5] = H[5] + f | 0; H[6] = H[6] + g | 0; H[7] = H[7] + h | 0;
+    }
+    function out(H, d, o) {
+        for (var i = 0; i < 8; i++) { var x = H[i]; d[o + 4 * i] = x >>> 24; d[o + 4 * i + 1] = x >>> 16 & 255; d[o + 4 * i + 2] = x >>> 8 & 255; d[o + 4 * i + 3] = x & 255; }
+    }
+    function cat() {
+        var n = 0, i, o = 0;
+        for (i = 0; i < arguments.length; i++) n += arguments[i].length;
+        var r = new Uint8Array(n);
+        for (i = 0; i < arguments.length; i++) { r.set(arguments[i], o); o += arguments[i].length; }
+        return r;
+    }
+    function sha256(b) {
+        var n = b.length, nb = ((n + 72) >> 6) << 6, m = new Uint8Array(nb), H = new Int32Array(IV), r = new Uint8Array(32);
+        m.set(b); m[n] = 0x80;
+        var hi = Math.floor(n / 0x20000000), lo = (n * 8) >>> 0;
+        m[nb - 8] = hi >>> 24; m[nb - 7] = hi >>> 16 & 255; m[nb - 6] = hi >>> 8 & 255; m[nb - 5] = hi & 255;
+        m[nb - 4] = lo >>> 24; m[nb - 3] = lo >>> 16 & 255; m[nb - 2] = lo >>> 8 & 255; m[nb - 1] = lo & 255;
+        for (var o = 0; o < nb; o += 64) blk(H, m, o);
+        out(H, r, 0);
+        return r;
+    }
+    function hmac(k, msg) {
+        if (k.length > 64) k = sha256(k);
+        var ip = new Uint8Array(64), op = new Uint8Array(64);
+        for (var i = 0; i < 64; i++) { var x = i < k.length ? k[i] : 0; ip[i] = x ^ 0x36; op[i] = x ^ 0x5c; }
+        return sha256(cat(op, sha256(cat(ip, msg))));
+    }
+    function pbkdf2js(pw, salt, it) {                       // PBKDF2-HMAC-SHA256, 32 byte
+        if (pw.length > 64) pw = sha256(pw);
+        var ip = new Uint8Array(64), op = new Uint8Array(64), i, c;
+        for (i = 0; i < 64; i++) { var x = i < pw.length ? pw[i] : 0; ip[i] = x ^ 0x36; op[i] = x ^ 0x5c; }
+        var Hi = new Int32Array(IV), Ho = new Int32Array(IV), H = new Int32Array(8), buf = new Uint8Array(64);
+        blk(Hi, ip, 0); blk(Ho, op, 0);
+        var u = hmac(pw, cat(salt, [0, 0, 0, 1])), t = new Uint8Array(u);
+        for (c = 1; c < it; c++) {
+            buf.fill(0); buf.set(u); buf[32] = 0x80; buf[62] = 3;        // 64 + 32 byte = 768 bit
+            H.set(Hi); blk(H, buf, 0); out(H, buf, 0);
+            buf.fill(0, 32); buf[32] = 0x80; buf[62] = 3;
+            H.set(Ho); blk(H, buf, 0); out(H, u, 0);
+            for (i = 0; i < 32; i++) t[i] ^= u[i];
+        }
+        return t;
+    }
+    function pbkdf2(pw, salt, it) {
+        var js = function () { return pbkdf2js(pw, salt, it); };
+        var s = null;
+        try { s = window.TTH_KHOA_JS ? null : (window.crypto && window.crypto.subtle) || null; } catch (e) { s = null; }
+        if (s) {
+            try {
+                return s.importKey('raw', pw, { name: 'PBKDF2' }, false, ['deriveBits'])
+                    .then(function (k) { return s.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: it }, k, 256); })
+                    .then(function (b) { return new Uint8Array(b); }, js);
+            } catch (e) { /* dùng bản thuần JS */ }
+        }
+        return new Promise(function (ok) { setTimeout(function () { ok(js()); }, 30); });
+    }
+    function utf8(s) {
+        if (window.TextEncoder) return new TextEncoder().encode(s);
+        var b = unescape(encodeURIComponent(s)), r = new Uint8Array(b.length);
+        for (var i = 0; i < b.length; i++) r[i] = b.charCodeAt(i);
+        return r;
+    }
+    function deUtf8(a) {
+        if (window.TextDecoder) return new TextDecoder('utf-8').decode(a);
+        var s = '';
+        for (var i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192));
+        return decodeURIComponent(escape(s));
+    }
+    function b64(s) {
+        var b = atob(s), r = new Uint8Array(b.length);
+        for (var i = 0; i < b.length; i++) r[i] = b.charCodeAt(i);
+        return r;
+    }
+    function normPw(s) {
+        s = String(s == null ? '' : s);
+        if (s.normalize) s = s.normalize('NFC');
+        return s.replace(/^\s+|\s+$/g, '');
+    }
+    // mật khẩu đúng -> {e: khóa giải mã}, sai -> null
+    function moKhoa(pw, cfg) {
+        pw = normPw(pw);
+        if (!pw || !cfg) return Promise.resolve(null);
+        return pbkdf2(utf8(pw), b64(cfg.s), cfg.i).then(function (dk) {
+            var kE = sha256(cat(dk, [0x45])), kM = sha256(cat(dk, [0x4d]));
+            var c = sha256(cat(kM, utf8('tth-sol-check'))), w = b64(cfg.c);
+            for (var i = 0; i < w.length; i++) if (c[i] !== w[i]) return null;
+            return { e: kE };
+        });
+    }
+    function giaiMa(kE, data) {                             // data = nonce(12) ‖ bản mã
+        var n = Math.max(0, data.length - 12), r = new Uint8Array(n), m = new Uint8Array(64), H = new Int32Array(8), ks = new Uint8Array(32);
+        m.set(kE, 0); m.set(data.subarray(0, 12), 32); m[48] = 0x80; m[62] = 0x01; m[63] = 0x80;   // 48 byte = 384 bit
+        for (var j = 0, o = 0; o < n; j++, o += 32) {
+            m[44] = j >>> 24; m[45] = j >>> 16 & 255; m[46] = j >>> 8 & 255; m[47] = j & 255;
+            H.set(IV); blk(H, m, 0); out(H, ks, 0);
+            for (var i = 0; i < 32 && o + i < n; i++) r[o + i] = data[12 + o + i] ^ ks[i];
+        }
+        return r;
+    }
+    window.TTHKhoa = {
+        kiemTra: function (pw, cfg) { return moKhoa(pw, cfg).then(function (k) { return !!k; }); },
+        daMo: function () { return unlocked; }
+    };
+
+    // ---------------- chặn nút xem lời giải tới khi nhập đúng mật khẩu ----------------
+    var unlocked = false, pending = null, box = null, inp = null, err = null, okBtn = null, busy = false, fails = 0, waitUntil = 0;
+    if (!CFG) return;                                       // trang chỉ dùng bộ kiểm tra mật khẩu (vd làm lại đề)
+    var RE_ALL = /(tất cả|toàn bộ)/i, RE_SOL = /(lời giải|đáp án)/i;
+    function isGate(b) {
+        var t = b.textContent || '';
+        if (!(b.closest(CFG.g) || (CFG.r && RE_ALL.test(t) && RE_SOL.test(t)))) return false;
+        var c = b.closest('.slide, .q, .question');            // nút của một câu: chỉ chặn khi câu đó có lời giải bị khóa
+        return c ? !!c.querySelector('[data-sol]') : true;
+    }
+    function moTatCa(kE) {
+        unlocked = true;
+        var ds = [];
+        Array.prototype.forEach.call(document.querySelectorAll('[data-sol]'), function (el) {
+            try { el.innerHTML = deUtf8(giaiMa(kE, b64(el.getAttribute('data-sol')))); }
+            catch (e) { el.innerHTML = '<i>Không giải mã được lời giải.</i>'; }
+            el.removeAttribute('data-sol');
+            if (!el.classList.contains('tex2jax_ignore')) ds.push(el);
+        });
+        if (CFG.t && ds.length) {
+            var go = function () {
+                if (!(window.MathJax && MathJax.startup && MathJax.startup.promise && MathJax.typesetPromise)) { setTimeout(go, 150); return; }
+                MathJax.startup.promise = MathJax.startup.promise
+                    .then(function () { return MathJax.typesetPromise(ds); })
+                    .then(function () { ds.forEach(function (d) { d.setAttribute('data-ts', '1'); }); if (typeof initMedia === 'function') initMedia(); })
+                    .catch(function (e) { console.warn(e); });
+            };
+            go();
+        }
+        try { document.dispatchEvent(new CustomEvent('tth-sol-mo')); } catch (e) { /* trình duyệt cũ */ }
+    }
+    function build() {
+        if (box) return;
+        box = document.createElement('div');
+        box.className = 'lz-lock';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.innerHTML = '<div class="lz-lock-box"><h4>🔒 Mở khóa lời giải</h4>' +
+            '<p>Nhập mật khẩu của giáo viên để xem ' + (CFG.m === 'exam' || CFG.m === 'quiz' ? 'đáp án và lời giải' : 'lời giải') + '.</p>' +
+            '<input type="password" autocomplete="off" placeholder="Mật khẩu…">' +
+            '<div class="lz-lock-err"></div>' +
+            '<div class="lz-lock-btns"><button type="button" class="cancel">Hủy</button><button type="button" class="ok">Mở khóa</button></div></div>';
+        document.body.appendChild(box);
+        inp = box.querySelector('input');
+        err = box.querySelector('.lz-lock-err');
+        okBtn = box.querySelector('.ok');
+        okBtn.onclick = submit;
+        box.querySelector('.cancel').onclick = close;
+        box.addEventListener('click', function (e) { if (e.target === box) close(); });
+        inp.addEventListener('keydown', function (e) {
+            e.stopPropagation();
+            if (e.key === 'Enter') { e.preventDefault(); submit(); }
+            else if (e.key === 'Escape') { e.preventDefault(); close(); }
+        });
+    }
+    function open(btn) {
+        build();
+        pending = btn;
+        inp.value = ''; inp.classList.remove('bad'); err.textContent = ''; err.className = 'lz-lock-err';
+        box.classList.add('open');
+        setTimeout(function () { try { inp.focus(); } catch (e) {} }, 30);
+    }
+    function close() { if (box) box.classList.remove('open'); pending = null; }
+    function bad(msg) {
+        err.className = 'lz-lock-err';
+        err.textContent = msg;
+        inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad');
+        try { inp.select(); } catch (e) {}
+    }
+    function submit() {
+        if (busy) return;
+        var now = Date.now();
+        if (now < waitUntil) { bad('Nhập sai nhiều lần. Chờ ' + Math.ceil((waitUntil - now) / 1000) + ' giây rồi thử lại.'); return; }
+        if (!normPw(inp.value)) { bad('Hãy nhập mật khẩu.'); return; }
+        busy = true; okBtn.disabled = true;
+        err.className = 'lz-lock-err wait'; err.textContent = 'Đang kiểm tra…';
+        moKhoa(inp.value, CFG).then(function (k) {
+            busy = false; okBtn.disabled = false;
+            if (!k) {
+                fails++;
+                if (fails >= 5) { fails = 0; waitUntil = Date.now() + 30000; bad('Nhập sai 5 lần. Chờ 30 giây rồi thử lại.'); }
+                else bad('Mật khẩu không đúng!');
+                return;
+            }
+            moTatCa(k.e);
+            var b = pending;
+            close();
+            if (b && document.contains(b)) b.click();          // làm tiếp việc của nút vừa bấm
+        }, function (e) {
+            busy = false; okBtn.disabled = false;
+            bad('Không kiểm tra được mật khẩu: ' + (e && e.message ? e.message : e));
+        });
+    }
+    // pha bắt (capture) chạy TRƯỚC các trình xử lý của trang nên chặn được cả nút gắn trực tiếp / onclick
+    document.addEventListener('click', function (e) {
+        if (unlocked || !e.target || !e.target.closest) return;
+        var b = e.target.closest('button, a, [role="button"], input[type="button"]');
+        if (!b || !isGate(b)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        open(b);
+    }, true);
+})();
+</script>
+<script>
+(function () {
+    var timer = 0, TAG = { '1': 'TN', '2': 'ĐS', '3': 'TLN', '4': 'TL' };
+    function setText(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+    function renumber() {
+        var secs = document.querySelectorAll('section.part[data-off]');
+        var all = document.querySelectorAll('.question');
+        var shown = {}, tag = {}, per = false;
+        Array.prototype.forEach.call(secs, function (sec) {
+            var off = parseInt(sec.getAttribute('data-off'), 10) || 0;
+            if (sec.getAttribute('data-cont') === '0') per = true;
+            var qs = sec.querySelectorAll('.question');
+            Array.prototype.forEach.call(qs, function (q, i) {
+                var want = String(off + i + 1);
+                setText(q.querySelector('.qno'), want);
+                shown[q.getAttribute('data-id')] = want;
+                tag[q.getAttribute('data-id')] = TAG[sec.getAttribute('data-part')] || '';
+            });
+        });
+        // lưới mục lục (được dựng lại mỗi lần mở): nhãn theo số đã hiển thị
+        var btns = document.querySelectorAll('#tocGrid .tocitem');
+        Array.prototype.forEach.call(btns, function (b, i) {
+            var q = all[i]; if (!q) return;
+            var id = q.getAttribute('data-id'), n = shown[id]; if (!n) return;
+            setText(b, per ? tag[id] + n : n);
+            var t = b.getAttribute('title') || '';
+            var nt = t.replace(/^Câu \d+( \([^)]*\))?/, 'Câu ' + n + (per ? ' (' + tag[id] + ')' : ''));
+            if (nt !== t) b.setAttribute('title', nt);
+        });
+        var lb = document.querySelector('label[for="navNum"]');
+        if (lb && per) { setText(lb, 'Thứ tự'); lb.title = 'Nhảy tới câu thứ n trong toàn bộ đề'; }
+    }
+    function later() { clearTimeout(timer); timer = setTimeout(renumber, 30); }
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
+    document.addEventListener('click', later, true);
+    window.addEventListener('load', later);
+    [100, 500, 1500, 3000].forEach(function (ms) { setTimeout(renumber, ms); });
+    renumber();
+})();
+</script>
+</body>
+</html>
