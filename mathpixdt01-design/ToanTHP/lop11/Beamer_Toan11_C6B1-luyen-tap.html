@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHÉP TÍNH LŨY THỪA - Luyện tập</title>
+    <style>
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f7fbff; color: #1c2b3a; line-height: 1.6; }
+ 
+        .topbar { position: sticky; top: 0; z-index: 50; background: #1e88e5; color: #fff; padding: 8px 14px 6px; box-shadow: 0 2px 6px rgba(30,136,229,.25); }
+        .topbar .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; max-width: 820px; margin: auto; }
+        .topbar h1 { margin: 0; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+        .stats { font-size: 13px; opacity: .95; }
+        .bar { max-width: 820px; margin: 6px auto 0; height: 6px; background: rgba(255,255,255,.35); border-radius: 3px; overflow: hidden; }
+        .bar > i { display: block; height: 100%; width: 0; background: #fff; transition: width .3s; }
+        .tbtn { background: #fff; color: #1565c0; border: none; border-radius: 4px; padding: 5px 12px; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .tbtn:hover { background: #e3f0fb; }
+ 
+        main { max-width: 820px; margin: auto; padding: 14px; }
+        details.settings { background: #fff; border: 1px solid #b3d4fc; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; }
+        details.settings summary { cursor: pointer; font-weight: bold; color: #1565c0; }
+        .setrow { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 6px; font-size: 14px; }
+        .setrow label { cursor: pointer; }
+        .setbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .sbtn { background: #1e88e5; color: #fff; border: none; border-radius: 4px; padding: 7px 14px; cursor: pointer; font-weight: bold; }
+        .sbtn:hover { background: #1565c0; }
+        .sbtn.warn { background: #ef6c00; }
+        .sbtn.warn:hover { background: #e65100; }
+        #note { font-size: 12px; color: #8a5a00; margin-top: 6px; min-height: 1em; }
+ 
+        h3.parttitle { color: #1565c0; border-bottom: 2px solid #b3d4fc; padding-bottom: 5px; margin: 26px 0 12px; text-transform: uppercase; font-size: 17px; }
+ 
+        .question { background: #eef6fc; border: 2px solid #b3d4fc; border-radius: 6px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+        .question:not(.shown) { display: none; }
+        .question.s-correct { border-color: #28a745; }
+        .question.s-wrong { border-color: #dc3545; }
+        .question.s-partial { border-color: #ff9800; }
+        .hide-done .question.done-hide { display: none; }
+        .qtext { margin-bottom: 12px; word-wrap: break-word; }
+        mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+ 
+        #moreWrap { text-align: center; margin: 6px 0 26px; }
+        #moreBtn { background: #fff; color: #1565c0; border: 2px dashed #1e88e5; border-radius: 6px; padding: 10px 22px; font-weight: bold; cursor: pointer; }
+        #moreBtn:hover { background: #e3f0fb; }
+ 
+        .opt { display: flex; gap: 8px; align-items: flex-start; background: #fff; border: 1px solid #b3d4fc; border-radius: 4px; padding: 9px 11px; margin: 7px 0; cursor: pointer; transition: .2s; }
+        .opt:hover:not(.locked) { background: #e3f0fb; border-color: #1e88e5; }
+        .opt:focus-visible, .tfb button:focus-visible { outline: 3px solid #ff9800; outline-offset: 1px; }
+        .opt.locked { cursor: default; }
+        .opt.locked:not(.correct):not(.wrong) { opacity: .55; }
+        .opt.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .lab { font-weight: bold; min-width: 1.7em; }
+        .ob { flex: 1; min-width: 0; overflow-x: auto; }
+ 
+        .tfrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid #b3d4fc; border-radius: 4px; padding: 8px 10px; margin: 7px 0; }
+        .tfrow.r-ok { border-color: #28a745; }
+        .tfrow.r-bad { border-color: #dc3545; }
+        .tfc { flex: 1 1 60%; min-width: 0; overflow-x: auto; }
+        .tfb { display: flex; gap: 8px; }
+        .tfb button { padding: 6px 16px; font-weight: bold; border: 2px solid #b3d4fc; background: #fff; border-radius: 5px; cursor: pointer; }
+        .tfb button:hover:not(:disabled) { background: #e3f0fb; }
+        .tfb button:disabled { cursor: default; }
+        .tfb button.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .tfb button.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+ 
+        .shortrow { display: flex; gap: 8px; flex-wrap: wrap; }
+        .sans { width: 190px; max-width: 100%; padding: 9px 12px; font-size: 18px; font-weight: bold; border: 2px solid #1e88e5; border-radius: 5px; color: #1565c0; }
+        .sans.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .sans.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .chk { background: #ffc107; border: none; border-radius: 5px; padding: 0 18px; font-weight: bold; cursor: pointer; min-height: 42px; }
+        .chk:disabled { background: #ccc; cursor: default; }
+        .true-ans { margin-top: 10px; color: #28a745; font-weight: bold; }
+ 
+        .fb { margin-top: 8px; font-weight: bold; min-height: 1.2em; }
+        .f-correct { color: #28a745; } .f-wrong { color: #dc3545; } .f-partial { color: #ef6c00; }
+        .qtools { margin-top: 6px; }
+        .sol-btn { background: #17a2b8; color: #fff; border: none; border-radius: 4px; padding: 6px 14px; cursor: pointer; font-weight: bold; }
+        .sol-btn:hover { background: #138496; }
+        .solution-box { display: none; margin-top: 12px; padding: 14px; background: #e8f4fc; border-left: 5px solid #0288d1; border-radius: 4px; overflow-x: auto; }
+ 
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px; }
+        .modal.open { display: flex; }
+        .mbox { background: #fff; border-radius: 10px; width: 100%; max-width: 440px; padding: 22px 22px 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-height: 92vh; overflow-y: auto; }
+        .mbox h2 { margin: 0 0 4px; color: #1565c0; }
+        .bigscore { font-size: 40px; font-weight: bold; color: #e53935; line-height: 1.2; }
+        .pct { font-size: 18px; color: #555; margin-bottom: 6px; }
+        #sumMsg { margin: 4px 0 10px; color: #333; }
+        .plist { list-style: none; padding: 0; margin: 10px 0 14px; text-align: left; }
+        .plist li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed #cfe0f1; padding: 6px 0; font-size: 14px; }
+        .mbtns { display: flex; flex-direction: column; gap: 8px; }
+ 
+        /* --- SVG / ẢNH + KHUNG ZOOM DÙNG CHUNG (khung tự co giãn, không đặt chiều cao cố định) --- */
+        :root {
+            --zoom-accent: #1e88e5; --zoom-accent-hover: #1565c0;
+            --zoom-border: #b3d4fc; --zoom-bar-bg: #eef6fc; --zoom-max-h: none;
+        }
+        svg { max-width: 100%; height: auto; display: block; margin: 10px auto; overflow: visible; }
+        svg text { font-family: Arial, sans-serif; }
+        img { max-width: 100%; height: auto; }
+        .zoom-container { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; }
+        .zoom-viewport {
+            flex: 1 1 auto; min-width: 0;
+            overflow: auto; -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--zoom-border); border-radius: 4px; background: #fff;
+            box-sizing: border-box; padding: 4px;
+        }
+        /* chỉ giới hạn chiều cao và giữ cuộn bên trong khi ảnh đang được phóng to */
+        .zoom-viewport.can-pan { cursor: grab; max-height: var(--zoom-max-h); overscroll-behavior: contain; }
+        .zoom-viewport.dragging { cursor: grabbing; user-select: none; }
+        .zoom-toolbar { display: flex; flex-direction: column; gap: 5px; background: var(--zoom-bar-bg); padding: 5px; border-radius: 4px; border: 1px solid var(--zoom-border); flex-shrink: 0; }
+        .zoom-btn { background: var(--zoom-accent); color: #fff; border: none; padding: 6px 10px; font-size: 14px; border-radius: 4px; cursor: pointer; transition: background .2s, opacity .2s; white-space: nowrap; }
+        .zoom-btn:hover:not(:disabled) { background: var(--zoom-accent-hover); }
+        .zoom-btn:disabled { background: #ccc; cursor: not-allowed; opacity: .6; }
+        .zoom-media { display: block; margin: 0 auto; max-width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+        .zoom-media.zoomed { width: var(--zw) !important; max-width: none !important; height: auto !important; }
+        /* --- BẢNG DÀI: bọc trong khung cuộn ngang, không làm tràn lề --- */
+        .table-scroll { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 10px 0; }
+        .table-scroll > table { margin: 0; max-width: 100%; border-collapse: collapse; }
+        .table-scroll th, .table-scroll td { overflow-wrap: break-word; }
+        /* .table-responsive do TeX2HTML tạo ra: trước đây chỉ mẫu làm bài có CSS này nên bảng rộng bị tràn ở trình chiếu / luyện tập */
+        .table-responsive { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 15px 0; }
+        /* --- BẢNG RỘNG TRÊN ĐIỆN THOẠI: gợi ý vuốt ngang, cột đầu cố định, xem toàn màn hình --- */
+        .tbl-box { position: relative; margin: 12px 0; max-width: 100%; min-width: 0; }
+        .tbl-box > .tbl-wrap { position: relative; }
+        .tbl-box .table-responsive, .tbl-box .table-scroll { margin: 0; }
+        .tbl-hint { display: none; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 12.5px; color: #5f7b94; }
+        .tbl-box.has-scroll > .tbl-hint { display: flex; }
+        .tbl-open { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--zoom-border); background: var(--zoom-bar-bg); color: var(--zoom-accent-hover); cursor: pointer; white-space: nowrap; }
+        .tbl-fade { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 30px; pointer-events: none; background: linear-gradient(to right, rgba(255,255,255,0), rgba(120,140,160,.28)); }
+        .tbl-box.has-scroll:not(.at-end) .tbl-fade { display: block; }
+        .tbl-box.has-scroll table.sticky-first tr > :first-child { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 2px 0 4px -2px rgba(0,0,0,.35); }
+        @media (max-width: 600px) {
+            .tbl-box td, .tbl-box th { font-size: 14px; padding: 4px 7px !important; }
+        }
+        #tblOverlay { position: fixed; inset: 0; z-index: 99999; background: #fff; display: none; flex-direction: column; }
+        #tblOverlay.open { display: flex; }
+        .tbl-ov-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--zoom-bar-bg); border-bottom: 1px solid var(--zoom-border); }
+        .tbl-ov-bar .ttl { flex: 1; min-width: 0; font-size: 13px; font-weight: bold; color: #333; }
+        .tbl-ov-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px; touch-action: pan-x pan-y; }
+        .tbl-ov-body table { margin: 0; width: auto; max-width: none; border-collapse: collapse; font-size: calc(15px * var(--tbl-s, 1)); }
+        .tbl-ov-body td, .tbl-ov-body th { font-size: inherit !important; padding: 5px 9px; }
+
+        
+        /* ===== Bổ sung của bộ chuyển đổi TeX2HTML (PyQt6) ===== */
+        .tp { margin: 6px 0; }
+        .center { text-align: center; }
+        /* Huy hiệu mức độ khó (suy ra từ ID câu hỏi, HTML bài giảng) */
+        .lvl { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 12px; border: 1px solid; font-size: 12px; font-weight: bold; line-height: 1.6; white-space: nowrap; vertical-align: middle; cursor: help; }
+        .lvl .dots { letter-spacing: 1px; margin-right: 4px; }
+        .lvl.lv1 { background: #e6f4ea; border-color: #34a853; color: #1b6b32; }
+        .lvl.lv2 { background: #e3f0fb; border-color: #4a90d9; color: #0d47a1; }
+        .lvl.lv3 { background: #fff3e0; border-color: #fb8c00; color: #8a4b00; }
+        .lvl.lv4 { background: #fdeaea; border-color: #e53935; color: #a31515; }
+        .figure svg, .figure img { max-width: 100%; height: auto; }
+        .fig-error { color: #b00020; border: 1px dashed #b00020; padding: 6px 10px; text-align: center; margin: 8px 0; font-size: 14px; }
+        .fbox { border: 1px solid currentColor; padding: 0 4px; }
+        blockquote { margin: 8px 20px; }
+        img { max-width: 100%; height: auto; }
+        ul, ol { margin: 6px 0; padding-left: 24px; }
+        ul.desc, li.cl { list-style: none; }
+        li.cl .lbl { font-weight: bold; margin-right: .4em; }
+        ol[class^="paren-"] { list-style: none; counter-reset: pc; padding-left: 2.2em; }
+        ol[class^="paren-"] > li { counter-increment: pc; position: relative; margin: 4px 0; }
+        ol[class^="paren-"] > li::before { position: absolute; left: -2.2em; width: 2em; text-align: right; font-weight: bold; }
+        ol.paren-a > li::before { content: counter(pc, lower-alpha) ")"; }
+        ol.paren-A > li::before { content: counter(pc, upper-alpha) ")"; }
+        ol.paren-i > li::before { content: counter(pc, lower-roman) ")"; }
+        ol.paren-I > li::before { content: counter(pc, upper-roman) ")"; }
+        ol.paren-1 > li::before { content: counter(pc, decimal) ")"; }
+        table.tex-table { border-collapse: collapse; margin: 8px auto; }
+        table.tex-table td { padding: 4px 10px; }
+        table.tex-table.bordered td { border: 1px solid #555; }
+        .tex-fa { margin: 0 .25em; font-style: normal; }
+        .nbox { border: 1px solid #b3d4fc; border-left: 4px solid #1e88e5; border-radius: 6px; margin: 8px 0; background: #f7fbff; text-align: left; }
+        .nbox-h { font-weight: bold; padding: 4px 10px; background: #e8f4fc; border-radius: 6px 6px 0 0; }
+        .nbox-b { padding: 2px 10px 6px; }
+        .nbox-sub { font-weight: normal; font-style: italic; }
+        .nbox.n-k-def { border-left-color: #1e88e5; }
+        .nbox.n-k-thm { border-left-color: #8e44ad; }
+        .nbox.n-k-note { border-left-color: #43a047; }
+        .nbox.n-k-warn { border-left-color: #e53935; }
+        .nbox.n-k-key { border-left-color: #fb8c00; }
+        .nbox.n-k-sum { border-left-color: #00838f; }
+        .nbox.n-k-try, .nbox.n-k-ask { border-left-color: #6d4c41; }
+
+
+ 
+        /* ---- THANH ĐIỀU HƯỚNG CỐ ĐỊNH Ở CUỐI TRANG (kèm footer) ---- */
+        body { padding-bottom: 64px; }
+        .question { scroll-margin-top: 84px; }
+        .question.flash { animation: flash 1.6s ease; }
+        @keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,152,0,0); } 30% { box-shadow: 0 0 0 6px rgba(255,152,0,.7); } }
+        .navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 2px solid #b3d4fc; box-shadow: 0 -2px 8px rgba(0,0,0,.08); padding: 6px 12px; }
+        .navin { max-width: 820px; margin: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nbtn { background: #1e88e5; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap; }
+        .nbtn:hover { background: #1565c0; }
+        .jump { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #1565c0; font-weight: bold; white-space: nowrap; }
+        .jump input { width: 62px; padding: 5px 6px; border: 2px solid #1e88e5; border-radius: 4px; font-size: 14px; text-align: center; }
+        .nav-credit { margin-left: auto; font-size: 12px; color: #5f7b94; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40%; }
+        .nav-credit:empty { display: none; }
+        #tocModal .mbox { max-width: 540px; }
+        .tocleg { display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; margin: 8px 0 10px; font-size: 12px; }
+        .tocleg span { padding: 1px 9px; border: 2px solid; border-radius: 12px; }
+        .tocgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 7px; margin-bottom: 14px; }
+        .tocitem { min-height: 40px; border: 2px solid; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
+        .tocitem:hover { filter: brightness(.94); }
+        .t-none { background: #e2eefb; border-color: #1e88e5; color: #0d47a1; }
+        .t-correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .t-wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .t-partial { background: #fff3cd; border-color: #ff9800; color: #7a4b00; }
+        @media (max-width: 600px) {
+            main { padding: 10px; } .question { padding: 10px; } .tfc { flex-basis: 100%; }
+            body { padding-bottom: 92px; }
+            .navin { justify-content: center; }
+            .nav-credit { flex-basis: 100%; max-width: 100%; margin-left: 0; text-align: center; font-size: 11px; }
+        }
+    </style>
+ 
+    <script>
+        window.MathJax = {
+          tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']], processEscapes: true, macros: {"wideparen": ["\\overset{\\frown}{#1}", 1], "overarc": ["\\overset{\\frown}{#1}", 1], "colorInterval": "white", "skipInterval": "0.4cm", "Interval": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw[color=\\colorInterval] decorate[decoration={ticks,amplitude=3pt,segment length=1mm}] {(a)--(b)};\n", 4], "IntervalR": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,-3pt) -- (3pt,3pt);\n }}] {(a)--(b)};\n", 4], "IntervalL": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw decorate[decoration={\n\t\tmarkings,\n\t\tmark=between positions 0 and 1 step 1mm\n with\n {\n\t\t\\draw[color=\\colorInterval] (-3pt,3pt) -- (3pt,-3pt);\n }\n\t\t}\n\t\t] {(a)--(b)};\n", 4], "IntervalLF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\fill[pattern=north west lines,pattern color=\\colorInterval](#2,-3pt)rectangle(#4,3pt);\n", 4], "IntervalRF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\fill[pattern=north east lines,pattern color=\\colorInterval](#2,-3pt)rectangle(#4,3pt);\n", 4], "pre": "0", "next": "2", "IntervalLR": ["\n\\def\\pre{#1}\n\\def\\next{#2}\n", 2], "IntervalG": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw[color=\\colorInterval] decorate[decoration={ticks,amplitude=3pt,segment length=1mm}] {(a)--(b)};\n", 4], "IntervalGL": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,3pt) -- (3pt,-3pt);\n }}] {(a)--(b)};\n", 4], "IntervalGR": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,-3pt) -- (3pt,3pt);\n }}] {(a)--(b)};\n", 4], "IntervalGLF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\fill[pattern=north west lines,pattern color=\\colorInterval](\\pre,-3pt)rectangle(\\next,3pt);\n", 4], "IntervalGRF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\fill[pattern=north east lines,pattern color=\\colorInterval](\\pre,-3pt)rectangle(\\next,3pt);\n", 4], "tikzsetnextfilename": ["", 1]} },
+          startup: { typeset: false },
+          options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+.lz-lock { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(0,0,0,.5); }
+.lz-lock.open { display: flex; }
+.lz-lock-box { background: #fff; color: #1c2b3a; width: 100%; max-width: 360px; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); font-family: Arial, sans-serif; }
+.lz-lock-box h4 { margin: 0 0 6px; color: #1565c0; font-size: 18px; }
+.lz-lock-box p { margin: 0 0 12px; font-size: 14px; color: #555; }
+.lz-lock-box input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px; border: 2px solid #1e88e5; border-radius: 6px; }
+.lz-lock-box input.bad { border-color: #dc3545; animation: lzshake .3s; }
+.lz-lock-err { min-height: 1.3em; margin: 6px 0 2px; font-size: 13px; color: #dc3545; font-weight: bold; }
+.lz-lock-err.wait { color: #555; font-weight: normal; }
+.lz-lock-btns { display: flex; gap: 8px; margin-top: 8px; }
+.lz-lock-btns button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; color: #fff; background: #1e88e5; }
+.lz-lock-btns button.cancel { background: #6c757d; }
+.lz-lock-btns button:disabled { opacity: .6; cursor: default; }
+.sol-locked { color: #6c757d; font-style: italic; }
+@keyframes lzshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+</style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="row">
+            <h1>PHÉP TÍNH LŨY THỪA</h1>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="stats" id="stStats"></span>
+                <button type="button" class="tbtn" id="btnResult">Kết quả</button>
+            </div>
+        </div>
+        <div class="bar"><i id="barFill"></i></div>
+    </div>
+ 
+    <main>
+        <details class="settings">
+            <summary>⚙ Tuỳ chọn luyện tập</summary>
+            <div class="setrow">
+                <label><input type="checkbox" id="optSQ"> Trộn thứ tự câu hỏi</label>
+                <label><input type="checkbox" id="optSC"> Trộn thứ tự phương án (phần 1)</label>
+                <label><input type="checkbox" id="optHide"> Ẩn các câu đã làm đúng</label>
+            </div>
+            <div class="setbtns">
+                <button type="button" class="sbtn" id="btnRetry">Làm lại câu chưa đúng</button>
+                <button type="button" class="sbtn warn" id="btnRestart">Làm lại từ đầu</button>
+            </div>
+            <div id="note"></div>
+        </details>
+ 
+        <section class="part" data-part="1" data-off="0" data-cont="1"><h3 class="parttitle">PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn</h3><div class="qlist"><div class="question" id="q_P1_1" data-id="P1_1" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">1</span>:</b> Với $ a$ là số thực dương tuỳ ý, $\sqrt {a^3}$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$a^{\frac{1}{6}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$a^{\frac{2}{3}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$a^6$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$a^{\frac{3}{2}}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="k4xGn+lCgKDTEQDjxlrKer32O676+Uo/3i9Ez6JbuyozCsNim7MdFC7Bj6m0X9peXZCv0n003pj0fEnplX4EaHtjelPUADZi8w29PC09RjfYZYwK/leCacLkzZzIHEM6EvG3S9kXZ3TX"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_2" data-id="P1_2" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">2</span>:</b> Với $\alpha $ là số thực bất kì, mệnh đề nào sai?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\sqrt {10^{\alpha}}=\left(\sqrt {10}\right)^{\alpha}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\sqrt {10^{\alpha}}=10^{\frac{\alpha}{2}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\left(10^{\alpha}\right)^2=\left(100\right)^{\alpha}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\left(10^{\alpha}\right)^2=\left(10\right)^{{\alpha}^2}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="NFJVgqhhxOtmV9kKXMT4Z4uqiGt7j/VbV6NWQL0lfwiAeF122DCPkX/AR9+ss2717Iz+Yx0KGcMyhRGJ0ZzCWvQcNKADbsxb0AFlgwEpU33DqKK3Ao8tvzy+A8EJb/b37Kjkhj2XGYrm0ziaYnMENENuXCKVA6A5r48qwvrDlkU8PdQA4AM6p64YszokjBgIPNJjUikYRmnb3/JyyKJEp5MyCiWwhGwlrpZrUMZKpyKWowWEWw/Ap++AZvIvvE5azbvZTXmbpwrzWEPT26Lpd9To19pMVPNzq55arqd1S19AqKTSnX7xVMvcZvq/OTyFv1EcE/qfZkrvSoMhEdkAS1rUEOBvVdswG5EKhHv49Hfya+nG720t7ITxgUcUQPLLpmiGRJOnWYhhP/3jEZ+CbyCpKWgVuw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_3" data-id="P1_3" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">3</span>:</b> Cho $ a,b&gt;0$; $\alpha,\beta \in \mathbb{R}$. Phát biểu nào đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$a^{\alpha +\beta}=a^{\alpha}+a^{\beta}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$a^{\alpha}b^{\beta}=(ab)^{\alpha \beta}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\left(a^{\alpha}\right)^{\beta}=a^{\alpha \beta}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\dfrac{a^{\alpha}}{a^{\beta}}=a^{\alpha +\beta}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="cNgzOlh6bZrGYiRt/ru2+pt9sng7H3Ejod6fhft6/UV0Tfs0YaXIzmiEDOiR7pjArI2Vq2LR4uTTmtMMFsjeEcRVd8OXtcues9PTVB9IaS7E4+hX8leelrRSv5cKRPdP8XZvlpOAYcGJhboSRes8T0ddLTyDU0muoAiNiw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_4" data-id="P1_4" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">4</span>:</b> Biết rằng $10^\alpha=2$; $10^\beta = 5$. Tính $10^{\alpha+\beta}$ + $10^{\alpha-\beta}$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">\(10\)</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{52}{5}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{2}{5}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\dfrac{5}{52}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="0I6jGgvafJL3eTg+/fPSHXPdqw7GOI92nnpfIyfjaDHx8IXlYiLz093pka0mDrvC3Dlvkgmg4oNZB83wd4aKK9HAgQ0aA6+9C7sV5Ywyqa6I7Een53XjWQaChFs0EuHj+j18DDatn7yxoarTIDupARczoNl5eur62k6o/3rxpZ6RnMFF2utkMqv2rNTWV9h2EEE3xFGfgyk2AxdlgiyUM1S+5cgh74+j73Jn+bc/ZBStxhNIt5eqESZDxde1Ejo0lZGtfuMdkT9HL4TxE2/ZbrDd5TZvR3XcNc+QC60TTw2GHble9EZnyZopcuZq36wyF1MWhoTgOuQgChq1WlBYPXT0nB6ZtGOwaevTKuSmxCo="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_5" data-id="P1_5" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">5</span>:</b> Rút gọn biểu thức $P=x^{\frac{1}{3}}\cdot \sqrt [6]{x}$ với $x&gt;0$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=\sqrt {x}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=x^{\frac{1}{8}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=x^{\frac{2}{9}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=x^2$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="BWGbF/lWyL9q2uat8HedEg74RC4gXvRKoM0K2MtDNQiCGJwSYQVfHYiuhbiIIMvtI/ualbLQAWjfyVOirPnLuPKE9IG0nH0pGrq7fVX2JHYi6hxeiiNPp50E6uCmtzgZFzHDSS30/gU7xzClwp5JyLZwykvKNnloy3RJyY5r8eBZ3cw7zKpBcFhv1/mGH3HgQ7n4wS1eC7+BFIcdA+YI51SyAoCJ/KbhgWJ85jhf/6YYrre9zchzyc7roT5irBob9I02aa/CI5NQ"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_6" data-id="P1_6" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">6</span>:</b> Cho biểu thức $P=\sqrt [3]{x\cdot \sqrt [4]{x^3\sqrt {x}}}$, với $x&gt;0$. Mệnh đề nào đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P={x^{\frac{15}{24}}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=x^{\frac{1}{2}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P={x^{\frac{7}{24}}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P={x^{\frac{7}{12}}}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="k6ROHlZ8l8Su/eW1Q1uNAkdqg9b1bkYLEhnnCRKtcsg1JL2kjs4EeB0MFJyXZv1DCdlO2NCG9wKLUrsjH9aXRMvmfieKpUAL8/7bjH2frKL6OtO8ttv3AG3jBJqvv4tGYFu1UfZUu+tkQO9KEFnIzQBNwhtqy6MomN7Qahz0fDJfeFgziimI/mYlaXUpog5H4PqydOzlOGA+beT9xQ3S12zCNhntKpn0HDpK0GtxiVSe0nntTEV1v+9KYMZ5nmtNaEv/GZCSF72oYUZORKN7/NdEFkH62iGV8YSSbdWBM2hPyXSFGrcAbBXDgyFkRqJ8qSnZcmXS/eSI"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_7" data-id="P1_7" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">7</span>:</b> Cho $a&lt;0,b&gt;0$. Mệnh đề nào sai?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\sqrt [4]{a^4b^8}=| ab^2 |$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\sqrt [4]{a^4b^8}=| a |b^2$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sqrt [4]{a^4b^8}=ab^2$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\sqrt [4]{a^4b^8}=-ab^2$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="Pwev2TvLgXbsxe0ZSQdL/Q5ndP3VzwZdqMcyHeaL4ovpuDgi8t8WMqia16koezHCK8SEp+QznLtmhqxB8NR620yOSJoL7/9SRMk6LKgVyI5okp28LNlxnus/8iytfO184NYG7EmAw8Rxsl4rr8QvJ0n+w2zGGZPOOWO6loYNBpZVJmEjxHtQHpojoBtTTh77"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_8" data-id="P1_8" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">8</span>:</b> Giá trị $\sqrt [3]{2021}\cdot \sqrt [5]{2021}$ viết dưới dạng lũy thữa với số mũ hữu tỷ là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$2021^{\frac{2}{5}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$2021^{\frac{1}{15}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$2021^{\frac{8}{15}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$2021^{\frac{1}{10}}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="f9msq/tVYj/MJ+rdFiAOj6KDmsUtLsiXrgzNaAKNT6py2grP4/KlkY1/DhfGApJudLAf1lOXgLZLqU5gT/FvLk7/nr9cbSjqu/uOsprdSSQrp5VqWS5hfC11rt6uyESYJc/crGXl68a9lBebwbtRqurlCErE0zrYtQmIv1ZPbJM+vj0PeH07jjaBlhGe8Mo6U8X1EeRAOHCJ1LXGpbSVVKePgoYi7Lx0aAEAfCXD0j/lHJPMgf7rln5NDXU8fLX2hR/6oheQ"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_9" data-id="P1_9" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">9</span>:</b> Cho $a=\dfrac{1}{256}$ và $b=\dfrac{1}{27}$. Tính $A=a^{\frac{-3}{4}}+b^{\frac{-4}{3}}$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$23$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$89$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$145$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$26$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="WE5xY8uRcDp+he7yI4yLr1u1VnN+fl3FMnLw8ycSFEdb/+PUVtGGIyD0DihMGI92akjqC8dXjeN90/T0+PAlCrJRWYx0oCExVksD7762MJYROCDOcdM35X7KjT2x12/+esTK/TQQ4MD96aVB0va87zs+XBT+vq3/un7SGHHyl0s6kcTvqCTn9Q8wlufemYiCERhWgGGXi0wuA5Tb8B1opHUUnC8DzvMYyF52l1g+/BBblouS+YXGeDIC5AoWWhp4Pgzo4uTFme3pFxyjPwD8rzHPWsAj4LEHXtVydjGJxYKPJNw2p0zlIowTj7+g+ayrbW9cxMFOtiXLNYVJcmMID1F0Y5NdRHkOyU5GEZF0SJ8mh7RNL2OJYWa4/F0IQpX0ygiso3jXPRHDHN8Ab50QlomNrJVdR025YNHaJ0pEwUyl6nHUPmkNmJpfQWgeW4eT+8vJiUMLdRPMgmKJdAG3fMrAiYNSS/Mm+r/gLkdTh33mPX8wlA=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_10" data-id="P1_10" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">10</span>:</b> Biết rằng $a-\dfrac{1}{a}=4,a&gt;0$. Giá trị biểu thức <div class="center"><div class="tp">$D=\dfrac{a^{\frac{4}{3}}\cdot \left(a^{\frac{-1}{3}}+a^{\frac{2}{3}}\right)}{a^{\frac{1}{4}}\cdot \left(a^{\frac{3}{4}}+a^{\frac{-1}{4}}\right)}$</div></div> là một số có dạng $m+\sqrt {n}$ với $m$, $n$ là hai số tự nhiên. Khẳng định nào đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$m+n=7$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$m-n=7$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$2m+n=7$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$m+2n=7$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="dQB4zA++L7D7YdXRGyN2CDKbqYP5KjOLCZZ5r2wjyx4df9yAAfRL6IwwK6SAundQb8e5MG/mOCQ1ijLp3EJ5zGQSDperL/EFtz8cA4JbiIZ/taPx5qZh/2PygL6ODTsIqY1sXROwl2JdaG+6pPDpivw7x0aVJVxuu/mGYn3YfCva4D+Ygh0hXxhw1k1MHWKEQHUTcB6Df3zysZPj1dopVv/S2BSE2Jk71OXzHmyVu6hNjB4tIvExVr5sgrTHGIjriRVfJCmLsdV6yPE7azQbN+2c2EQ5wubj4aw0AdUNA+wD20+IzH6XhItcH4Q2ZGC/wYgbMexzlqg0ak3X8cYNaqK7XCIrFNY6LJpC/65wsxt6wpolwGrMvLZ4SlQ+4jinqXSAPeLNOMr/7CNtTse6CUFFXz5hRSS19dqy2+5Da9dlWSan311f0b+6wpnuDcT3BSsfu3ap5qgM0I8aFxk0qzt6PgywbSTThYYpSGUtKi4I4dgPRIiV10C0okuNmclefKk8VNyHx9eFoZnbXRlWi8xUs5PiSv0l+meGt3bJrc3y5Q2GqrK1l/3bVjCIJJcqh6NNhQjBeOTgOyA2yvKH5gVTeZnrpoxbVW4cm6nm3K3xgoOwLpkMDxlwYdaK92CJJEx2g+8x3DVH4lhKTNk="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_11" data-id="P1_11" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">11</span>:</b> Nếu $a^{\frac{1}{3}}&gt;a^{\frac{1}{6}}$ và $b^{\sqrt 3}&gt;b^{\sqrt 5}$ thì</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$a&lt;1;0&lt;b&lt;1$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$a&gt;1;b&lt;1$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$0&lt;a&lt;1;b&lt;1$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$a&gt;1;0&lt;b&lt;1$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="04Nn+RWijroWtOBDxE6Pehx9LwM6Un6IbetdiaR5BjqRDTzFOqDrzPRp+/Oy100lB43Ae8kziUPhoUGFQ+Y7mswd43UoLK9kbUKp+ztLId/k4l4bbvu5NoW2R6s+CR5c5JQjeUPl7g2Gh+YbFdaJZokR1w93YJ4VwUf3maO6KDcTZtkhE8rMyeqEWpsGy0qovyhiAwkNIBXUeByVf2MS8q1oGW8KdyNM08TIqbGhpBuc6mSwzvqcd0FZ368Yz2IozFHuMAbTAUXoyQ67NTPYpkSDIfet+l0EJqwxsNSf1oeOELp9629dqTWBjtY+frm/E85Jen9FM/ct46bs90O0jxt12XXe1/RTMtsoZWE="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_12" data-id="P1_12" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">12</span>:</b> Cho $a&gt;1$. Mệnh đề nào đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{1}{a^{2016}}&lt;\dfrac{1}{a^{2017}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$a^{\frac{1}{3}}&gt;\sqrt {a}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$a^{-\sqrt 3}&gt;\dfrac{1}{a^{\sqrt 5}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\dfrac{\sqrt [3]{a^2}}{a}&gt;1$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="zdQhJspAUYY3/3Mv40jMIACs7bQES3Qmfm8nv2x/dwQ4T8WhkrBSv8UVcGr9ikscXRvBwOTS+W9K6vzxEV8jav4ZmLejUcyNxspdifNvlQh27zxZsJHWgwWT5GEBPiRY+8hter19qbqmvFYTERmXNhfq9mNSohk7naxUguOEtPnr2L0ey3qna7SRmMw24gQMaF+PQAiFTMF6TzlRsKExSyokYLGWeSfulLwiLPDXQgeO21v65xSJKXQYldSrXbHZbg9C6nqer2UcWp9T3NCokTi+QEERP8L2xljWhF4gexxA"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_13" data-id="P1_13" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">13</span>:</b> Mệnh đề nào sai?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\left(\sqrt 3-1\right)^{2018}&gt;\left(\sqrt 3-1\right)^{2017}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$2^{\sqrt 2+1}&gt;2^{\sqrt 3}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\left(\sqrt 2-1\right)^{2017}&gt;\left(\sqrt 2-1\right)^{2018}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\left(1-\dfrac{\sqrt 2}{2}\right)^{2019}&lt;\left(1-\dfrac{\sqrt 2}{2}\right)^{2018}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="NIWX1UnGGp42Nd+4iLJOb+QGPJkU2sjWWDXeLcg9ErCdcmaVartxh5BuMcklDxUxE33wSVcCM5U4D9udtBZ/3Ddk7p7dkRnn5Tw4i5KVh7qdZCcmo9HUfkuejqjMyDoqhsp/hKStZwNLG/Uab3HB+L2ClQh5MaNeYMfrKF1WkG+GfumrY4ml8jOfCYDcc2i8WrA6qbUbdg5DQHs3k6ckmOtIjZb+uv4GoKXF8CQL+Ci09NkYOCFVQu5aPizKWc7Ppu5AxVdcFQRqFBxPJcRYfUeNWiih3QbmQesLDOh6DF6QaI+J4bCIiDThtpAiboywY3dcvCKChIEzmX/h5DWFctsSfE/K8Q6hQ41Ml0QPyoTnayOn+a3lEim0CdtLT1c/aFe1GJHwUSKHbikkgLWz9aKryMYc70vw55WkwqeDsw2eN8zV2L3b3bf+ydN3A0q8OwGNbWqEyH3/d/gW1yTJh9wRDw4HPByzvQd0Ohz25MrpEyxEMUeuzXfD+pbO/pxyv2QfDfc5QtC1YxiYhDTah7NsfLHxPLOGRHz8jK2KHTCAI0ZG8YJJd+cEcEvXUcLAYR+9Ko0Zz3ndfa10hB9+/wv0DbIOzhRPlLa0EEVeks8VEay5Rys2xI2EV0VQKtvseL7AXY3sQCBZeZR5bf45S1g9NLTylbtOrnd0BJBxv6vYx9+QVqw8WnkAeek02djANkJe8AP8FTlvT7dZ+XmC7Xm36VUsAa1898wjwVuCCG4SRGPpY5a3I60AXoD6E1SDSBF9/d5unpgUKQH7DEpBDaEWz2DkniEz/EXlDlAzJ3cZiqxzjRN8ZoZxzOw6OhF3HA/5P0mZHwxtQGoxIyPXUxpuIsW+5wkznEzH5CKbZGQLHUrQ/2Y2fNPbEwzAYMDatAj/J20fO/5H1WgK2xov5rr5byImaTNOEJty5Z1GlcPKBd+KQzS72mCVcJg7AeJaoFzne2qte2/PyvNDGcCb82oP5vJNCVH+9/3gdtW8Sc7oe4dH/sOodM8Mnx0FG8Q9GksXA/aLTalzvBcvdXgdHw7B84HX85agq8uNfcRbznEdGJ9nJfp/1h9DTGaEFCT1zhBPuNJicfRl9AOdeo3aRPspurwo3uvztxRsrNyNZJJ64Q=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_14" data-id="P1_14" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">14</span>:</b> Khẳng định nào đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\left(\dfrac{3}{7}\right)^{\sqrt 3}&gt;\left(\dfrac{5}{8}\right)^{\sqrt 3}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\left(\dfrac{1}{2}\right)^{-\pi}&lt;\left(\dfrac{1}{3}\right)^{-\pi}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$3^{-\sqrt 2}&lt;\left(\dfrac{1}{5}\right)^{\sqrt 2}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\left(\dfrac{1}{4}\right)^{-50}&lt;\left(\sqrt 2\right)^{100}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="Nhph+xdcB2DMGd5otfFOTGVAikldXeZw3CL5ocqBqO3mYWNfy0f9oeiE6BhXSLGJTF7m2MXyo/5vb47f2alEqwxSE7i8+cQ+WvU7w0rTZHVa4fYT2wHwYTRlbigoxHXkkvQS/EFfNMLmZim8CUi+0yO3I62FT6HtwRj/wkJr2sX0ihk97HMhrTgz3LSo03cR0ojgL7Cj0tnF0E9FH56NJwUPRuoW2R4GQHOy/E31BUUnkOILGMEH/vyBmOgujBVfS2GAyp4p0n0EFaYvbPsvqEM07yXMXqmJWFjfc8KYimKebr8XYgU6XdAygjA8Fpy1HYuW98uebgLKVqVr7RyTeTwuanDAovXclb+ICtRPq5jEO/7b38HPD0GAPFo8rbF05Nq7P1DbXiFLgrpA70wYwFB79HNZklLRGtDmtbyfwsrIfxv9SNBjSOOFxbDRzhqRrEAseC5WXm/J8BJfQwuqVZnT5Syy+QpD07AjCnCq3keTj8YYiJ86DpMd9wfaWt0hrlyPqVAOesvCerqv+9YyCLJHVWrD1IwWF2WEAB+TyomfyGbAgPmjWUAqeSxn1i1D4rZhHcS8he+GbrxOh97gnE28AY9RhD2CycsizWtqyICZzE5Z+QgjAQjUfR1wTUqpvP934K5i/MYJho0lEOYccAeT1Mec7l/XuPue6rS2NLTzcYD0yER96HGtMIV88jJ4yh69IDwpYprSwkP4dNW/KguZ7wCRGUHqTxiOd3r53jWEEmTUucijui/l5QkdurFjnjcqgKjNN7nJTr9cwSLABMhrqSOOx4ueofV8BgIus/Jxlm8lRlNz3hVSMR2KyX530HzaH2nrIM+9jrQiZLZf+P0/ApAHTMXWveybIB5LTxizuEewMTLOhJpMCzUTuk+WcytZXA+KztclYfDdN6kOCoH18h/QNRWndX3AizniixSwl8Yz7hf5nRreeq2e67NSthUO"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_15" data-id="P1_15" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">15</span>:</b> Biết rằng $2^{\alpha}=\dfrac{1}{4}$ và $3^{\alpha}=\dfrac{1}{9}$. Khẳng định nào đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$6^{-2\alpha}&lt;6^5$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$6^{-2\alpha}&gt;6^4$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$6^{-2\alpha}&lt;6^3$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$6^{-2\alpha}&gt;6^5$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="oAsk/zeoP/x8xIVDHBz+BWR1NWuJs8dscAS/fBJt12J3lFLqduT9rK54H5LqgF1J4SoffNRWj8V0rd5IRY49Qy32ITEJl4e9uT7uOmweEW8m9bb5jd77XLyU/ku1PeouhEZn4M1bKzzN+UVhK5BesSRPCBFHYgq7/5K5jOIQFaSbK/Ngl4fhHQH0I+dPkRDZXnVLvKhANHnkCQY5f4L/8qZQphcQMUuHukdrkDriNFZxJY2CvpqcZ4bzvZiPVQqIufOz1c83hnbdqZ3cQo116aF2598qwWJDZnTY+j7LdAFxYJlX6gcExOZtmaFWVgH8XxvUIUVHS6PkS0X94sQtJTzfErCEMJ9xX0EhJ5ApFQi2PLQeTfaCIp4JYndgYyMxhkLsfuv208hNnSkPvIViPMGkgegQuROx7UWQ9EpLFkZp+tuGl27aBF+Ixk8kproCcWau+Lr0oHfZGVy2npRkdk5dziKUvl5/6LsX06w="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_16" data-id="P1_16" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">16</span>:</b> Rút gọn biểu thức $P=\dfrac{a^{\sqrt 5 + 1} \cdot a^{2 - \sqrt 5}}{\left(a^{\sqrt 2 - 2}\right)^{\sqrt 2 + 2}}$ với $a$ là số thực dương khác $1$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$a^5$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$a$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$a^3$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$a^4$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="Bh/x+H52ZLI02T0kW21yrZ3n9g3QawIoV1qH8ai/BC6pL6PUaf7ROfRywnCB5nQFXDY14ZNNnG6blC8J5Z2kZIjXM64tL5/eGLvkZlnwy8oPA6i+9HE1owb3ll2dzAPq5W4uYpsP9hcaE7OstJYdbMAuTmAonUVkU+NfalG7kMgpLVV4DeXsmalnWsF4rg2kd/5kW0UwU4jRgLC5qGc6tXGE8vEB1XBqD8t+b8CreZ8wdNi9LgTwSVS75Od5H58aUnjM7XOCauI9cG/AoJjdiNxGeP3nQfiB9tFE9+7hFwRdEwEK8laD4uhko4GJhpgwcVAAF2LqqE3lY9t2WS36TkWi5nYJ1Hn0"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_17" data-id="P1_17" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">17</span>:</b> Tính giá trị của biểu thức $P=\left(7+4\sqrt 3\right)^{2017}\left(4\sqrt 3-7\right)^{2016}$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=\left(7+4\sqrt 3\right)^{2016}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=1$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=7-4\sqrt 3$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=7+4\sqrt 3$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="5jh69PnLOsVCM86QaY8l1rAfGrMKkX2cV9wR7ue8c+EgrVI7l59KOarZTHMWJORs2xEt2vvI/j6s9T/up3UFLyTYRtzfyEgKEK6sOrbEDCfmsFMSvTS8qVsuTJYbHjQ7lO34ImEEi2yUYZWbrfDfU4oNj5zcXcAOGR+PtqQKqRxLS85HW5Cf/KHh8Ynn7nwVrtLv4DOYiOs5BxZWfEtr+SpSS8moKhf9+GMNAmI+G6EQaDphZT2m9jCTKfcZ6AD2DoVbFsBFljMb7sJqHX1rW7gPdp3MQ0JJIxzV8VsnPK43NR9Fb1AR6GnVwwA23Dm37lvycxxdrbKXCg1IeLNRnynIKOc+HhV5jEXDF1/xLjUf+o1imNeDlZw4DUnZDtLfnjXkJ+yW78nsPA5L/mHPDhEcUYqco7Vtexgy7QzB2p0HEk3MjUbINOEYCQqxT6YD0w7GAlXfc/hgfCSZB03ZvV3VvDFv095zrUU="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_18" data-id="P1_18" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">18</span>:</b> Cho số thực dương $a&gt;0$ và khác $1$. Rút gọn biểu thức $P=\dfrac{a^{\frac{1}{3}}\left(a^{\frac{1}{2}} - a^{\frac{5}{2}}\right)}{a^{\frac{1}{4}}\left(a^{\frac{7}{12}} - a^{\frac{19}{12}}\right)}$ có kết quả dạng $m+{a^n}$ với $m$, $n$ là 2 số nguyên. Tổng của $m$ và $n$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$3$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$2$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$4$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$5$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="khu4SLOe84sOJw2Cd2yAkR/G9CxUlRDNnv1DOEUIwx8bDK5aWPuzYo9N7XP+rhqc8O8+IKMFChTByzDYqsxjlrLkQ7vsbUXiS9x2JJjjlOA0HmKmBeTN/q+WdcODvAyb+91B4ocEhq4bVj8wA3GQGG+fqIY+XLo7DF3kRP+aCfIWNHFJefTKAsGd+JcPdI9I08cyRkgTxpBZBl/3QKT4GViELmBIP4HleEOAq2b/XxziA5dnKWeeZQ3eBj44dMqHw5bu61w/brWeWDAudXY/QQAbVxOLFVn1E99PxyFIMnlDFy175Gbz7ELfJ5aG7hGanQLLST7FkXjV4ArunG3VmxH+XtgRyHJuaahMydk9kvz5sdUp21tRqE3VDl2y1ueUPW8bkKwuisNE9jvONjbi9tAwuyKYoEP5R//izIBtL8bSjjFvec0ZMhgMwb9mZZh4BWmdI40t9hyF66nBxzASR8AjCaabIpfIiNlcChqW9zDWAO99aOHGE7ECrUJRUV9ESP9KzuTeNTkK0XYMESHcwd416gzmQohnbtyJ2bXrJOH2sS8mrTrWoIPsoxbXpKIfdSBOO5kjngmw2aAxWrP9VyedmO9qTlpcNmf/1EQbAovxD1uEysY0u4bDNmSCN06qtQGrpiFMf/ggB8i6T0hLu2pm4dUofbitRzSu54qUAV6ikg=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_19" data-id="P1_19" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">19</span>:</b> Cho hai số thực dương $x$ và $y$. Rút gọn biểu thức <div class="center"><div class="tp">$A=\left(\dfrac{x^{\sqrt 5}}{y^{\sqrt 5 - 2}}\right)^{\sqrt 5 + 2}\cdot \left(\dfrac{x^{- 2\sqrt 5 - 2}}{y^{- 3}}\right)$</div></div> được kết quả có dạng ${x^a}{y^b}$ với $a$, $b$ là 2 số nguyên. Khẳng định nào đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$5b+a=13$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$5a+b=12$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$a+b=3$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$2a+b=1$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="bOLLCycoCYyXNWEqwyN8EYXDxrUsEkjCstWvYK/TnSowqJJsQgAzL13gLkI5MJEr7gRjFdFb3oZElUDNRuIqiSxWRF/2ng7npMC3a0P3ON3fvBThq1K7Mb/oRNZxTrnGMnTix8mtNIHeYwAAHDRspaUh5CB1/QLYRHBc+bmDni6qS6Vp+jKK93E/iQjENoyZ7X2h5PpOsx4AimfI9HkAlfTnuWaqPOgb8MNpKLtsw4n1IxjIJ2KhoMck0NdqJSzSqodwzm4+gakJWUmR4wNEodHa0I4UAUe+MKTpGnpQCw4A1wMFZdl/03Rj6IsoTD0o608TAHHvsLzk0AyYZOEHXTGuBa9UTKZBpgjIcz7VlHzkLedxrUyEuivEkD+/toDPkDRVAE0N2iavCkOzAFfaaml6lLHNQ5WJE3F+g21tVg02HwiU+yoQ0djdxOvCOQtOMxxkWoWuIj5sgK1gCcyogWjw+7YW3yGGX4PYr77C6tDzfKZa0wLDxG0aOo1BZffK7vmdJUt/uzFAqx6EeiMK7uVijw5Npm5ryOvJDFrSDkZQ4DE5nLF0kesujyWiFEtVxzrHIrfSbg3GGG9E0biEOoA/GSBI2hWIdukYGZtdgaDmJ9ZxTXekfKriGBiNnvcYtS99sYWXyrRxmU+xJ9g+fcyQcCrvbh5ow4hGdTJDAV+gIV+Xlzn4IKSRkNIzXlNj1jmqmjH7DimpIyHmUfIckVgcaNHexPtKajEXX88vcLUOID1cFdXgtv6WYlXBLMgEIJdtrP7KVvKX0CU/n41f+6918j2EibmsGXSTjh3eZ5iZg7hnUgqr0mmrXDIJtbBUtxHG1xLIEJ6okKIzJgarVv1Ma2c/9veBLrAC26MpBktNG0RRXu+Pk7Vx/m5W73xanT+X/5MH"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_20" data-id="P1_20" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">20</span>:</b> Cho $a,b$ là các số thực dương khác $1$ và $x,y$ là các số thực. Đẳng thức nào sau đây đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$a^xa^y=a^{x+y}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{a^x}{a^y}=a^{\frac{x}{y}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$a^xb^y=(ab)^{x+y}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$(a^x)^y=a^{x+y}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_21" data-id="P1_21" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">21</span>:</b> Định luật thứ ba của Kepler về quỹ đạo chuyển động cho biết cách ước tính khoảng thời gian $P$ (tính theo năm Trái Đất) mà một hành tinh cần để hoàn thành một quỹ đạo quay quanh Mặt Trời. Khoảng thời gian đó được xác định bởi hàm số $P=d^{\tfrac{3}{2}}$, trong đó $d$ là khoảng cách từ hành tinh đó đến Mặt Trời tính theo đơn vị thiên văn $AU$ ($1\,AU$ là khoảng cách từ Trái Đất đến Mặt Trời, tức là $1\,AU$ khoảng $93\,000\,000$ dặm). Hỏi Sao Hỏa quay quanh Mặt Trời thì mất bao nhiêu năm Trái Đất (làm tròn kết quả đến hàng phần nghìn)? Biết khoảng cách từ Sao Hỏa đến Mặt Trời là $1{,}52$ AU.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$1{,}233\;\text{ (năm Trái Đất)}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$2{,}311\;\text{ (năm Trái Đất)}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$1{,}804\;\text{ (năm Trái Đất)}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$1{,}874\;\text{ (năm Trái Đất)}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="5xXC3qRJ4x1OJx6CJw+WWZZSyOoFulTmJeQXK1UcuDgeZEaOiZ7cOS2TNeE83qRWUvnczj7ASnsk/a1pga0vK36g783BW0fPNdVkDqK0p6fmCPNQKZG8RcbswWCpM7rtqCq1UlrbyoONCwsCDy2oquslw6RsCDQygjVad/Ox1/U4D31czDDOPxKh8zDHsLm4EmIX56OuH7V4HdgCZHO+c7VlZo7TtuIWylsjzD+T5vPGkaruR711Xkw9rOwqz5aTmr53wzxHjYQFlhC7fgkK"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_22" data-id="P1_22" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">22</span>:</b> Giá trị của biểu thức $P=\left(9+4\sqrt{5} \right)^{2017}\left(9-4\sqrt{5} \right)^{2016}$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$9+4\sqrt{5}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$1$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\left(9-4\sqrt{5} \right)^{2016}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$9-4\sqrt{5}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="+aBxw/AQHZWCljWQ22FRqaAVPY7xM6kYkfSpFjLdqLgAsvtDN2lVZQJXdWzeED1ca2jgZauTeDv+HoAoSjbkQ4uIMXRWfEnL2EjpiCSYLwgjqPHurTAFt92z0gBwIsvsLkVpagTE7jVVa50xezoJVapWyuUyPbE90Cx3xNYKJoA9o+0/b8DFUTqG7FgT2LpIVgZw6I7aOgKn6MCY3Ij4RbBJy2y41RDTk3zp4ExiriG0XHaBTycHkVSkrcSWAwYyajuV8BSOjkmt08C3+lwI+/uQS1OGtwsfCz+/nzpSYV1yDjTAsVCMqrFVZ04bVnCeuTpZ0N++Sem0Eb0dBucKXdmwpUsbo1FcB/6GEKxoBERexC2EweoTR88u0KTdnZq1hvHF63QuIU+4eH8QQKCMJhjzNnx2l85+zqM/OPL8MNnmht8h8kUoYPvScvn9jIik45G2NFrXRf/SJzHkCmtuxHeIdLk5cVUEAAjPBEYqMyZPfzPsLpe8UR0yp0J7mb1g1UBcs4KKfWjREzJL47m24GCEoKDBRIhVY2KnwrbWIrV8Vx7nvA=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_23" data-id="P1_23" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">23</span>:</b> Giá trị của biểu thức $P=\left(1+\sqrt{3} \right)^{2016}\left(3-\sqrt{3} \right)^{2016}$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$12^{1008}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$4^{1008}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\left(1+\sqrt{3} \right)^{1008}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\left(3-\sqrt{3} \right)^{1008}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="qD2QDZ1juNuEgLEFbI62q3fYCXjj2VY2odwaU/JE0mwNz2rODg2eM5PbohVwNX1qYKH0aqfL0heJ5k+XJH49y3xtCZEUoXqb5pjofM210+7qmeg8LPlVUiN91tYjn2cktbDcXJsm1FjHvXl+m4PdnW8ml6u9HgA83EmlaKYhJScwSPTdI/51PvBtO+v8JoxfaYH8AwSLMwBrvXEIj3hUpf5inaolxPHa0ZAvS6GaxUucXmBeaqUoqdU26FCiv6bTYpRvVw1vzjmINCS2yV3Z4pSHzS/bYH+BHcmJtDy5uAnhw14wdxg+HxaWCQW5H7EePq68jZQddhryQPYl6tAD/HuJCdKYws7BWdcl8P3YxUc96WP2GQ=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_24" data-id="P1_24" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">24</span>:</b> Cho $4^x+4^{-x}=7$. Biểu thức $P=\dfrac{5 + 2^x + 2^{-x}}{8 - 4 \cdot 2^x - 4 \cdot 2^{- x}}$ có giá trị bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=\dfrac{3}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=-\dfrac{5}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=2$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=-2$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="SEKOUtaa1Luwwd7ankOkdPUunXKHwvDLBar/gYqv32ChNsZln8lTfBrcT1nQxVTrzRBFyUNQ8o1+onZXx5OMV2NYEys0aD7tGnWumoCYUU48c5NBGCLWQlX475HwkWN8Z1R48fC/5Nrufg4abFbYfqTeDaMABTwdGGOLl0qrE7H4P2jZ/w6fKNqlmfxPtrr5EEGgiZsYKecjU4COEJOrRg8XZUPQttrWYHV17qOFeX6vEv0Egw+odygtNpstdC9VPDcGIbAjpYQHLqIn5L/+3W/gnb5EM47NKHsqvJV08wcK3DPff/3Gff7GOgnp/w=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_25" data-id="P1_25" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">25</span>:</b> Cho $9^x+9^{-x}=23$. Khi đó biểu thức $A=\dfrac{5+3^x+3^{-x}}{1-3^x-3^{-x}}=\dfrac{a}{b}$ với $\dfrac{a}{b}$ là phân số tối giản và $a,b\in \mathbb{Z}$. Tích $a\cdot b$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$-10$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$10$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$-8$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$8$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="SznBlITgnYeeGa+AdgxeuzkGVnKh7VgIrTCK1hDBf7tbMgnSnnMvHy4KaAW+/nS3cdGwX/tSu2idsNkZvfW9G4U89E+NzIC6kUFjDQ3kLUxINXxVj9M+VTemPr8q2LxfXuxhHf1HUKNDDi2Fzx+DjTiDJQAlWaxsvaiJSPtFqOh5tYt0yRus95ykfn8v+gtiBxGfoVvtRzUgzLYtMKLXNu6MyrLdmZhkc65zJJo6DXPsGFNyXjM4s5PpS7rtJc7QsBgtVdSEaXitaWmUa1oIROB7PnEJGdDOhlG7HvizqehmNHAtTeLQL3Hdu3N2BNiq475k8cIva3BMBq7mXa+qJYuumeGJ95WEyL5pWI1UBle7gOsQkbfZejoUWRcod+4Ft4IeE8GriDyz1LuUhAjcCrMkNklzyXqkM6wdSrTF18dllXvqY/Id3CwXJNap7DncLveZbGvdKFh3sR1edjUGvggo2wNxnvNUyGrmifMVyeJoou/IftSoykAtyzBb2qP/DdBpJMs7rb2W1Ipfk8cZgB4+pjC7QO40/Q8w4g=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_26" data-id="P1_26" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">26</span>:</b> Biết $4^x+4^{-x}=14$, tính giá trị của biểu thức $P=2^x+2^{-x}$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$4$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$16$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sqrt {17}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\pm 4$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="9xaNjlNGrJNF2kxVlZ+kuLlfJN4HkznLdcIkar09qD5oLzvglyc1s2I5iMg/NVmxCUmNXW2AB3uP22t3tixI2AO0VnuRr0UAfpNpemn1IDHY4QjN9x3/q4JRcnZzsAsnMH9nGmKIbYpSAlTbEufcvLILpEAvBJffOyBIYNAD/dWBn3F8Ojn44/Sr0l/HeO/oSG18HRrdo3g7G+SsHb5Sf4LekXyhDDdsvo49OUsEjiiEOTxaJDH+Kv7uQ0BCEYPQ+B7UDuT+45gC9fUnIw2XAW0NXegNi0hFvYnu6yJNIePH31LBkVYFXy8jdJpd4A2zLuJFEqDcdPYDJF6EILHlBruM71nGs7h8lL79meJ2jjbvPoahLOmU1YBdpypBHYtDiM4bK6RGwI03V2bp"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_27" data-id="P1_27" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">27</span>:</b> Anh An gửi số tiền 58 triệu đồng vào một ngân hàng theo hình thức lãi kép và ổn định trong $9$ tháng thì lĩnh về được $61\,758\,000$ đồng. Hỏi lãi suất ngân hàng hàng tháng là bao nhiêu? Biết rằng lãi suất không thay đổi trong thời gian gửi.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$0{,}8 \%$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$0{,}6 \%$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$0{,}7 \%$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$0{,}5\%$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="CJG2b7U+o4EtZOEIt2Rlnl3DHLd3ZrQwds6XFoo/Eun23j0tHp9XchHVCngQG3pRJ/KXN4VNKUMbNz644NzvDrHYoshG/hUOdAURbDSigvV9x6V27lpA2QLpAgO/Cvnl+lD7Nk1HMbqhL7FpRrnVP8s7q5FLqXQdLN87mvCASnPUCgVSo9MbPRqLswLlteSsZjxPhAe9e29a40iYsRR5cWgjA0dZtEyNJcGY9C08DmRG7T04kfacxpt+j65YIL4JkOzlwZLdqEG5MZF92sZ+2o7QVClgk/hzoSgm6r0zvq/wa8CMV74Mu2/a6a6IVhHP3cAsApiD9Rsq7Y1QBcsIplnj7RqoyXbeXxCLPTfTAofqXqWG8y4EUSnoq7PSObDjSj/+uOFNLfxl0VwpLPnvKmwy6ugyuUqy1X8W0EHg5YiTqx4a1TjheKQ9JGf81ncxvErQ"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_28" data-id="P1_28" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">28</span>:</b> Ông An gửi tiết kiệm $50$ triệu đồng vào ngân hàng với kỳ hạn $3$ tháng, lãi suất $8{,}4\%$ một năm theo hình thức lãi kép. Ông gửi được đúng $3$ kỳ hạn thì ngân hàng thay đổi lãi suất, ông gửi tiếp $12$ tháng nữa với kỳ hạn như cũ và lãi suất trong thời gian này là $12\%$ một năm thì ông rút tiền về. Số tiền ông An nhận được cả gốc lẫn lãi là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$62\,255\,910$ đồng</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$59\,895\,767$ đồng</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$59\,993\,756$ đồng</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$63\,545\,193$ đồng</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="CmLCNNIulBCjM8oO/VPX3lYaHI+1+2C7Zmiv9/P+8HjiFYq9z8l6//FSHX4cTrgR5ogqyz7/6wAHyjvCV1eHPDVIh3A7qMExVHSKJ7OMOyB9yOGsDp2uv3rtgiRT4ZZX9hDkUyYKXpz4O5JYEtat/NwDf64o2Ex3k2ey1s/ByRGI0EjeCG0Fef2S7vz0k1u97B8hXMAGLxwLrJx6r9LKCD35kjS/FG35eWAGrBh4XSa/5cpZ+eYP3yYWeUG57oJgXf8gVC7jW4zTp/N8T6xe6cu65JglRy+BBw85AN2WXsY0LCgdNEcjB5cPCXYnZok9DGxwbGVB5OMN5fPi6HhHsOfc8m8XA5rYZj7wIxQ018U7d0iu+hCAb2rsJjwjYckVF9QxPVq8AIUeP4oDo7g+4KUihPlX51O1Cpe91nFfJA09JlSxsDgS7dnv5kW1ZkdaIh2EuJCOxF9kET1LrTeL6/I9tHsb+93YGlBI7XoupHzhzKco+hJcrRDcPr+/Cy2nL0pB8cX6fIs75VoWN4mVc2AeoJjfgBH/dhlXMvAkz6M4G4Oc4ZbLZj4USTIMr71eUZs5cPfVCfXZcWEpacCw0t0U779Kg4S6j9odDmeMBgJCxQZfyuG+2shCQjRRygtbbORbWju+UhF1x50LUJWUWRqutAacjKkjPyxDp1UpAREGptrhUPPXKn3EEgWkCTX8JVvGeqovJlxpmZUNWskyPgKKLqO+kEd7zX+uLEGUXaNBzEGDyDPhm6sd0HAUwMha1wz/j7TNfSnjFR1Y0SIXx+r2OoT0qFCLB2uaXChFFwRA5jDK2+qwT+TgqCSGWYeTG84Y7q8jCzwCEH/QgEJUdx4iBI3RR9baOmSWoKdgCrjdvcVz8D8sgG50d+WTlq9ZGjGE686uUllsO9xcoelO9mmqB+3JmRjIvIr3hTaVpl3OPBY5/K0="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_29" data-id="P1_29" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">29</span>:</b> Một học sinh $A$ khi $15$ tuổi được hưởng tài sản thừa kế $200\,000\,000$ VNĐ. Số tiền này được bảo quản trong ngân hàng $B$ với kì hạn thanh toán $1$ năm và học sinh $A$ chỉ nhận được số tiền này khi $18$ tuổi. Biết rằng khi $18$ tuổi, số tiền mà học sinh $A$ được nhận sẽ là $231\,525\,000$ VNĐ. Vậy lãi suất kì hạn một năm của ngân hàng $B$ là bao nhiêu?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$8 \%$/năm</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$7\%$/năm</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$6 \%$/năm</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$5\%$/năm</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="NVoCpgyllcZU3AqY4GlsV/494sH4y8D6gYNwsXNhca/18IHamZXXzEBzTQOzQFOB5h2l0fJaa0TgeIs8P0CYk84uoccbwNtkY3Y2k9/NlLIEf6snHJAws1dz8FWn+Pt4DK0uBk/LBYdTD2HtDceVpLmqKLNZcB+5xW8BXro6WX+Hb/K3TwnZI2Ee/FjOyNZ5SjPk/pcqnEF8nGR4q+1a2YXIk6qy0nb55e4p5OkFH1l2m/d+Nk474T5PxpaJRVQpE6Jf54ssKgYyGvUtFv3cv8zxya4nvK8Z03WPRDnaJmpOJIGOsFSNVfUHUCxTDUlqLEv8bolp8WzsivrC/pHqjCb66V818tLwCu0nV1xHyB96xiQwFnLty4XZl3rXWhP5D0KQ5JLA99SQB1/XFkYqyHY5al5vpg=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_30" data-id="P1_30" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">30</span>:</b> Ông An gửi vào ngân hàng $60$ triệu đồng theo hình thức lãi kép. Lãi suất ngân hàng là $8\%$/năm. Sau $5$ năm ông An tiếp tục gửi thêm $60$ triệu đồng nữa. Hỏi sau $10$ năm kể từ lần gửi đầu tiên ông An đến rút toàn bộ tiền gốc và tiền lãi được là bao nhiêu triệu đồng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$231{,}815$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$197{,}201$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$217{,}695$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$190{,}271$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="E2TKOkN+rqpYN+OUrVMtipXNqKeaCswe+ZRpC20HLVn30enjkkcbS6u2W4U+bIsLWEgeRelMgxbtcvn2JcpPuhoa3rPr7h6L4+qQ7NeZPe2Z7rQ/ADBMPy/0tLSQx83h+qsIKqI9x8gsf2rnYleiSLhVz4sGFPSn8tqT17EWRO/SVs5jkeewfHz7Wz/fIm7xcfEHX8uie0O/X0xNak2KvtEnxE6TGP6tEnTgNmYbZOYYcjJzaZMMNSSKwU6ujkd7+EMAiKNGY3JD/vCSr84Y6dbmjl8YG7OrB6UdS/igm+V6qKmojeU0I6+Ui5pbYK3iTwWeXfUE+f/FMrrBDBtmvQzHX1lOnIIu5TilTFzoMUmF74nNwJZhypGSPf8IQiUXtMo="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_31" data-id="P1_31" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">31</span>:</b> Anh Nam gửi $100$ triệu đồng vào ngân hàng theo thể thức lãi kép kì hạn là một quý với lãi suất $3\%$/quý. Sau đúng $6$ tháng anh Nam gửi thêm $100$ triệu đồng với kì hạn và lãi suất như trước đó. Hỏi sau $1$ năm số tiền anh Nam nhận được là bao nhiêu?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$218{,}64$ triệu đồng</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$208{,}25$ triệu đồng</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$210{,}45$ triệu đồng</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$209{,}25$ triệu đồng</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="DswV1Y1pmY9pgAxt3o59o6x5jGG+L3SjJaIbTs3EJ76CaOR5t1X//mcKNzYGuJVE2UmW337rbe3NBm4KewRkDx/owYw311M88TDI6m2gTPpBz08TpGZVKs0FNR/Hx/AMU0uTUF55BhwvZEtbpIfjwSMJbTdisEVlUO8EkYp1EN9tOH2qpOLDwaGi/TRohkAJhf/DLo4MD8+7AVbG9SR5lAufg/E7Rau/nblHQVbDm+V3mNjGdZ1vobF9zzyGDuEWwFoZpjOe6HVT/9w6MszQkcypqf9DR1x/npeBZuRXN4l2uEoGFL8U9Ez9ESgtkQUWdW83FvEbD/OKirEFbZ6liv6AR1MEteX8FUx6h3gYqPkCbrGozckVCay59qhTNrEpYAnMxqAV0tNXP1czbc+svfj4fkJPuPydWouuvzoQ9IAKXN7zahlyo1c="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_32" data-id="P1_32" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">32</span>:</b> Ông Tuấn gửi $100$ triệu đồng vào ngân hàng với hình thức lãi kép, kỳ hạn $1$ năm với lãi suất $8\%$. Sau $5$ năm ông rút toàn bộ tiền và dùng $1$ năm nữa để sửa nhà, số tiền còn lại ông tiếp tục gửi ngân hàng với lãi suất như lần trước. Số tiền lãi ông tuấn nhận được sau $10$ năm gửi gần nhất với giá trị nào dưới đây?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$46{,}933$ triệu đồng</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$24{,}480$ triệu đồng</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$81{,}413$ triệu đồng</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$107{,}946$ triệu đồng</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="/t6DBusXFbpgDf0lOGIIFB5pnHe4BdUkssW1HuFZWGGBeMZLAWVARb3wOA7GW2s3X4eutq9sbSGBb/weTV6vF2alqGj03y7RV99ys7LufChrju29bff14D1nvcjjWQU41bEenH30p3UQHT11KYO11GZ8eNcU5AWfCPRaGdvYS+rYdTf1HesL7emxzjzXEQYJaD0rcMYxY2n2emXZvz/2l8Km+Wb6rdi/dbgod8z58yyz1/51DKni3I7DiW3UaFK29+GCNf6zOr/M1nNytItzCMBa1UjuBG2msXQfqofjpQ5J/KKxzA9+ZH3n8E6cCgygZBiATX+EQAXq93N406ICwKNH41dGpDu5YmcBChRjPz6X3k76q57HkQd7h2HdSkBH+t+wAnTVcbnk9j4onoVTJgqWUmq4qwjUfSqe7/k2ZZ2CTg4u5cMDTB7lPnCCMEdwKaZ52jKoC45s5B9ERdw4c9eFzSu/wXXuazjZjk/R8sfqwxX58EmPPhs1bWRH4XA2emfslCuf4fIlwXeguDN4x0WTyKoWEs+oscRcYlKlb/sHqg2OwxXoZU5kEasPtSfvjNJyC2tLuPCrZC6js9U8Hp4jYHFzCOxWWjZPvwhJCzLtl9c7xy4MgXO8/1breDLTkJJ+FidD6NPIkReKdZ06SxVggN9iOB41uGMwD6AYveyZTMrof6cIH650hxdEsUP6OO2oV+Mv26358AjoCmXrg6953w=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_33" data-id="P1_33" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">33</span>:</b> Dân số thế giới được ước tính theo công thức $S=A\cdot \mathrm{e}^{\pi t}$, trong đó $A$ là dân số của năm lấy làm mốc, $S$ là dân số sau $n$ năm, $i$ là tỉ lệ tăng dân số hằng năm. Dân số Việt Nam năm $2019$ là $95{,}5$ triệu người, tỉ lệ tăng dân số hằng năm từ 2009 đến nay là $1{,}14\%$. Hỏi dân số Việt Nam năm $2009$ gần với số nào nhất trong các số&nbsp;sau?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$94{,}4$ triệu người</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$85{,}2$ triệu người</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$86{,}2$ triệu người</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$83{,}9$ triệu người</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="j5b11tgQJ7U7TM8oceQENkvD8qw1I9ObM4YfOIVCG3RLTV01D3z9kVzySOfYAD2bnmrWvMyxk2Yv1exkJGJcC9rVaZMpKbRDd7TwrtToHXmRrBmuDB/Pr/XdFTUG7UjWusgLLcl0GjQwMsDa3Wo7ORSL86uNVGbkbYPnkteeYGQAwYIRs19TfVDvdNQq64ZFjP1L8oD7Fy9hcZxw/d9aXOA293t+f090Wf8N1AqqF/VhaN8xSYbPv/1jkOUhB/Evulsp2ECfykfdQ5eOv3Aw6hFTMMtQa4wRZBlv7eljYXxLEPwTdCmmROJAcF3w10uDXaGPs6gYWgzFeBdhOYF51WqnOFj34S3sneuOUacxVp+ONrhvbdA7mbonZ3c0vzngKolHfIXgOBQTVFCBpSprYb+aQj7jL7Y3c9wOEDv0OGQRj2946nPEfB5pQoSKFLUF5JvMdIqtt/qgGAeS"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_34" data-id="P1_34" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">34</span>:</b> Để dự báo dân số của một quốc gia, người ta sử dụng công thức $S=A\mathrm{e}^{\pi t}$ trong đó $A$ là dân số của năm lấy làm mốc tính, $S$ là dân số sau $n$ năm, $r$ là tỉ lệ tăng dân số hàng năm. Năm $2017$, dân số Việt nam là $93\,671\,600$ người. Giả sử tỉ lệ tăng dân số hàng năm không đổi là $0{,}81\%$ dự báo dân số Việt nam năm $2035$ là bao nhiêu&nbsp;người?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$109\,256\,100$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$108\,374\,700$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$107\,500\,500$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$108\,311\,100$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="vQRz0uwDzdxZPQDmfvebnqre+liOgSHNjyXuBbjdtnX8o/iTdh0qTNu9oHDFx8TWDE3QFN7bycgOppYRuNCd5Z/yOms5Ljj10rK2OHkCZG6hK9JeFKMe5L87JWWCWSygNcoyjI9b8kvyweKa7UdKbpuqUAt35mKr361Fpe5OL786v5XxFXRE4uCsg+XtSChxyWXU+qJtWDVg4kTyA35WK1B5WOKmJDeJNI1Lnrb2Y/dU8UEL/oI+omeoz+3n07JhDVkLHIDyrBm7qmkjLeT7+X31wcr3/hFhMW8pSeI4XO+UC0adAGdu4Sm5UWk1hwqhWuJsfnn/rM3+iMjNgJOtFvm8IplP4caoXu3fN8mC2e8m9T8mih1U4VifbBOWwi13LyQoi4c="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_35" data-id="P1_35" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">35</span>:</b> Tại một xí nghiệp, công thức $P(t)=500\cdot \left(\dfrac{1}{2}\right)^{\frac{t}{3}}$ được dùng để tính giá trị còn lại (tính theo triệu đồng) của một chiếc máy sau thời gian $t$ (tính theo năm) kể từ khi đưa vào sử dụng. Sau một năm đưa vào sử dụng, giá trị còn lại của máy bằng bao nhiêu phần trăm so với ban đầu?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$84{,}3\%$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$57{,}1\%$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$39{,}3\%$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$79{,}4\%$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="bjGG4+EQ5RtZ6uPh4SPS3BqpGe7VJ+PGWGMV6sJHawf1Kt6AW2kNefqSrjNojIIibkL6lOh6Tp4Bn8WEBPlxZXB88AMAyYmPxsBhact8cbsDmAep1DSEyuYbujB8HB4TX9LpBQttHBEh6eaUjqS0TIxuoFBE9i1MGruDK1KH9ZeTUhNqjGliiCLLHy6De2FqmHClfEjXbGnJxqrDnl6lyr/sKUNBPHyWTn+auRHZbXNMbhT4dwNVt1r2I6coeHyDvc3ObICVG26otnBYuj6Q5lyF714KFYV28jobc3UYlBXNn0Ea6ayQQN7/IfwKGOasiWrhpxVMfpVtvdIzGL3x7yqzaiDYTuZfnw8HkCFvP3JE/0MFrIJzyXl9bOX9bVF2JUATSStCdlSCwk9koBhQUy/ev+XBkgI17p5DsRK3qcB6UfUaJwnKoPo5fjS6p9p+2Q6ZmZwX16IPzngBfN9AkEApJMlqU5fnYixAYQS3wrMZBnbJ1SAeX3umrfJCN9ERCHchodfIj0eWmdHuSuvzXkavYI3TsjEv5WqsRDfkep0p/OShIWeqQ83yLb29BVePoHQohsufdlOrV5EUHbPN5i3MjVmQvFuSXqnr67fxnuNBcljlNRNdAA=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_36" data-id="P1_36" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">36</span>:</b> Giả sử cường độ ánh sáng $l$ dưới mặt biển giảm dần theo độ sâu theo công thức $l=l_0\cdot a^d$, trong đó $l_0$ là cường độ ánh sáng tại mặt nước biển, $a$ là một hằng số dương, $d$ là độ sâu tính từ mặt nước biển (tính bằng mét). Biết rằng ở một vùng biển $X$, cường độ ánh sáng tại độ sâu $1$ m bằng $95\%$ cường độ ánh sáng tại mặt nước biển thì tại độ sâu $15$ m ở vùng biển đó, cường độ ánh sáng bằng bao nhiêu phần trăm so với cường độ ánh sáng tại mặt nước biển?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$45{,}9\%$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$38{,}1\%$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$59{,}7\%$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$46{,}3\%$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="CqpJ1LsAQiwBZAHMzTz8i6mXDX4dEfEOKTbU8QXjMunM2yJ7DFkjpX2JjevQRkpc0O6IjglwNxHr4aDWqCc5GTmSc8FNzcnLRSFmDCg6zRgiXlNZswha5LrYLIFz+l940P3rOKn/XxIyDb8YfZfBn9uU3ft6JnoXS2KDWDMUI4BGpgUjKSL8pV4/b+ebM/L8JdZwqwbrVNvuplro5ISekE2TZirPt9IsIRvyrgS2ttr7oujny41jtjko4Y/8VMEeYnmaeumx1qsbgnTV01hMaRgTa6iIW3pwko9l0R1Da+nzWD0X+ab6bASNyF1UyMkTNb1DwvMhYsuNwt8Pou37PNG+IkQE5a/UzBHfCDi7xvCmOL+UMWkRxCKEuQTU2PK+gXIRb2WR4hBxhLZgQjrL3d2W63+PCCo92N20UHyOKTLX9BEu3THYSsraUoNgkTwuJzIKtwVIqt16az9iBIhZ1x/4Df4EZWak6ZtC7oGdrTuMc3xeQ4NdoBLaMQXZOEmY9YbKyHBKAfR1wCp3BiPPgHjXxEubiEEwYs9XnaG6YWWY9nAtI6emihGaoShQ4EB2dcIUG/sd93/ZoMNcX0kP8RFtQAbcJF69q3Del6itxJNo7eqtJzty3C3AtUkpsu1d0xlTAjnGbddTXd7ED7yJnS/DIv63kzG+xBmDDA3xevwXLTuf14RVE9Jf2jP3N7fgNxuB0ckJiPczuQ=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_37" data-id="P1_37" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">37</span>:</b> Ông Chính gửi $200$ triệu đồng vào một ngân hàng với lãi suất $7\%$ năm. Biết rằng nếu không rút tiền ra khỏi ngân hàng thì cứ sau mỗi năm số tiền lãi sẽ được nhập vào gốc để tính lãi cho năm tiếp theo và từ năm thứ $2$ trở đi, mỗi năm ông gửi thêm vào tài khoản với số tiền $20$ triệu đồng. Hỏi sau $18$ năm số tiền ông Chính nhận được cả gốc lẫn lãi là bao nhiêu? Giả định trong suốt thời gian gửi lãi suất không thay đổi và ông Chính không rút tiền ra.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$1\,686\,898\,000$ VNĐ</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$743\,585\,000$ VNĐ</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$739\,163\,000$ VNĐ</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$1\,335\,967\,000$ VNĐ</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="7sL33LAoDb4AQryL8buOfeJ21vJXz1uKWswGQEGfkoWHIJSTGxfoeSMPeoII2UNZdhYQpJMfiTM0vDQLs2PHG7YUDJCOHoIYDMq+GmZHs1bKvTwKcFJVaXda3kXu2RTWg6LVdVH3xUhHAxiUC2ZF75xPSU8kVyrpbZ9z1s3dmF8HBj7GOjP1mIoD9Xg+mglD7yRn2Pxh5EVSAs1g9N4d00uamwwpmew8mtkRpZ6LEYHQk6pY4N7ok8L6LMOxakHgKpnb0VDhfYLa8wRP7e3PKfi2xSTaas5Cc8h7JtYAmT6bFlcoYqiLHmDHEOZIGxfExlqJCd1IcHOK4piWYkTi1Zogz3fcmNaak4t4wTioZAverl0iNhXH+Laf+yzANPskwScsyTtOGaYUmmlrevPUHW/T9NiK/9Hf+cHJDYWbdA/IY45uM72QfHY0w59NNupv9rKc3VzJ2R4X3LMU64VgQtJPZN2Xz+BwIOLmqxUGqbQoFWOuM4DO1l1FDrBFuHBf/JGKbWow6opGb5jTXptYepED/YTUJkKAvvHFfHuCJJH5Z1YqKqqQ+Gz2p4IzVh4q6gMXTuVrg3+hlCFqmLcPzUQdnSal69DOUJTFJcGCkkVGSzot4+FNHM1o79ZcpaYhAC8jgs0oy8GcZ+b8uSBhl7q8Iyu3Ot0iwFjmB2PgvcACwTTE5GOMSp4SoGTFN0wOczHuF/hhbMA0B2yVijB6Cf/CqsXuSTFtKAfmglfU5JhFiyT8NpLsYumsWsYXemVrmzaOLNxVih4drTRpWfm4TVnN3UP3EeZkwxUICb2/i6hoepPyNTQrv2SALcIHP2zgHQEQxMrVbCNADT2rR4s2DdoDefqzrvoXD+c8H4dsnIfTTkEcAfBNX7CrwgcWgvEvntyXwWto1EUo9uHkW4syK/uaej93YZaynotczKsKSWDa7WK0aeoP+6/wnAk3RZPnj7zynO21r7/SJaECjpyfHrJFaViVRoTwX4Vvr8OVnHvi8YOUsARTVpT01L/tYwITb6KAvCs3T5O8QPWt1q3PiXaAEVRpXbCL6XfgtA7gCBdB4DtXqf3Pd0xUDuRayr3fJ31j4wV67wdChuSNt6KSUFIq6uTEixKAy4gMHfb/X/uNqa9Wc42XKg4amzOgwRKyBPp5amuqStPiMedFU3H19uUVns6941uFAISPChKEZOSFAPIdSNhJOJIbXPpFgX5JGmfNanI="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_38" data-id="P1_38" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">38</span>:</b> Cho $a$, $b$ là các số thực thỏa mãn <div class="center"><div class="tp">$3\cdot2^a + 2^b=7\sqrt{2}$ và $5\cdot2^a - 2^b=9\sqrt{2}$.</div></div> Tính $S=2^{a+b}+2^{a-b}$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$6\sqrt{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$2$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$4$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$6$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="VbBwVkSRz1SnF1edkkqLI+bEbQWZbIijQZ2a/UAwoQirRFBVHltKm55044YfRuI1k9eLRdlkJR9tE3QkJ0Q/Ra/2URXR3p4B9y911wQUeJNiDnF8MGLdXOrT0fkh11PXOxR3qSdeCOIX488o7bRt+acfToCbOLqxNkCJpMa4TeqqCLjfH2te9hGbmgCNpTD6+Sq8OXDT9fAvym7OufT/1ZAIpNXru2YpfPx2km/6bm7Cr4I2y4QKkN3XVM0t0OobbCu/sSbaBb6NtMZiZZp4HOxeKPPMyYvzsOcwyW6C9/AsKyrCtCwlL0Nw4RGOCwgd/KqLpg3n6qEK0CBG4qcpy2SZIMTD/0KeNilidG2+BZ/5Phv4UUCGTX6+ugJZ9fvkcyT4us2qPStm1sXRg4/SkKDG7vcOFYK7IUrPtFSH1jBLh4r3mGpzEiD63uNfUrGnmaIxJ/xIkRulNQILygaNRZU2SGNXpHQf/yoMU6KRGp0hI+I8o7Lc0OZSnK8LHxc+VyGOFqGLguA9xhRJO9vrJ/40k1NnerE3njs1DRTandfpF9Z/igctfV82HRjNpaSnrT0YMe8dpxniuNLBCECyhxAKEbkq40UEOZ+2wbdTzFiRq6fJmJpbdYPZQnwPXdlfHGOAvPPD6K4+6nhxNnytwdnYey/b6212FcCNt6CUwg2AmaQysv8e+4NNTNRNNTzRtRqIpzaeYUZcJ/Il8A1UgxVe18nF6zg+fL516Ul2VpJtfGoW4SpsCq0laTeWcbtRKXGMrPjqP5hQ1hselxk="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_39" data-id="P1_39" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">39</span>:</b> Cho $\left(0{,}25\pi\right)^{\alpha}&gt;\left(0{,}25\pi\right)^{\beta}$. Kết luận nào sau đây đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\alpha\cdot \beta=1$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\alpha&gt;\beta$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\alpha+\beta=0$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\alpha&lt;\beta$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="zP27rr8+pX4Sl8Nmc++oM+obJEJlVbubw+Waum7tVU+6qJmxXeAV1aIRUWqcDeI/ohzQE6jptojr39/u4ZUvuI4446NWyL7NG87tV6sTRUdN1v/1TF00OJe1NanCVwD4K8F/ublxmdvhDVJAQBVQq4Wzk0+Sm1CyjdSrEsEhuyI9fIZNSopctLFEUX2NdX9QRvuwZWIoYu5bHjCZNWoco8VrjLEKvcUNy8Rpbr1iolYKVSWLsex/HfsImgCP0YfESqILSQ=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_40" data-id="P1_40" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">40</span>:</b> Tính giá trị biểu thức $A = \dfrac{6^{3+\sqrt{5}}}{2^{2+\sqrt{5}}\cdot 3^{1+\sqrt{5}}}$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$1$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$6^{-\sqrt{5}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$18$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$9$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="5afV1yMKLCREW77QQBXdlFZ8z0QJ33iOchGnRYVeopKQWXGoX9PPo3aGIkohX2MmTE6c1mLa5Anf/NBqwLZpcoMAaog6UmyuhN2ANGwINKHgm1EemYoPmaShZaa9bc2Iq0FYyLguEXkPT39qLqiEXhVuJJBJYmKjK2umQciC2CqF9lHeDuSCYGyohHnyrHsDtTZ3NLmVBErLcA1E/tzaYa1nwyD9cVgTyksTCUTA4edjfoQ0ouZy5rAUGshTOfe8uX76+BzgkyFuvILcf/9LWAg9vdhlB2azl6K7LA6B/bIw42DpV0dkzQ=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_41" data-id="P1_41" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">41</span>:</b> Giả sử $a$ là số thực dương. Biểu thức $\sqrt{a\sqrt[3]{a}}$ được viết dưới dạng $a^\alpha$. Khi đó giá trị $\alpha$ bằng bao nhiêu?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\alpha=\dfrac{2}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\alpha=\dfrac{11}{6}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\alpha=\dfrac{1}{6}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\alpha=\dfrac{5}{3}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="uakQuHUnkVQHT3qC7xSRvio1G8sKPoGtc/5lkHWZakQtw/kjXEmLM9HHEBU7frGYbcITxa/XreYIeg6UGg92vwcXrOXywwt2ib4uZ0ECA7za23LLz40Tpyj3sP6UxVZaTaOf9ORKcWnHEyYhCHhRr+ATyB/UILgNuFfKluyWxKMK/NyywVjqY7OsVV1jXSStopU="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P1_42" data-id="P1_42" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">42</span>:</b> Biết $2^x+2^{-x}=m$ với $m\geq 2$. Tính giá trị của biểu thức $M = 4^x+4^{-x}$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$M=m-2$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$M=m^2+2$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$M=m^2-2$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$M=m+2$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="eJGOLuSkUhS0R4wbe1d0PtZszilkTwqeEZKIV0nHWw9QHfmaC/RpEG4MpQLmGZ/MEPmhwhSNLKjXKMg1QSuDpxWy+FmopuM+S9mRR0a6/XHfBp6Dt2dM1yrzDsR7BZLSt1A72hpq2cNdEod7DOIWe45fyOUFrQqjg18/5TlolGrfy4GXgddJB2G+pecT"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div></div></section>
+<section class="part" data-part="2" data-off="42" data-cont="1"><h3 class="parttitle">PHẦN 2. Câu trắc nghiệm đúng sai</h3><div class="qlist"><div class="question" id="q_P2_43" data-id="P2_43" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">43</span>:</b> Cho $a$, $b$ là các số thực dương. Xác định tính đúng sai của các mệnh đề sau</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Sai"><div class="tfc"><b>a.</b> $a^m\cdot b^n = (ab)^{m+n}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> $\dfrac{a^m}{a^n}=a^{m-n}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Đúng"><div class="tfc"><b>c.</b> $(a^m)^n=a^{m\cdot n}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Sai"><div class="tfc"><b>d.</b> $a^m+a^n=a^{m+n}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="vQRc3iJuNSuPNogN1sBAyuD6Kbg19ImsaVv0ndwugs5dg1VXeBQI/bMe56JYtmBu0kjxf6DbEKbtxUakHxpM+co0uhVru1aQiAcpBL5CQmDcUykN3j+XflU30eXUSeZRQLdD7kW/OIeHcXR6JdyMu90xCcg44pp2PeZZo6w7a2nlrATY9cGuMWox8pvrbq0WbmSQmYXnLTX3D4clmJg5wIjzSmfXjMjEP5rXDZDRIQq6NutqyH4wUsucGPQYZXO79XSzpyGJ6OI/36+VklDvmOuCVF6+YtA1"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_44" data-id="P2_44" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">44</span>:</b> Với $x$ là số thực. Hãy xác định tính đúng sai của các mệnh đề sau.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Sai"><div class="tfc"><b>a.</b> Các số $1^{1{,}5}$; $\left(x^2+2\right)^{-1}$; $\left(\dfrac{1}{x^2+3}\right)^{-2}$ được viết theo thứ tự tăng&nbsp;dần</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> Nếu $\left(x^2+1{,}5\right)^a&gt;\left(x^2+2\right)^a$ thì $a&lt;0$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Đúng"><div class="tfc"><b>c.</b> $(x-1)^{-2 \sqrt{3}}&gt;(x-1)^{-3 \sqrt{2}} \Leftrightarrow x&gt;2$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Sai"><div class="tfc"><b>d.</b> $\left(x^2+2 x+4\right)^{m^2-3}&lt;\left(x^2+2 x+3\right)^{m^2-3} \Leftrightarrow 0&lt;m&lt;\sqrt{3}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="3+afek9zzHihQrvi47IDVlggL50rzqeM96cs0HF7metevbe1eauhXC9w/Ge9kHCp75jomDDvIoLcnf/41bPZDGB8P6vdTmYnX95t5cC6Ucck/7QS5ks+wlCVySLlR01ky0ZDpVpul2ERp7aXGjHOqq3tKwVG1iQFrTusMOhI+ZS3dWP9FQY07etc8kojmmWPQopUmaee1B8Kh2EeI5qINalK+B+QVqMVlkkh6v3crhMKaMS9JDTWfruhSmtF7kGC+S7wfGXyv3zKNxfJ8g80cufpOzC9EQgXC+LmED2TuUPGdF1EqC0m3iygAG6Lay9boj3l80IJdvfejlCjM4TfzbxUEPvpDomyLu+tLbxF/YwxtWXpt2+sdJuR/YlsnAnQWYR7zTvIFmnQUjsRdF0Yfo0StgYnJ/dehM5Eq6OX+XM/ewWBGyGiSCWh7v8ybNvDXpGrd29m3APEoDEXgwtecSpOfbYrAlpCXg9tKUMwNFHMF5ywa3dSRKgRRFcPNSX6k7GFWBAMXBAFAHFJjw4UscpiBDzDT5hcCrDEd7rR0ZtTLNbrfS8bB/u7LKzR5jiBk6a9nD97PHeGDmoZto0YHE5ut/Kko9qBEn3/dkOqrAvDaedh9+b0Lka6p9hXeHc5UqQ8L0LYZ+Y8szsLhLLhI1hZ0+Sd8atOi3CUIpPrgKxAk4g3wurQxUFeccbC7TPRBpvhN5KG0X+sPLgyJbjdwnVVANQp8F4G/5d5dpfzuwLO1Jjg9qPVuxhzq35dMrFJRu5jn9zfjIWHT3etjaX1PrIGiz49PGyPQN+oS1Cpp+RJ72/VByuq9RPHcd8Tz4Mfl/ipU450fEmNlnblW6OelfC1AMBHjrf9lXc9LnaBSNR9dAni5De2asBpKCwTTxngYzojwd1J3/bD+qrc90SgN0Y4P3Ka3BxpmvHiQJfRTZwRwnUN+Nia/2RZHHpqKG5Kt6Zk7DKtKHC/DXpz+IdFWIHoSTnTsSDfUG++y4N9coWec2zfdvPiAyavzxh/YGlAosfnxEOZAGdDz9i2Vt0Hgf/oZYYorZ1uipJzbWEi19VNie/JDF5toZzK2A/GPmJmKvry7UH2mll4fjw024F+Uen/xdj15Ysny/OR2T9KGr8GdvGvjXnG4j1Bk47fKIPcY9UTwGjXjQi3hT70tPetwY83D//l6zSmXwBorcZS6BFH6ysneisocM40wXtMvcoQrvaAIAQtF7aersje19ywY3R/HEvR2XpNfRMDLy+er8rsFvW+1fsU4zYixuU2MPKMZBY="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_45" data-id="P2_45" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">45</span>:</b> Cho biểu thức $Q=\left(\sqrt{x}-\sqrt[4]x+1\right)\left(\sqrt{x}+\sqrt[4]x+1\right)\left(x-\sqrt{x}+1\right)$ với $x \geq 0$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> Khi $x=2$ thì $Q=7$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> Phương trình $Q=0\Rightarrow x=1+\sqrt{2}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> Phương trình $Q=3$ có hai nghiệm dương phân biệt</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Khi $x=3$ thì $Q$ là một số nguyên tố</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="egoEZ6n6+N1hQwg9KL7b8lhR/4IazV1v2gQQtDWB9wIYJ/Zu+En23I2auzR9Dk0OvfEdtcvIFrXsHTr4iWXEvAoxn1M5d68f16DJS2ymk5KkGUgZP84NMVDjIJ6mWjI0iIR82/fxLncgtcyf0c187HzlaT0abb+BOFxnybcPrCpwjeys5xheZdIhZOuLfr9iFMD1suht6JEko1qx1wimI84cQjJkrXqM3PzGMQAExDchFxjbFeE0K05OPasvUzYdTDMZLrIMFhLN8tdwT3EP/Iq7r48P51TKj2buNeg20DoTIs9JDrn2Lf60wfdMYbcejnaFmlbWeNiu2yKq05fUGrWSoHaD6ucemHtCPzOA+DuWZSwkju3ACXfSVdiikkIEKlPhkkH5c64PWAyXYyZonxsdxwcKIqqqSnMezwrbbAEd20Hki3xG1RbgnPvHoGBrUYaB1QcnjNVMMbPfKOV9j+Qd3+J2NissCZwQ72V7L6LVAziAakI0Rysi87Sc8e3s55qE9vF57JuB2iQ959Yq9N42Ec+69/eXMpbyd8Mc8745A3y2s+wZ8tdFJ6YskJrnKE2T1UUit7kTia7XIbbLO1pUTwSPrpGfSjCSy9bed+uEvdvJuFvQCYBVbTYRBuL+4c7EUZz0El3gqZyJzr4bwyq+ydkaeGI+pyKjHWyDFBLPykTdVr07IzXnczopqkHZskjxQ3tca+bPR7C+54HfOfAcT4OQpEYopaMOH3mhDggbMRJKq9Q+FHuFKybtqTDluHH1J6BVGcSC0JJoeLzP7bFUUWUDR1yh2iEaTwgScrfc32jjNjL2rPuWC9OdPI3oKzli1kKAQF4e8Xnk0t0azZoDTm6d7AYSgpUS2LGb4AEnHIHoIzWH0Q5vP6alETJknwud/c+ItVc6K3TbWLWUWgWteGndCnTrp9H+hRi1Xfi3GlvDRdfe8VWJ3O0cfI3Dm/5SD+58gTXig3L3fm4aIZ6DpSJSX/TJDZu8Qm6DvlFz6c4k4vCcu63EgM5oOdapYzKy5pbWOdzqIMxMkpXFD5/JHe3icXhPl1skVcF3Tdw8AfhDHqHNKl2ZAQ3XC3grKhYTiEH8j2r79ofMA7E4Jmtt06hqA1pRitYCntvjr06fZ/1RwsvWhzA1rg9fsbWfU3QzKSs="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_46" data-id="P2_46" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">46</span>:</b> Cho các biểu thức $A=\dfrac{\sqrt{a}+\sqrt[4]{a b}}{\sqrt[4]a+\sqrt[4]b}-\dfrac{\sqrt{a}-\sqrt{b}}{\sqrt[4]a-\sqrt[4]b}$; $B=-\sqrt[4]b$; với $a &gt; 0$, $b &gt; 0$, $a \neq b$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> Sau khi rút gọn, thì $A$ chỉ chứa biến $b$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> Biểu thức $A&gt;0$ luôn đúng</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> $A=B+\sqrt{a}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> $\dfrac{A-1}{B}=1-\dfrac{1}{B}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="jeiZ2p5UGYa1guEbG7UZWnCIlkfSvcS485fcgSiZNHb2FlVxkCe+XWY30738D3ZFeSE1TMixH4PSyYWwiXGl13+Ey6COCENaSoEMGaTEq4thFdc1sV6SA9MXHpjM6Jk13XX7IhRS3YbXwwCRSaHzWwJR37nJjPqyF8U9eqaBSen5AEC6MVD7ewaut0Fundbfv6oVyLsP0ZHmWmdPC7wJQKaTqhZ37LIrP9srBVrreFwbXdECNxK2cKP9+2uvfU03+VFOcvdeDUxtcjAps2TGD4A+NTAKdWYmAIkczwop+KB1haig1LNZXJ+YpN/wTda1O6SSryqIwUo3K63faxWdqgFZaHxCVnfpI/47R4BFuSzWr69hILNMGSaWXvVsBEYneZgtoUr3gyLMgjsZ0SkoMxWZ+8VjQbQAVbeCUH5u9Du6/m+d9odT7IkXa2pFfDAUHakVY7fMYejkngEHn6nroWPuh73ydJ2BhNWCVi3QVENKhMyVSHQdi9M95nsxGoLvLyfGrHed6hGyPjDlrfXYQsLRXnJRYXN1mjoqwh1XVt4180GXZWs5WfVm9eF0m89+KFfyA/+nu3qPO54TDz+rJ6XptqLf7luHuMxSJv+Kr9JRGAdpYyNSyjDElF5PyY5qwbyAdWpl1sZyucLrwhR/ZQpbhNoDesAFVa89lM6awlm0G3Rx7p1f3C0OsrSpW6yAz/5Y0cL/DkEdRqJ8wJj1hvFhXY7v30SlPmktYz1Fvqu/i8Xvg7Ufowl6IUCHA6id0tw9ci+X5LlplZ+W7cQ3D47WkCGXTBBPeV5skqQX66ylhYQVZCTyVis37ZnBgynoDlFRIF+DzchGu17fzkEu7zN07KjrocGUuA6gwO/yg+IK2uY0KVz01mkjOXJL53pZQasXhOQN684F+3MoDRPv0qF/sqhDXKcfDcpNZwMWvAbnY1ReNIs6E1onBnljtABVQb4e7r9F0tsnVWAtMXyZCKvnrxD2rf7JnguPPFi146kfhyvgIZ/6Oyw72L3/ln5gtT5tkbjYAAxPDdOdDauYYbvFR57ws8TnPW13F8Vz4I9q07XPGzEuJzaQkb8odF48I1TrIegbthzGE5cTsHZeqw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_47" data-id="P2_47" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">47</span>:</b> Cho biểu thức $A=\left(\sqrt{2}-1\right)^{2 x}+\left(3+2 \sqrt{2}\right)^x$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> Cho $\left(\sqrt{2}+1\right)^x=3$ thì $A=\dfrac{82}{9}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> Cho $\left(\sqrt{2}+1\right)^x=1$ thì $A=2$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> Cho $\left(\sqrt{2}+1\right)^x=2$ thì $A=\dfrac{17}{9}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Sai"><div class="tfc"><b>d.</b> Cho $\left(\sqrt{2}+1\right)^x=m^2$ thì $A=\dfrac{1+m^6}{m^4}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="nuzqVqNU5ZMfGeH+OXekJlx2DY3jWDR9lzQkOUOHe7XiW73mg0blLvMXUqIEEIJ1En9PxhudSnUNZirE787aAFZQaC1sLmN2xokuSTiC8qWWpdhnftb6hENRA9jzi+IbkJ6PLy2N3pZrL8+jMtk6lMadoIBxQid1tyV8Amda0pWrJbY7Qwh1dsOufMpcCl7AUX8XzJonNIgDlQJVRbubfqIOL1MhmX14arEgdDDAV0zdP3uSX2bYxNCYJM2t9kKBAnmdnoMlY8yXNuiZE7uNtPpM7rSEoc34vsZjKAwpMM6HY0VfCPbJC+OmMyMM4w+OROBILIHUrcTzx5c0CGIVx9w9dS+CjsjQW6Bb6jzXgPQsG9yge5FCfl3ft3OW7yqcKVjIJtI5e6X6hcFYEBcpNCQUXvWktMeE9hSUMHUHjbg0pj5L08Sztj/fMI4P7LmEjmg1xCqze5JGIJhoHzC0lsWINizSxAxt38ZlCg7vQPZcLz5uGtpzw39vRgYCnluGdx86ovX4P83mxaWz8uhU5NHhXPyXmkg8MW3FCw0/fkouBmIVuQpV7lPAT9dl2Ezp4H3hP2cZSX9fNvtM2BMT0Ixe+iOzETnR1+4NZoRP876W9lzkx84hpiy24t6014/4sytlTpFExo3TYa4Fg72i5VEY00f92N+MSoAlNCsmydACYkeH5KVgCXyPwNACyfGREtvYurW13n8B7uEsHlXg17DJkkudU9Gz08XkxKB43R1nfywkmL0hhk8gAVrcdqFgr9AGaA8Q6P4RnWS2UjELZBbBTTJGRK7vId36RromyDl7bBfW74EDS6xzMy+geXwYyNgqkkGld1aolRn1CWS475v3+glinxRKwHuogDuXjt4/qm49higRHzXLNSMUOcCK8u/k1Xssswm9jjleqPTm+PbY0aQt6G/IbTM+bpEFFXadXbEncZyNArw67flRoF7BqcxZQm11TNqyHR/gewYb80bdq9yrrnYFikZqbCWIdoGguAyfQYYQe644BOikn9gyKZ0uhxBgE7Jd9nmkR1wirD8fxwNh+DYRVfzSlXxolGeXYEKzJPN9PCgbWuI6nw1V9/KFLFSyVLUOuyxkKVdFXgCf3TiMyUphjfaENzaaheZBuxXhwtjEj4iuNkcPklmJP9+MOy3BHt1yIFUJwFXtGZYdLkebVRd6uU+ZBQf9yz9KhefuXgKWD2jV2xNaecV5Cq4PN1M+ISSaz2IL/zOroHk8z1jOMPUUEiBSEC+/R7waaRJU9WpMUAnImlROyRMDXOcvVZ4gJe4P3m3efu8fVKURHErxyFRRJkMTVSSlaRknp9MQWlhXkk9LzSlFeA=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_48" data-id="P2_48" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">48</span>:</b> Cho biểu thức $9^{\frac{2}{5}}\cdot 27^{\frac{2}{5}}=A$ và $144^{\frac{3}{4}}:9^{\frac{3}{4}}=B$, khi đó</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> $9^{\frac{2}{5}}\cdot 27^{\frac{2}{5}}=(9\cdot27)^{\frac{2}{5}}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> $9^{\frac{2}{5}}\cdot 27^{\frac{2}{5}}=3^k$ thì $k=3$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> $144^{\frac{3}{4}}:9^{\frac{3}{4}}=2^k$ thì $k=3$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Phép toán $A-B$ thu được kết quả là một số tự nhiên</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="yfvlj364m8mjwSNc/tcrTMWPme45p2ueuDToF9M51LfjQfb4TkzAurDO22nnmOYPN5zVNmt39fG3dIMT6seQCTZOscsH5dvbewF6lwgiedRouX2kMrz/dYhEhqiPzdREr2nLFi5AIJvYsCsQANiDNxTtlvKwjVNxqp+T6X1o+6IeVCMPMP8HpS20LE8zA8YA3dVelvJa1cSGxOSdeaWVY6F2GiX2RooqNjfWOTICwxrE3YR40kL5LdOnawzYwnyx4uXl6KXrEiZJEMJie/Hg2iul60o0+2QeWsYsHI7F9bjfUaPdm1k22ICx+yBKJ4qPees99JSvURz7t3vRo+WIngl4zW6e8XeRlWBuW4kBViCF2W9vCuPDrJM0xjS1Ix7o+a5FOc5pKOdCNcz28+AVre5hX4zaJEl96q2ORvcRwptUpsvrUMZjmxszd2F5Yg+JjiK7iZw7OykWqcUDFnNF7LggOHyt4h0d/WWWzOvl2BCHJ0LMa1NaHmHYd5Cf7dbsXdxA3HsQ4DxeDR6QiUEXi8gdp0SLQxWJP4yPjvsyEfuge+RYZ+lnWlKU54mrAZhTgBqovYIiefyJzJ1fGviCRE3x3iTGNls+BL+LlUfk4lB3hZdJO8VrJ5QFMHHiyup+DjkjyTkmpiUZRAn1pIbMDEa+KNpneB/5lU1bXkfBmsVed0cHk1/WatEvxnB4L2Rp45Rdaspmj6B90d4fAW50lwfdTvmPM+bNix47YDIe9wHqp84hZ7bMoCx42J6itDpMKqKoQNJJ3DbPBn0pgej325RVGZdz4MYg/G/Vk4MMHznHN3mOjqZIpXDEoSObauWiT2kReKqGPGK5+T+EDP5fCaGKKQGv1HMkb5X5s8f9coK8gm1aj3SoEzkRSJU1Gl3XeMmF50wYtoRqVlrRXe9WJDhvIc0UI3/oTRdV3WMbcwem6/GUm+oAEXEsnBqpOE0L+GCAVfDN10FVkVhMIBBwYhG2q9j1pIkn/YWKI+VTlDrFQba61PwqjutB+L4QKUc="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P2_49" data-id="P2_49" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">49</span>:</b> Tại một xí nghiệp, công thức $P(t)=500\cdot\left(\dfrac{1}{2}\right)^{\tfrac{t}{3}}$ được dùng để tính giá trị còn lại (tính theo triệu đồng) của một chiếc máy sau thời gian $t$ (tính theo năm) kể từ khi đưa vào sử dụng.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> Giá trị còn lại của máy sau $3$ năm sử dụng là $250$ triệu đồng</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> Giá trị còn lại của máy sau $4$ năm $3$ tháng sử dụng gần bằng $180$ triệu đồng</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Đúng"><div class="tfc"><b>c.</b> Sau $2$ năm đưa vào sử dưng thì giá trị của chiếc máy giảm $185$ triệu đồng so với giá trị ban đầu</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Sau $1$ năm đưa vào sử dụng thì giá trị của chiếc máy giảm $20{,}6\%$ so với giá trị ban đầu của nó</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="fDNpmnNV4RujUFfxV1+Am8GpCeVC/VIaeK5j8rz9YG1qTY5Mn0qjtBL2NiNzbAZqujdohhu06zWl+FoJXd9F9qENJhGwwVBF/oRPkDLCN8iHeBzFSM7Jh2P4R0eyYjAYmFKBKGomGAOkoGDk49pQcxoIgPdIazn/wxhBR1imdNl/s5rliaUvt1oWtwiiLSfXsbb921wHqZJm+wbtQu79M4+pttIoEHrx6AcSoaOXYDS7R+oPIMBBAB9TuSG1tX1JSb+t6vTT5XVECJ4gJB38k3LMPDGW+Bslx+UbMT0b05KyOuEqGozXvto+8ufZWIozWS7ckGt9bPu/IMSk+n72t2KT4P2ulCPnbzwn5Wicu3L0NyLmG0sxVM2/7itC/cHipKGYHh5tyKjWfvKLmMPT5Jlb5yWyUqWYHoly4dL7xNoNFVvAyk5eZU98uoxsbGPJPIiWmZ1wNVxjr3Xp+UlrdTlNqxVbT6jDy37wmpYZQv/aEyHsL4J1Bn2ww8q1dC18hVgde2VvUnmLNbYXaqWUrwqsZLMJ1zKNMkL7yvCYUoiKKpBHSjdDMUnnHXYIGSEUfysNpV01GpUpaD5NMoz0tkvK3tVXhv3O6Oe9xFy1GReAq8RfQC91a5M5mloQIGoPZ8DrNunRNOnalQylW3Dr8zQJwXwwwc77ZDRusW3UBZipBCGCecd0evWaDC4Rho0r7+k+vTsi5JBGtnZYwbfr1FpGu80Ec40yefMKuWa2yhcn3QkaWK5UPbzV//oy5v1K+AGRIL1ucl3dzXb2iVyOYQlWSI+L4HpH5A9oO6YKPEp1fQlJJhlW0Rogop8Grog7sCYr6P1w6xervtb5IhfttYB76MWFBamdT8WbETWcUMXwY3pEP3EPtmJ2c5ZuiVtD2Q9y5p8iClts7Lp1H0/5YRhkmz1dfb9YK0o7gBFlUKDGQVBeRebIcxNHTOJbmOrrFEIzE2oljvsgbUq5X/Cz7/wGqefnQiUr+lOEbTaqFe5Md2OLG94+wtrT+bZvwUdKDC7YBnzxnfIjGGADAAiKYO28++ULZGem1tAQI0WaV8uByswG6KV/nXRN3PxZeE7kNYGu4KE/FNT4ofbtrFNti7HiKBEAfKqBVH9P3sWoqjUqckDmz724SW6oUnruLT1HknrtTlXCFycp6Gvj8o9Zf3VVftGsJk93ggXi+JMet65Z0DEzMyAz2tPvx4MTf4zlbG2gXaur0vSvdnD1stiXo/xVMpoDAjGcKcxpRe2HpJr8TmitD/nItdYn9kq2O86fUdjgjymXnYrsyP8NPAY4W4b397hXDCSDXWllHwsOVAaZvghxFFR2ckbtJ25OfjhWmp6yC7XN4nppbHi3UfTnWxVZrGmO9G15Kvmz0IfmAfveHOmMlI3jk7PVoWQetSCSClRd4qOSYsbwhebx+W35r3nYeiwdLl7XKpMtDMXWUFX5MHwcFy3TfnDojcGjM0wsiV+81tS/xPv4rCcyA1I3O+QF49VSyYSowmmfzeDKzcDJHWourkZblvlt8IvKv3BTXizoOGCK2eAwqukkrPNC3pJu+uqMAVbYowNrAa2tWj9L7JtkZ5F9AVJotJNtfBV3Usa4Oq5+4XNdXwoM4wiaTgd94lWNsGqfS4qzRJWz/XRZwTHifjO/flfGDrRgC3XCW1Whbl5Ukx3ma6oVwO1YeLYL49OMBZ0blrJfFlImISj9uEaqfFtsN8nqGC2+FLsz4RiM62MbYMCf3BcRGgnyVYGaJdYJ6v0gqnltxvnVbwsHBxinHkXmkyTOaF/RD8G7JUryOoy8muFdbfJoYtkh4/y5Hv4t6UziUhmTKmcJ/L6CQsbV+TqK58Af0Sdt1DJ/y+prNJh2vAoIszWnVpeqRALEppn016Waq89wcNl8uMNbmMfAlFovriWWCmmBHvg="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div></div></section>
+<section class="part" data-part="3" data-off="49" data-cont="1"><h3 class="parttitle">PHẦN 3. Câu trắc nghiệm trả lời ngắn</h3><div class="qlist"><div class="question" id="q_P3_50" data-id="P3_50" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">50</span>:</b> Cho $x$, $y$ là các số thực dương. Giả sử $\left(\sqrt[5]{x^3} \cdot y^{\tfrac{2}{5}}\right)^2=x^a \cdot y^b$ với $a$, $b$ là số hữu tỷ. Tính $a+b$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="b/a9dCkvS1Kr9Myt7mRSeTFHpn9kCImaFKvDqsiCccHH82QhwZz4aeMzkQcC7PW2JYBriYs/c4M7Ti5u23uGTwsYM3tCxPwfe6mEiHeMiAqibnUenE7vLDw6iSo2dSZTeldtWZqyuwEKzjVaQwStVTTVpFoqQM72F0RnQAmdf1G5G7ST0Vn8e42AGrWioq36bxrhNMJ/5K/DScuvNb3Wxkpny+XDnSFS/0cZViExHaYWEVZ0qKZ04Qc97dhnVpRkKKskWrB69TK8VKaxWoZouH+jx7qEq/gzpwDPmtt+JgnZAZ1Bfz0/neAmIyUoJiHdJqG5UMjWRVBfASmlqlI8aS3qoy+jflOf12BeUYqXPzpvZM59ez1kgzx9MkW5sinqifXymGDF03ggrOI="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_51" data-id="P3_51" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">51</span>:</b> Rút gọn biểu thức $E=\dfrac{3^{\sqrt{5}+2} \cdot 3^{1-\sqrt{5}}}{\left(3^{\sqrt{2}+2}\right)^{\sqrt{2}-2}}$ ta được kết quả là bao nhiêu?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="xCtMec1KPwvq+HfdfGthC/gfbNIuz2b7AKGA/6URulUA//ibv2h1s/rtQo8OmvXeJmOfVIALnYp1znI4ldTdynYozJQcM4OTwVwlpBnEr+6d9ATBRWw/hfQdsX3QjSTJ3wU1iHnqfPIAy2DdeBPz/ODsN90Gy/jjwmT+Pw7adjy5R04NQXg7KpKa4QkeXCgAQKvLidr1j0zJQ1JOIhQKN3T90y8Ciw7EvFioMtiskuzNRe6Tj4ZtbA//aPOjaqA="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_52" data-id="P3_52" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">52</span>:</b> Biết $10^{\alpha}=3$, $10^{\beta}=7$. Kết quả biểu thức $A=\dfrac{100^{\alpha} \cdot 0{,}001^\beta}{10^{-\alpha} \cdot 10^{2\beta}}$ có dạng $\dfrac{27}{16\,a0b}$, với $a$, $b$ là các số nguyên. Tính giá trị $S=a+b^2$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="oWKljMllpLiZFSNqXIfdOZJHTLAXbV3XLmTBk1nUzmQ9/AvQmQy0e9az7NbDvMi7oa9yDVfwLQ3haYeJ7+JUwtp+QCRmwKiBb2+CROxK9D1Om5sNFESPOasnUjH8QmmWDPR4nis2vNRysSaBrqhRVe1+E+esqr7qHV+l0wbKqmsNtkcBjUW6ZszardfgfXHPJ6aWxJjoMn0VfXKr6LRU/OPns5LMdFo+8inmU3BjzchPK9LhPm1Vbcd19jewcsd9z10s3Oyj/h+N40vdj9iluPpwIgLa8IBVuqj8vyQ1JpdcbezZ9zXjyeq7unJzqEcoQObaJ+Z8iUyXZunY9I1PPhZS6nFXuLBbPnl5AhbGTjr1NuoaknBMvXP86AACA3Yhe79IHOOjbLybGBlXneP0UtTvkgduZvopo6NBQ5s0AFJmdHWr372yyijXSpnT90fjqxjX20l7/4L2i8uLhHRfY24/KLvCm+ux/DyxqbAgenUtoWF7Q+3WR/cfuLRa2wV6LpDmmsrnYynMkNKtNolgmyDVaW4VySFuveHTQILkPeLgxaYq1O8s7W5tZ41ETxP1ko8LAj/WEAlfXm3Oma+9uWil+xgGfzx0D9ijmGeLskcimBmPwy/Ylm5jzcIzfNuIuDQlnKm16VsP11qBRGWXuTZcTALwxj9GNdwYG/TzHmQKTXVI6/6gz2K8yR+emzvqMGuZn3O4ozqTPlYM+9eOTNU9mxew4v+CGV8nTSSJWVQv/uI7nq+1n4awv8PV"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_53" data-id="P3_53" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">53</span>:</b> Biết biểu thức $P=\left(5+2\sqrt{6}\right)^{2024} \cdot\left(5-2\sqrt{6}\right)^{2025}=a-2\sqrt{c}$ với $a$; $c$ là số tự nhiên. Tính giá trị $a^{c-2}$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="e3dD97amisyTZ8uwWR1vQ7B7MNSOoBuU1npjpiY/TIgE8w+pcHcOnawYQhKqOTLTrEc/qMnrDYGrcgxPh54VRUOvf/kOoOERfLcXO3tnyvmY++oWfSDlzGVOuF4iUXtTsYoiBzsaVjdELI17JvSfj39zWnyjKtOFx8qlPgyMLIHzggm5MnABuyREWs3jnQJj8t83IWLQsXr8SD/4Aj75L/SKNRJXAgwYToZZv25hBz91f06yqp3ns2BeLhiQUZqYAf8udiddr3RuFnLYvHo7BSSVFuU7TsMEQoE3MaRvMifUF1RWC6DPfwG0TP5KO/+AMNhc50NyXDkPRRQ6ZyYkvD2oK0aVzBu5NICgUuLpFMjicoqOkn6eDCveV6MQCOWXV23xm9Nor9vNLUZSAw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_54" data-id="P3_54" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">54</span>:</b> Giả sử số tiền gốc là $A$, lãi suất là $r\%$/kì hạn gửi (có thể là tháng, quý hay năm) thì tổng số tiền nhận được cả gốc và lãi sau $n$ kì hạn gửi là $A(1+r)^n$. Bà Hạnh gửi $100$ triệu vào tài khoản định kỳ tính lãi kép với lãi suất là $8\%$/năm. Số tiền lãi bà Hạnh thu được sau $10$ năm có dạng $1a5{,}8b2$ triệu đồng, với $a$, $b$ là các số tự nhiên. Tính giá trị $T=a b+1$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="fsAhglomNfDubHAnycn7uIDLDLJcjWxOuJ5QLgz4nmBwSkAz3YyeDrHCVzlACGOFCwpnWSrDmt2uHW8htR5IUzYS5guRRoHPy2tktQHhEiLuk5nLt/umUrZlUpIOiuCtbJOF01OWoxTkv2FsxpAec/Feq9268OsCfbzuOIOo9IoroU5zkzY4D4Z3f50qff+Olo7kCp2G97epqIcptl2kymFWc9QsB4aULczsmkY6A6eC8igHNX/ZW7DoBnSBxoJHthVUBmnqTLScC48NHfCxi5il4NsmuVF1IYA0c8Xj2v34s2qhjyzijepmT1Ru0dCA5lVbQ7PVw4BJumxEDTOYiM1tumSIdanKWM9lvvGrQ6FdTWMj9+BVTsBC31JDdDBM95oudFUmknYkB3w5oH7iKrlSmSWgsMSDAwx9noNtBbapqERIjSoANCIohN4xbg+87qbFmJJ+sawQswrAtMjIaXganvxZuu7iqhHgGT4fyUaHCsfm7nn1zSgNIi7SBPCwbRyAB78RBImN46nuTsCh"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_55" data-id="P3_55" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">55</span>:</b> Số lượng của loại vi khuẩn A trong một phòng thí nghiệm được tính theo công thức $s(t)=s(0) \cdot 2^t$, trong đó $s(0)$ là số lượng vi khuẩn A lúc ban đầu, $s(t)$ là số lượng vi khuẩn A có sau $t$ phút. Biết sau $3$ phút thì số lượng vi khuẩn A là $625$ con. Hỏi sau bao nhiêu phút, kể từ lúc ban đầu, số lượng vi khuẩn A là $10$ triệu con?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="y5jgunFLnrwKVURGM5ARFvMLoeD4xG/uIHxD3RUfmlQd/Sf4Ti65uAumCGHDj6Q6/rEW/cIafX+Z3zfbwv52hpywDQo94Ds5kGwUDRzA/5WpT1SnrepknGAqjo+9TlCyTMexJwFUAsJv6E7mOozienWRcE9O1SvP9PRhFXC37LRQXvm2OJkOuwi2ZtOPou23skImrcc5GTmGJp3xm4FYgdBahBPhAAT8hpJtjjmr+e02IAhK90hmhlfSzCWzM3xrG9qiwJXoMO8GvKFAlhGdHRojNjjeMc4HTEIwcUTB/5Lk/h4frRoNsS9Xg9gU5XS1uI+neBeoCH/ABagVfZE66Yp1P9FqusTG9oaCD0+VevvNmHpJTXWq3KRkyOyIFg7Q/9vRVsSDik7ClrdCIreoaq2MKuB+Rldt9oWH"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_56" data-id="P3_56" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">56</span>:</b> Tính giá trị của biểu thức $T=\dfrac{\left(2 \sqrt{2}-3\right)^{2\,024}\left(2 \sqrt{2}+3\right)^{2\,025}}{\left(2 \sqrt{2}-3\right)^{-1}}$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="bpmNW5ijAWtYYlNCPlvYLNhsiAxGncsCkZolIdSM+n6AIyXZZFjsmKp5BkkWX+S5p2QgkXuOlnmUgkNpXGeD+TcZCpShicPz5NBuAwJ5j0zRHz9E8h4KhQyUmZdU6RwSTsTlCSlffX9KxTQwe/1dUcqFkO9dnmx44efwKDH/2a5vN0wgVWeRa0SF05nhNqaM1awqtW9omkHDBt+2poOhYlE/NqAaixYDs49rc/E5ich6UGqlL2a8VCtzxWBVNCP4Ujte98aVbNDeaOhzkOcrpDckER4gjWSAJ59RnUToY/ukZZe/6Ow/kkPYKqmHrlDYNp1v9QilgMgNao1p10UYhqUy7UdgD/0/N63r+A4LOyjhjv74GytD8etYISV+W8kj4/TTcE06FNN62s9SP7OCRrirIBsf88bixqNjOCfoxMzbJTkXZJrlv8RkcwF7BpHXYry3EAx2rg5UobV680x8X9AoQ3bC7foZLPdc7K8="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_57" data-id="P3_57" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">57</span>:</b> Biết rằng $3^x=5$, giá trị của biểu thức $P=81^x+\sqrt[4]{3^x} \cdot \sqrt[4]{27^x}$ bằng bao nhiêu?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="+mo0H6WSCEBU3crxFsyZBm3/fzeJ5c9vvdr7vUwJhDhPU6Jus6nm/+bOYvh85q2HvL/7O8+0PLGxK589nCK7s6IFyKmptO6gOTEgv3AUym5pabZim1sMXbIjAULlbA+ywb6nBX6dlcBGLDP7x7PdGICqPlTkipjLmzvtXDb8kuUOy/r9kthnOpniGhXfjSKZGEZbKcfpLirmixN31l0cCkn3KbAHjyiybWOTYr6cySQqej8hF8SNRoYkfqDHX8W/Cvr6bx5VKBVvBScJr99LsC/PABiXNL4oQRPE"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_58" data-id="P3_58" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">58</span>:</b> Biết $2^\alpha+2^{-\alpha}=5$. Giá trị của biểu thức $P=4^\alpha+4^{-\alpha}$ bằng bao nhiêu?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="VQXWcLnXIeUNIor5Il0UsHbmV/YB/8PdblINT6ePkCxK9CZ9LYnd7xLoV+jgIMRU6K+ZYsBW//vQtieEXNA4ExIeroZ0uY3eyreRI1jl6h1jIxLNN4dvdOF+s4lK63+rGgBvXvWcPnJ0NnyG1pwo6uMFRioIAagH8kDSXn7KmGsPKJ57mMLv5SoV5OWZ7n60C1cbdLpTRRjLzBA3RM54B6+m8ROyC/7fh5Jm8cqNN8DDu7yYFqwyP4RSWOLCtpr8qe9Goe+mJNZoB9+b8wKmZYa8hx25oyHf5wB/id4GqK3Evdpgwr3yPWbYtG0mCPMtFQTwPOVX4HkPW7i53XgMiQVUywyOKJyQcN/OIJDoPGxELS3NEnvx3pVWruRahrtEOaMdMiAKWxn8C156C3XsVje4cOuhwq/ftiY9pwbqM79mIG+ciK96sbB2+CI="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_59" data-id="P3_59" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">59</span>:</b> Biết $4^x+25^y=10$. Giá trị của biểu thức $T=\dfrac{x+y}{x y}$ bằng bao nhiêu?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="1oL1yjcJx6SPvzQPlvBf3fspQirO+kZplpZ+b9YXmdqNBrSUocw/qx5TuHCIBY5DdZJvpu7EAp3z2a724DnAQaSIeavB7bYeQFSriPY9e7J1wrKQBVoy6bNo3L0aTT05CZTWEuLZe6cvpb0H38BmdiGAtuszYMVveIkFspcqrD4+hhDTXGtIT2vqjRq0hcn9N2z8DIuwj5o/xGPu7lOP6JtQzY8cdsb0H11RvJ4VVbJ5t/2AAdnNiRd8IvwqbCXgo4q4hS7SkUz74OUnfEKpHVkZ8yPJiwx3EiPBYCeyLb3kOSvncUDhrLsHnpvgJf5kwBbVulpzNeE9h9mtVUbfrAJNkusZcsuN2EKSkkbFR/1JAPC4hBrsyVGLnX9jkVmUZw93IM6XI6PinOxRk7PMlxBy9EXH7PClj34R3SnCckSYSdolhnCfcvCq1jhybloX+NPVxP7xAr6/dvQcRAA4Koit5XWBTKsrSiMeCWDFZhKFyi1pHi6tUStNGKk4XVvYZAiur1xMmM6V7w4nFu4PPdjj2sS6BQa0kY2iLu3HybEALrM="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_60" data-id="P3_60" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">60</span>:</b> Biết $9^{\alpha}=\dfrac{1}{2}$. Tính $B=\left(3^{\alpha}+3^{-\alpha}\right)^2-\left(81^{\alpha}-81^{-\alpha}\right)$ (kết quả làm tròn đến hàng phần trăm).</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="1XeaD/2y8QFhZpO0LrndgP2V+sbV5ZsT5WR1wNvbzdJlYhG+EniWfD1rGUjcQ3GQR76p+tVR9nwyOSkVePlOJlcSazc/zseNfnqcBqVnrmarLgWcu0xGvNCOac6/EjLsqHPU9dIkeb8vfE4jUPvR2A2SSD6S8pAUYuoljX5+NiOitDhStMUE6G15E4yB6LI/69zMv+pwsxk9RnSyL1vUnrMXya+JZidMFMFlKE7uTplmH2fhjNL6QOKoMbeCWnBOT+xQ0260ISV64toi/WHjwnrqf+C36WmS4CNLtryeTVdKxH6y/p3KtXJKH3lPHDieC82i1v6Q1hLhb9CH0MYJCm4sQf76k22wGxAKwVR5uO6FeJtrysSXF8ZemmNR2OePNx6AHbEoaTLWjxzObeDlSnkqD54qILVjFMH6HMQx0Q3b16Ahk+8gn+K5lDhSourSGCaqk6SKok93EzQeap/pUTv8KBBSt6eEP/YAm2dx2tGsY40sTQlWCatgwg6fZNRgXtGlvgzN8cFgWZ+PgRabOiAcMmgld5A9rLU80mYORH3zehTlJ3iZvF4dPYhAFFO9LNymmvE2fUXwzO/aX9Gju6OTtCAhy7vECsZmTFVvN3RP8p+Hfo0y9mfemVSM/FTMXtNjqmAwnQcr91+zbtLq8zVQ8UcOHPB5B1dl0iXU48QQra0KCNdL4uZ4JyOYc4Mhyx1mKy1vd35N7isNUquVpm1iNXAvKrfjh2NnZ19tRu1KVElMm438TYXpOOGfSRQhMGLWJ+3Oqav4Dpntwkxtg9Osy2jlA1yO6xzNWJz3RetaeY/kc/tj2m430BuYnvw="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_61" data-id="P3_61" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">61</span>:</b> Công ty FTK về mua bán xe ô tô đã qua sử dụng, sau khi khảo sát thị trường $6$ tháng đã đưa ra công thức chung về giá trị còn lại của ô tô $4$ chỗ kể từ khi đưa vào sử đựng (các loại xe $4$ chỗ không sử dụng mục đích kinh doanh) được tính $$P(t)=A \cdot\left(\dfrac{3}{4}\right)^{\tfrac{t}{4}}.$$ Trong đó $A$ là giá tiền ban đầu mua xe, $t$ là số năm kể từ khi đưa vào sử dụng. Giá trị còn lại của xe ô tô sau $30$ tháng đưa vào sử dụng có dạng $768\,601\,abc$, với $a$; $b$; $c$ là các số nguyên, tính giá trị $S=a+b+c$? Biết giá trị mua xe ban đầu là $920$ triệu.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="oqTdB+9NRhRKupYmLEqkrqpvuLjx4D+rRPxZU/NVohZyV3mUUAsfYFITWH1icDSFYlH+LZCqQukW//lXlJ7p5ENFkE9OORxIOiZL25i5pb+boNy87bfOMwjOKBC/QPXgj2jS3Yb4184WyV36Jt4dKR1k5JwCaJwFYqwv3QTl1ISIeYlRsWkEZ57PzpV9AsIJzDkUSQ0L7XOnpoLPCHN7zwOAs6n2HyAEGekn4/ht/6FI7VAt/XvNESCoa89ohm1V3Qx1YXsJ4eEBMXmGRTXHdtjindOrNFW8qo4+W+uSY26I1SjCvDV/5/+zmHx5lEJ1Y0FaRNR9SYZ7lxmKee4BZEqX58hKhrRwcUNhr9czNW5QkzN3ya4uvWf/CVbwmwqAWNw0azHONDMgJtQ1YoK6qF8lmIhscwt2/DNMlZGIWHZVo7k="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_62" data-id="P3_62" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">62</span>:</b> Rút gọn biểu thức $P=\dfrac{\sqrt{a}+\sqrt[4]{a b}}{\sqrt[4]a+\sqrt[4]b}-\dfrac{\sqrt{a}-\sqrt{b}}{\sqrt[4]a-\sqrt[4]b}$&thinsp; $(a &gt; 0, b &gt; 0)$ ta thu được kết quả có dạng $-m \sqrt[n]b$ với $m; n$ là số tự nhiên. Tính giá trị $m+2n$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="EGCTOQYgIwRn9adPaqd1chIYRJSVVF+AKBqVqGtrItfggpgPR7x04az1ZCGVu012JHOnaD2zDWjB7sER6/nbXZEJXjvkZ/JZh268mHgUeGfim3zZCJKivT7hnpOSNOa4C7Q4W4rOXXrJH7jNGhwK0hAVapxdluruKfI12HWOw4Bj0AKURrMNUDCgPxwx0GOHRDFIbfu9eXZzI0Z21LH0VsjL3NOxIGMLeg87Oc2JnvA0n0B7ugHrYx+fQaKkQ4eCZ0IPtAd/VoC8ZWOHYwkYXpFHIm5c+8Ne9E2ZvmEGOzOm3/EXb1yO5Eu5gEg/HRC4VckIFJLMQ54/q9aa6VuP71mQNuGbQ5hO4ibs3WKzh/7vsF83tJscbzg/Nez7NY6DReyJL3DibE4KseK5DxnShmPp0wQVy2Kuec2aymfB6zn7a5KCH36yX1u7e4z8pnSMduBkH84fVemJbJ/oxlAaapO8+zHMtWxyInV8WYcOTGv7xg0mBQyJV6RSqeO+wi/1C0oDRqTR4zWXiVvF5wWvg46w4v3GaGRDoXpy5DzS8NgfUmOMtfpzzH5T1veTKkecQhNgi6w/SlyAP1+PjZiKGj6iBRBb8vYhaY4hZTEBAXtdByjMq+WIC/J6YR+CFcinoisBKV7J4vtcJvMFhg8yILe8HC9RRJDGmeACSgEhuJ4gqw8vLvECKOXlMRJBBxx0rF7C4fhfWKhrh4VcIVfANi3L6XLJJ4BOqibYwXVBFUt9jKL1bLNJdLm/W4EW1JMPzrh+FBuJTOzvLSJxmMuB2Q5a+zhQ7XcaSGtagLqknpX3xuuK8cmJD/oDSsJW/qeAo4RZQvzXTaZNfqYXPQkbyqGIC3VFRmzPuiNP"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_63" data-id="P3_63" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">63</span>:</b> Rút gọn biểu thức sau $Q=\dfrac{a^{\sqrt{3}+1} \cdot a^{2-\sqrt{3}}}{\left(a^{\sqrt{2}-2}\right)^{\sqrt{2}+2}}$ với điều kiện $a &gt; 0$ ta thu được kết quả có dạng $a^m$ với $m$ là số tự nhiên. Tính giá trị $m$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="n0nWm+ApgcgJgSYmB/Iq01VepFPKnOge9qNYFoeGVq+JN5TtNk1EHVUrCVxBoP4xPTXyrH+0LMe4e9l8SmX0a6WXNOJqOieaWpDnJhK2OkmSigMLmb0uLulOLFApI/krn4JJ8sapyoB6KeBhde6Hoenr1mAUxOOUnpuPrA6PQlCmrLCmFlIaOe9HLVTPDVab/P/elhea9IL9KjW3/J2alc/mj33CAtP7xCuYCXm2WdMMgaBOfhuad/7qA1AyyglEjsGpSE7afqNWAybXKjOb5Z4bipGNBFgondz3bVTaUIQOTbF77xuLoqnNACG/uYpZufjUsSvFbG80lTw8yNvmxUcEha1MF+60RD6gcPGMrSBqenLN9AWy8wZcaOcjEBRmw9IWJEpYSWl7"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_64" data-id="P3_64" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">64</span>:</b> Số lượng vi khuẩn $V$ trong phòng thí nghiệm tính theo công thức $s(t)=s_0\cdot 2^t$ trong đó $s_0$ là số lượng vi khuẩn $V$ lúc đầu, $s(t)$ là số lượng vi khuẩn có trong $t$ phút. Biết sau $3$ phút thì số lượng vi khuẩn $A$ là $625$ nghìn con. Sau $9$ phút thì số lượng vi khuẩn $V$ có dạng $a \cdot 10^b$ con, với $a$; $b$ là các số tự nhiên, tính giá trị $S=a+b$?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="iPd0rj/kiOM2pgZQw5ec0wXXa8F1HxpZv/bmbLpt/Leax1Zr87bPPzJUGNo/ZtPgxo90SJu/X5i9CxiljrBZkwpO0mjCuzkwx7bRXrFB2MvXgtiW/dyNJTiX6L808UlqCc/u+TF2FYNTDcUU616aFP9VfiMzfZiXLlNhCbVVuBHdkKQoo03Y0V9K0pehIyQY+cWbqzUqTbKkjxWIK+wsFxhhnkbIONXPiKKoxkOmQp3QTAW9cpmOmFr211Kb4XZnhtM/TCx17nSUpDmaoQAi9A70/hbPGX8OyoQDdNpPRuJd0yPAKYvKFJ1fYxYqB8BeBFYJC07C9vxtZ1APtTUMGmJ0YZCzArlz6XPoA4IpvBa8HZXFfaV+NAliFIuwewPshhmIsD8RKNrQp3Ziutia5VJe3ej3xHX54JY6Dr2VmCVOLS/weN8/JmwCuqIhekE+QQi0/dV3V7/qQZbyPu7A"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_65" data-id="P3_65" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">65</span>:</b> Một khu rừng có trữ lượng gỗ là $4\cdot 10^5$&thinsp;m$^3$. Biết tốc độ sinh trưởng của các cây lấy gỗ trong khu rừng này là $4 \%$ mỗi năm. Sau $5$ năm không khai thác, khu rừng sẽ có số mét khối gỗ là $4ab\,c61{,}161$&thinsp;m$^3$ với $a$, $b$, $c$ là số tự nhiên. Tính giá trị $a-b+c$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="QEuudydqrWXtcdxkY3iUe/4L5P4gxsDi1ZEoPv+lmW2kolJlN/0DgkyoMQtj0cAulHwZzR/SCjwkvZSHVN0JesTgqBtIY7CbpU3/nH8ALBsKbYsALnZneD0PmoV5Fn1plm3qDdbggeZvtQJ+Yt6QvvAdmNJDvbhP1Gmvb5wKGe9sGcMK70zF7qcDZjmuJpPM2TbxnuMw2g96E9ma1i4e/xg3Am0OWb3UoJkMre3+8/YXdgTkDgH5WxhHV/83JfxCUrE25wQECR3PStHJ6HkjB+RdOyLb50dxoIWySNSpBKlqv9QBQURAti9oY0DHHrKzhiZQ+BILDjOqVMzwovlOZ80p3qqoHbeOb/ZUNbMCEEUk7cI0BPSnOQ4HwTOH0q2L3SDli+ChpyvMQ5qULaLzx4rqNOgX6uV0V1mxaR/PyMxBPvyG4yiH9Yvo7y8gY3uLgIW6OpQQUaL29p708S6hMCKOS9yuMnTWjakr5RHSoFwCBojgca2DDnJA2hUEZ2ZqCsQ/o0MHZYMJ8SYjrZmHXWvWTqosY3EGCOpXkpaUDH83HqM8qv4aUKwrleA0f7V8Ef5GMJXvTatVZPey5+1No9tbISYcFbDAhx37mVB9aMXHDD/Tp08iFlOTt7KqyoNE4X0kmzxOZoD48rUrXt/KsEQQrfG8Yf4H5js2JODOA11wFN8Fjk6VG+Nuf1gWmR5MJyW74XFPHp9la4sKVUiVmf+jp4B6ekdw9gyUUUGEzzW251BBhPdiGFfSGI5dgQIHt1/o0Vf0Kxmaa1vCCA7Y/Kybftal6ZGtQJxUTGgg/ZkEPYylaHaljlicLx78TE/usNCR9Kut"><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div>
+<div class="question" id="q_P3_66" data-id="P3_66" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">66</span>:</b> Cho $f(x)=\mathrm{e}^{\sqrt{\sqrt{1+\tfrac{1}{x^2}+\tfrac{1}{(x+1)^2}}}}$. Biết rằng $f(1) \cdot f(2) \cdot f(3) \cdots f(2\,025)=\mathrm{e}^{\tfrac{m}{n}}$ với $m$, $n$ là các số tự nhiên và $\dfrac{m}{n}$ là phân số tối giản. Tính $m-n^2$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box" data-sol="DN/Uxi4jZpzNcdjY1kcVS2OUAOSm4nqM7DvVMgy4OFIyDbh1wYiv1p0QhKj6OijiiDVEglhkdaq37TEhLlF9oh3w2Db7ML/rRSY709LHXDjwhCG9Q7xcot2vxNd+jjGTf4JoqrsBPEDqr57p7WZQngsOxM+uJchew5zojBSxxtOwfo9TM+U6kSIIwVdF2uPBqrNETkZ9PtNAbaUjGf/UMJyztn2XhbHGCWNZJxJgjNN9cYsMrgXI/19AUSvnn24spQyTTNrX2zZCMsHLvXo12v3Yd7ssWAM5O7yh0AUhJzK2hs4yrpiKEAc+W9xOUYf+GNUhhJCRYDyMswSyZ44ZHI6e2wC8KEpj+wdP1L7s+NPA+k/yBU6cxfZa+VWkYqMMreI6Ut6IrkSuXtOV4d+5uHiksG8giUC1CjaGZMnwXsn5LL6UidK9adYzru0xCMXlygk+H8709WCaneuCARqvQvgFVPtUvwflT+DsvEylhHyD0nflNj5RxkpAVNBB7pYBxNu2NkIVKXvW/vOOxPy0mtA0MAFUuLxOTT2lz4BW+XtmdoMb3glW/eXak/70G6dwN50/+IL9mUF7P1oOiymRPYVRWlDOmMF1vOBYLHzVHgJoIXPbfzcr6mipRWXO7MoDX6Ma8U6Z1wOMAFn1o2BQvJU52pO2TGjsElLeQizMOqAtAyGtyrHmUPooR5HL99bscz+4DeRbpp227W3H19YyBuiexCLHRgIBcnnJAWu9Drnk/YVRH6KaXrphgi6SSikEbLzGMsVZnwFil56D3XKhZVqYuTpYaM2mx2tkuS1Ya+iXczFTv/YwSsf5XNOP5XOaG99lS5ypn9z43uziFgPWCWnR7PAkNRaugZ2fiicuDDtGKeV42GZpLNuE2HLdtCC0ItqQm7Duip6aYwCnibUDxplacG810p/Jv0NkWPDzaqYTDCD4g2D47JJaYIwzGuiocC/4tr6kzbHCXN7V5v1iMYgGF3GUSx4ZgUFeXDmCDoN5qSkGFaO8RYUmmKp82+rNYiaEu6K/ZmpJASo3fvlFzSryOoaVoFuIDHSpny+2LxxY1CtdTkKa4gMsmE0Bt9Tm+H3e7QfVwoxpIG5OmnCaCOHNH2EFuvLqFVdR3CRtUrDPI7lvBFLebU7hE3wJIPKQs8BVytRdjmwmmya7rbQnJh7oD12cf+MoiWnarP9VPNZEuBR3RIvNMCG5QFwMnCD8U3kUAwiK8D1NPWOamhFtlU2R+SuEKIVuqOomradezXZ7WflgWVrbguiyAY6m9tR2/cIpZ2oBzlJvBtHbN5D1KeWuYIYfEUsuhWIgZslmojd7UO9E84wIA6fqzq6tpHY1Xw=="><div class="sol-locked">🔒 Lời giải đã khóa bằng mật khẩu.</div></div></div></div></section>
+        <div id="moreWrap" hidden><button type="button" id="moreBtn"></button></div>
+ 
+    </main>
+ 
+    <!-- THANH ĐIỀU HƯỚNG Ở CUỐI TRANG: lên đầu, nhảy đến câu, mục lục, footer -->
+    <nav class="navbar" aria-label="Điều hướng">
+        <div class="navin">
+            <button type="button" class="nbtn" id="navTop" title="Lên đầu trang">⬆ Đầu trang</button>
+            <div class="jump">
+                <label for="navNum">Câu</label>
+                <input type="number" id="navNum" min="1" inputmode="numeric" placeholder="số">
+                <span id="navTotal"></span>
+                <button type="button" class="nbtn" id="navGo">Đi</button>
+            </div>
+            <button type="button" class="nbtn" id="navToc" title="Mục lục câu hỏi">☰ Mục lục</button>
+            <span class="nav-credit">Liên hệ Trần Lê Nam - 0947306694</span>
+        </div>
+    </nav>
+ 
+    <div class="modal" id="tocModal" role="dialog" aria-modal="true">
+        <div class="mbox">
+            <h2>Mục lục câu hỏi</h2>
+            <div class="tocleg">
+                <span class="t-correct">Đúng</span><span class="t-wrong">Sai</span><span class="t-partial">Một phần</span><span class="t-none">Chưa làm</span>
+            </div>
+            <div class="tocgrid" id="tocGrid"></div>
+            <div class="mbtns"><button type="button" class="sbtn" id="tocClose" style="background:#6c757d;">Đóng</button></div>
+        </div>
+    </div>
+ 
+    <div class="modal" id="summary" role="dialog" aria-modal="true">
+        <div class="mbox">
+            <h2>Kết quả luyện tập</h2>
+            <div id="sumBody"></div>
+            <div id="sumMsg"></div>
+            <div class="mbtns">
+                <button type="button" class="sbtn" id="sumRetry">Làm lại câu chưa đúng</button>
+                <button type="button" class="sbtn warn" id="sumRestart">Làm lại từ đầu</button>
+                <button type="button" class="sbtn" id="sumClose" style="background:#6c757d;">Đóng</button>
+            </div>
+        </div>
+    </div>
+ 
+    <script>
+        const MEDIA_SCOPE = '.question.shown';
+        // =====================================================================
+        // XỬ LÝ SVG / ẢNH (dùng chung cho quiz và trình chiếu)
+        // Mỗi template khai báo trước: const MEDIA_SCOPE = '.vung-chua-hinh, ...';
+        // =====================================================================
+        const MEDIA_SVG_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' svg').join(', ');
+        const MEDIA_ALL_SEL = MEDIA_SCOPE.split(',').map(s => s.trim()).flatMap(s => [s + ' svg', s + ' img']).join(', ');
+
+        // Chỉ nhận số thuần hoặc "px"; "10cm", "50%", "auto"... trả về NaN để không đọc sai đơn vị
+        function svgNum(v) {
+            if (v == null) return NaN;
+            const m = String(v).trim().match(/^([0-9]*\.?[0-9]+)(px)?$/i);
+            return m ? parseFloat(m[1]) : NaN;
+        }
+
+        // Đổi id trong từng SVG thành duy nhất để các hình không dùng nhầm clipPath/marker/gradient của nhau
+        let __svgSeq = 0;
+        function uniquifySvgIds(svg) {
+            if (svg.dataset.idsDone) return;
+            svg.dataset.idsDone = '1';
+            const withId = svg.querySelectorAll('[id]');
+            if (!withId.length) return;
+            const prefix = 'svg' + (++__svgSeq) + '_';
+            const map = {};
+            withId.forEach(n => { map[n.id] = prefix + n.id; });
+            const ids = Object.keys(map);
+            const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const urlRe = /url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g;
+            const fixUrls = str => str.replace(urlRe, (m, q, id) => map[id] ? `url(${q}#${map[id]}${q})` : m);
+
+            svg.querySelectorAll('*').forEach(n => {
+                if (n.tagName.toLowerCase() === 'style') {
+                    let css = fixUrls(n.textContent);
+                    css = css.replace(new RegExp('#(' + ids.map(esc).join('|') + ')(?![\\w-])', 'g'), '#' + prefix + '$1');
+                    n.textContent = css;
+                    return;
+                }
+                Array.from(n.attributes).forEach(a => {
+                    if (a.name === 'id' || a.value.indexOf('#') < 0) return;
+                    if ((a.name === 'href' || a.name === 'xlink:href') && a.value.charAt(0) === '#') {
+                        const id = a.value.slice(1);
+                        if (map[id]) n.setAttribute(a.name, '#' + map[id]);
+                    } else {
+                        const nv = fixUrls(a.value);
+                        if (nv !== a.value) n.setAttribute(a.name, nv);
+                    }
+                });
+            });
+            withId.forEach(n => { n.id = map[n.id]; });
+        }
+
+        // Chuẩn hóa SVG: id duy nhất + thêm viewBox nếu thiếu để SVG co giãn đúng
+        function normalizeSvgs() {
+            document.querySelectorAll(MEDIA_SVG_SEL).forEach(svg => {
+                if (svg.closest('mjx-container')) return;
+                uniquifySvgIds(svg);
+                if (svg.dataset.normalized) return;
+                const w = svgNum(svg.getAttribute('width'));
+                const h = svgNum(svg.getAttribute('height'));
+
+                if (!svg.hasAttribute('viewBox')) {
+                    if (w > 0 && h > 0) {
+                        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                    } else {
+                        try {   // đang bị ẩn thì getBBox lỗi -> sẽ thử lại khi phần chứa nó hiện ra
+                            const b = svg.getBBox();
+                            if (b.width && b.height)
+                                svg.setAttribute('viewBox', `${b.x - 2} ${b.y - 2} ${b.width + 4} ${b.height + 4}`);
+                        } catch (e) { return; }
+                    }
+                }
+                if (svg.hasAttribute('viewBox')) {
+                    if (w > 0) { svg.style.width = '100%'; svg.style.maxWidth = w + 'px'; }  // kích thước gốc làm trần
+                    svg.removeAttribute('height');
+                    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    svg.dataset.normalized = '1';
+                }
+            });
+        }
+
+        // Zoom: phóng to bằng cách tăng chiều rộng thật, khung tự cao theo, cuộn bằng thanh cuộn gốc
+        const __zoomRefresh = new Set();
+        let __zoomResizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(__zoomResizeTimer);
+            __zoomResizeTimer = setTimeout(() => __zoomRefresh.forEach(fn => fn()), 150);
+        });
+
+        function setupImageZoom() {
+            document.querySelectorAll(MEDIA_ALL_SEL).forEach(el => {
+                if (el.closest('.zoom-container') || el.closest('mjx-container') || el.classList.contains('no-zoom')) return;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'zoom-container';
+                const viewport = document.createElement('div');
+                viewport.className = 'zoom-viewport';
+                el.parentNode.insertBefore(wrapper, el);
+                viewport.appendChild(el);
+                wrapper.appendChild(viewport);
+                el.classList.add('zoom-media');
+
+                let scale = 1;
+                const STEP = 0.25, MIN = 1, MAX = 4;
+
+                const toolbar = document.createElement('div');
+                toolbar.className = 'zoom-toolbar';
+                const mk = (txt, title) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'zoom-btn'; b.innerHTML = txt; b.title = title;
+                    b.setAttribute('aria-label', title);
+                    return b;
+                };
+                const btnIn = mk('➕', 'Phóng to'), btnOut = mk('➖', 'Thu nhỏ'), btnReset = mk('↺', 'Mặc định');
+
+                function apply(newScale) {
+                    const cx = viewport.scrollWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth : 0.5;
+                    const cy = viewport.scrollHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight : 0.5;
+
+                    scale = Math.min(MAX, Math.max(MIN, Math.round(newScale * 100) / 100));
+
+                    el.classList.remove('zoomed');
+                    el.style.removeProperty('--zw');
+                    const base = el.getBoundingClientRect().width;   // chiều rộng vừa khung hiện tại
+                    if (scale > 1 && base > 0) {
+                        el.style.setProperty('--zw', (base * scale) + 'px');
+                        el.classList.add('zoomed');
+                        viewport.scrollLeft = cx * viewport.scrollWidth - viewport.clientWidth / 2;
+                        viewport.scrollTop = cy * viewport.scrollHeight - viewport.clientHeight / 2;
+                    }
+                    viewport.classList.toggle('can-pan', el.classList.contains('zoomed'));
+                    btnIn.disabled = scale >= MAX;
+                    btnOut.disabled = scale <= MIN;
+                }
+
+                btnIn.onclick = () => apply(scale + STEP);
+                btnOut.onclick = () => apply(scale - STEP);
+                btnReset.onclick = () => apply(1);
+                __zoomRefresh.add(() => { if (scale > 1) apply(scale); });
+
+                // Ctrl + lăn chuột để zoom, nhấp đúp để phóng to/reset
+                viewport.addEventListener('wheel', e => {
+                    if (!e.ctrlKey) return;
+                    e.preventDefault();
+                    apply(scale + (e.deltaY < 0 ? STEP : -STEP));
+                }, { passive: false });
+                viewport.addEventListener('dblclick', () => apply(scale > 1 ? 1 : 2));
+
+                // Kéo thả bằng chuột (cảm ứng dùng cuộn gốc của trình duyệt)
+                let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
+                viewport.addEventListener('pointerdown', e => {
+                    if (e.pointerType !== 'mouse' || !el.classList.contains('zoomed')) return;
+                    dragging = true; sx = e.clientX; sy = e.clientY; sl = viewport.scrollLeft; st = viewport.scrollTop;
+                    viewport.setPointerCapture(e.pointerId);
+                    viewport.classList.add('dragging');
+                });
+                viewport.addEventListener('pointermove', e => {
+                    if (!dragging) return;
+                    viewport.scrollLeft = sl - (e.clientX - sx);
+                    viewport.scrollTop = st - (e.clientY - sy);
+                });
+                const stop = () => { dragging = false; viewport.classList.remove('dragging'); };
+                viewport.addEventListener('pointerup', stop);
+                viewport.addEventListener('pointercancel', stop);
+
+                toolbar.append(btnIn, btnOut, btnReset);
+                wrapper.appendChild(toolbar);
+                apply(1);
+            });
+        }
+
+        // Bọc từng <table> trong khung cuộn ngang (bỏ qua bảng của MathJax hoặc bảng đã được bọc)
+        const MEDIA_TABLE_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' table').join(', ');
+        function wrapTables() {
+            document.querySelectorAll(MEDIA_TABLE_SEL).forEach(t => {
+                if (t.closest('mjx-container, .table-scroll, .table-responsive, #tblOverlay')) return;
+                if (!t.parentNode) return;
+                const w = document.createElement('div');
+                w.className = 'table-scroll';
+                t.parentNode.insertBefore(w, t);
+                w.appendChild(t);
+            });
+        }
+
+        // ---- Bảng rộng: gợi ý vuốt ngang, cột đầu cố định, nút xem toàn màn hình ----
+        const __tblRefresh = [];
+        window.addEventListener('resize', () => __tblRefresh.forEach(fn => fn()));
+        function tblState(box, sc) {
+            const over = sc.scrollWidth > sc.clientWidth + 2;
+            box.classList.toggle('has-scroll', over);
+            box.classList.toggle('at-end', !over || sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+        }
+        function enhanceTables() {
+            document.querySelectorAll('.table-responsive, .table-scroll').forEach(sc => {
+                if (sc.dataset.tblDone || sc.closest('#tblOverlay')) return;
+                const table = sc.querySelector('table');
+                if (!table || !sc.parentNode) return;
+                sc.dataset.tblDone = '1';
+                const box = document.createElement('div'); box.className = 'tbl-box';
+                const hint = document.createElement('div'); hint.className = 'tbl-hint';
+                const msg = document.createElement('span'); msg.textContent = '\u2194 Vuốt ngang để xem thêm';
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tbl-open'; btn.textContent = '\u26F6 Xem toàn màn hình';
+                btn.addEventListener('click', e => { e.stopPropagation(); openTableOverlay(table); });
+                hint.append(msg, btn);
+                const wrap = document.createElement('div'); wrap.className = 'tbl-wrap';
+                const fade = document.createElement('div'); fade.className = 'tbl-fade';
+                sc.parentNode.insertBefore(box, sc);
+                box.append(hint, wrap);
+                wrap.append(sc, fade);
+                const first = table.rows[0];
+                if (first && first.cells.length >= 4 && first.cells[0].colSpan === 1 && first.cells[0].rowSpan === 1) table.classList.add('sticky-first');
+                const upd = () => tblState(box, sc);
+                sc.addEventListener('scroll', upd, { passive: true });
+                if (window.ResizeObserver) new ResizeObserver(upd).observe(table);
+                __tblRefresh.push(upd);
+                upd();
+            });
+        }
+        let tblOv = null, tblScale = 1;
+        function closeTableOverlay() {
+            if (!tblOv) return;
+            tblOv.classList.remove('open');
+            document.documentElement.style.overflow = '';
+        }
+        function openTableOverlay(table) {
+            if (!tblOv) {
+                tblOv = document.createElement('div'); tblOv.id = 'tblOverlay';
+                tblOv.innerHTML = '<div class="tbl-ov-bar"><span class="ttl">Kéo để xem; A+ / A\u2212 đổi cỡ chữ</span>'
+                    + '<button type="button" class="zoom-btn" data-a="-">A\u2212</button><button type="button" class="zoom-btn" data-a="+">A+</button>'
+                    + '<button type="button" class="zoom-btn" data-a="x">\u2715 Đóng</button></div><div class="tbl-ov-body"></div>';
+                document.body.appendChild(tblOv);
+                tblOv.addEventListener('click', e => {
+                    const b = e.target.closest('button[data-a]');
+                    if (!b) return;
+                    if (b.dataset.a === 'x') { closeTableOverlay(); return; }
+                    tblScale = Math.min(2.6, Math.max(0.6, tblScale + (b.dataset.a === '+' ? 0.2 : -0.2)));
+                    tblOv.style.setProperty('--tbl-s', tblScale);
+                });
+                window.addEventListener('keydown', e => {                 // đang xem bảng: không để phím chuyển câu / slide
+                    if (!tblOv.classList.contains('open')) return;
+                    e.stopImmediatePropagation();
+                    if (e.key === 'Escape') closeTableOverlay();
+                }, true);
+            }
+            const body = tblOv.querySelector('.tbl-ov-body');
+            body.innerHTML = '';
+            const c = table.cloneNode(true);
+            c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+            c.classList.remove('sticky-first');
+            body.appendChild(c);
+            tblScale = 1;
+            tblOv.style.setProperty('--tbl-s', 1);
+            tblOv.classList.add('open');
+            document.documentElement.style.overflow = 'hidden';
+            body.scrollTo(0, 0);
+        }
+
+        function initMedia() { wrapTables(); enhanceTables(); normalizeSvgs(); setupImageZoom(); }
+
+        window.addEventListener('load', () => setTimeout(initMedia, 300));
+
+ 
+        // =====================================================================
+        // LUYỆN TẬP
+        // =====================================================================
+        const KEY = {"P1_1": {"k": "mc", "a": "D"}, "P1_2": {"k": "mc", "a": "D"}, "P1_3": {"k": "mc", "a": "C"}, "P1_4": {"k": "mc", "a": "B"}, "P1_5": {"k": "mc", "a": "A"}, "P1_6": {"k": "mc", "a": "A"}, "P1_7": {"k": "mc", "a": "C"}, "P1_8": {"k": "mc", "a": "C"}, "P1_9": {"k": "mc", "a": "C"}, "P1_10": {"k": "mc", "a": "A"}, "P1_11": {"k": "mc", "a": "D"}, "P1_12": {"k": "mc", "a": "C"}, "P1_13": {"k": "mc", "a": "A"}, "P1_14": {"k": "mc", "a": "B"}, "P1_15": {"k": "mc", "a": "A"}, "P1_16": {"k": "mc", "a": "A"}, "P1_17": {"k": "mc", "a": "D"}, "P1_18": {"k": "mc", "a": "B"}, "P1_19": {"k": "mc", "a": "A"}, "P1_20": {"k": "mc", "a": "A"}, "P1_21": {"k": "mc", "a": "D"}, "P1_22": {"k": "mc", "a": "A"}, "P1_23": {"k": "mc", "a": "A"}, "P1_24": {"k": "mc", "a": "D"}, "P1_25": {"k": "mc", "a": "A"}, "P1_26": {"k": "mc", "a": "A"}, "P1_27": {"k": "mc", "a": "C"}, "P1_28": {"k": "mc", "a": "B"}, "P1_29": {"k": "mc", "a": "C"}, "P1_30": {"k": "mc", "a": "C"}, "P1_31": {"k": "mc", "a": "A"}, "P1_32": {"k": "mc", "a": "C"}, "P1_33": {"k": "mc", "a": "B"}, "P1_34": {"k": "mc", "a": "B"}, "P1_35": {"k": "mc", "a": "D"}, "P1_36": {"k": "mc", "a": "D"}, "P1_37": {"k": "mc", "a": "D"}, "P1_38": {"k": "mc", "a": "D"}, "P1_39": {"k": "mc", "a": "D"}, "P1_40": {"k": "mc", "a": "C"}, "P1_41": {"k": "mc", "a": "A"}, "P1_42": {"k": "mc", "a": "C"}, "P2_43": {"k": "tf"}, "P2_44": {"k": "tf"}, "P2_45": {"k": "tf"}, "P2_46": {"k": "tf"}, "P2_47": {"k": "tf"}, "P2_48": {"k": "tf"}, "P2_49": {"k": "tf"}, "P3_50": {"k": "short", "a": "2"}, "P3_51": {"k": "short", "a": "243"}, "P3_52": {"k": "short", "a": "57"}, "P3_53": {"k": "short", "a": "625"}, "P3_54": {"k": "short", "a": "10"}, "P3_55": {"k": "short", "a": "7"}, "P3_56": {"k": "short", "a": "-1"}, "P3_57": {"k": "short", "a": "630"}, "P3_58": {"k": "short", "a": "23"}, "P3_59": {"k": "short", "a": "2"}, "P3_60": {"k": "short", "a": "8,25"}, "P3_61": {"k": "short", "a": "7"}, "P3_62": {"k": "short", "a": "9"}, "P3_63": {"k": "short", "a": "5"}, "P3_64": {"k": "short", "a": "11"}, "P3_65": {"k": "short", "a": "8"}, "P3_66": {"k": "short", "a": "-1"}};                 // { id: {k:'mc', a:'B'} | {k:'tf'} | {k:'short', a:'-4'} }
+        const MAX_SCORE = 26;
+        const TF_PTS = [0, 0.1, 0.25, 0.5, 1];    // thang điểm đúng/sai theo số ý đúng
+ 
+        const $ = (s, r) => (r || document).querySelector(s);
+        const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+        const fmt = x => (Math.round(x * 100) / 100).toString().replace('.', ',');
+        function hashStr(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+ 
+        // ---- trạng thái được lưu ----
+        const STORE_KEY = 'practice:v1:' + location.pathname + '|' + hashStr(document.title + JSON.stringify(KEY));
+        if (/[?&]reset=1(&|$)/.test(location.search)) { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+        let state = {};
+        try { state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { state = {}; }
+        state.ans = state.ans || {};              // id -> đáp án đã chọn
+        state.copts = state.copts || {};          // id -> thứ tự phương án (chữ cái gốc)
+        state.set = Object.assign({ sq: false, sc: false, hide: false }, state.set || {});
+        function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+ 
+        // ---- dữ liệu DOM ----
+        const questions = $$('.question');
+        const byId = {};
+        questions.forEach(q => { byId[q.dataset.id] = q; });
+        const ORIG_Q = questions.map(q => q.dataset.id);
+        const ORIG_CH = {};
+        questions.forEach(q => { if (q.dataset.kind === 'mc') ORIG_CH[q.dataset.id] = $$('.opt', q).map(o => o.dataset.k); });
+        const res = {};                           // id -> {status, pts, max}
+        let summaryShown = false;
+ 
+        // =====================================================================
+        // TẢI THEO KHỐI (mỗi đợt BLOCK câu)
+        // =====================================================================
+        const BLOCK = 5;
+        let shownCount = 0;                       // số câu (theo thứ tự đang hiển thị) đã hiện
+        let io = null;
+        let pendingJump = null;                   // câu đang được nhảy tới (giữ vị trí khi các khối phía trên dàn chữ xong)
+        function keepJump() { if (pendingJump) scrollToQuestion(pendingJump, false); }
+ 
+        // Dàn chữ toán + xử lý hình cho một số phần tử; xếp hàng để không chạy chồng nhau
+        function typesetNodes(nodes) {
+            const run = () => {
+                if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+                    MathJax.startup.promise = MathJax.startup.promise
+                        .then(() => MathJax.typesetPromise(nodes))
+                        .then(() => { initMedia(); rearm(); keepJump(); })
+                        .catch(err => console.warn(err));
+                } else setTimeout(run, 150);      // MathJax chưa tải xong
+            };
+            run();
+        }
+        function typesetQuestions(els) {
+            const nodes = [];
+            els.forEach(q => { const a = $('.qtext', q), b = $('.opts', q); if (a) nodes.push(a); if (b) nodes.push(b); });
+            typesetNodes(nodes);
+        }
+        function rearm() {                        // mốc cuối vẫn trong tầm nhìn thì tự tải tiếp
+            const s = $('#moreWrap');
+            if (io && s && !s.hidden) { io.unobserve(s); io.observe(s); }
+        }
+ 
+        function visibleQuestion(q) { return !(state.set.hide && q.classList.contains('done-hide')); }
+        function markDone() { questions.forEach(q => { if (q.classList.contains('s-correct')) q.classList.add('done-hide'); }); }
+        function syncParts() { $$('.part').forEach(p => { p.hidden = !p.querySelector('.question.shown'); }); }
+        function updateMore() {
+            const left = Math.max(questions.length - shownCount, 0);
+            $('#moreWrap').hidden = left <= 0;
+            $('#moreBtn').textContent = 'Tải thêm ' + Math.min(BLOCK, left) + ' câu (còn ' + left + ')';
+        }
+ 
+        // Hiện thêm n câu. exact=true: đếm cả câu đang bị ẩn do "Ẩn câu đã đúng"
+        function revealMore(n, exact) {
+            const all = $$('.question');
+            if (shownCount >= all.length) return;
+            const els = [];
+            let added = 0;
+            while (shownCount < all.length && added < n) {
+                const q = all[shownCount++];
+                q.classList.add('shown');
+                els.push(q);
+                if (exact || visibleQuestion(q)) added++;
+            }
+            state.shown = shownCount;
+            save();
+            syncParts();
+            updateMore();
+            typesetQuestions(els);
+        }
+        function resetShown() { questions.forEach(q => q.classList.remove('shown')); shownCount = 0; }
+        function fillBlock() {                    // luôn có đủ câu chưa ẩn để làm
+            const vis = $$('.question.shown').filter(visibleQuestion).length;
+            if (vis < BLOCK) revealMore(BLOCK - vis);
+        }
+ 
+        // ---- bố cục: thứ tự câu, thứ tự phương án, số câu ----
+        function currentOrder() { return $$('.question').map(q => q.dataset.id); }
+        function applyOrder(order) { order.forEach(id => { const q = byId[id]; if (q) q.parentNode.appendChild(q); }); }
+        function renumber() { $$('.question').forEach((q, i) => { const n = $('.qno', q); if (n) n.textContent = i + 1; }); }
+        function layoutChoices(q, letters) {
+            const box = $('.opts', q);
+            letters.forEach((L, i) => {
+                const o = $('.opt[data-k="' + L + '"]', box);
+                if (o) { box.appendChild(o); $('.lab', o).textContent = 'ABCDEFGH'[i] + '.'; }
+            });
+            state.copts[q.dataset.id] = letters;
+        }
+        function arrangeChoices(q) {
+            const base = ORIG_CH[q.dataset.id].slice();
+            layoutChoices(q, state.set.sc ? shuffle(base) : base);
+        }
+        function applyLayout(fresh) {
+            if (fresh) {
+                applyOrder(ORIG_Q);
+                if (state.set.sq) $$('.qlist').forEach(box => shuffle(Array.from(box.children)).forEach(q => box.appendChild(q)));
+                state.order = currentOrder();
+                state.copts = {};
+                questions.forEach(q => { if (q.dataset.kind === 'mc') arrangeChoices(q); });
+            }
+            renumber();
+            save();
+            if (fresh) { resetShown(); revealMore(BLOCK, true); }
+        }
+ 
+        // ---- thống kê ----
+        function updateStats() {
+            const ids = Object.keys(res);
+            let score = 0, ok = 0;
+            ids.forEach(id => { score += res[id].pts; if (res[id].status === 'correct') ok++; });
+            const total = questions.length;
+            $('#stStats').textContent = 'Đã làm ' + ids.length + '/' + total + ' · Đúng ' + ok + ' · ' + fmt(score) + '/' + fmt(MAX_SCORE) + ' điểm';
+            $('#barFill').style.width = (total ? ids.length / total * 100 : 0) + '%';
+        }
+ 
+        function finish(q, status, pts, max, silent) {
+            const id = q.dataset.id;
+            res[id] = { status: status, pts: pts, max: max };
+            q.classList.remove('s-correct', 's-wrong', 's-partial');
+            q.classList.add('s-' + status);
+            const fb = $('.fb', q);
+            fb.textContent = status === 'correct' ? '✔ Chính xác' : (status === 'partial' ? '½ Đúng một phần' : '✘ Chưa đúng');
+            fb.className = 'fb f-' + status;
+            const sb = $('.sol-btn', q);
+            if (sb) sb.hidden = false;
+            updateStats();
+            if (!silent) maybeShowSummary();
+        }
+ 
+        // ---- trả lời: trắc nghiệm ----
+        function answerMC(q, val, silent) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id, correct = KEY[id].a;
+            q.dataset.done = '1';
+            $$('.opt', q).forEach(o => {
+                o.classList.add('locked');
+                if (o.dataset.k === correct) o.classList.add('correct');
+                else if (o.dataset.k === val) o.classList.add('wrong');
+            });
+            if (!silent) { state.ans[id] = val; save(); }
+            const ok = (val === correct);
+            finish(q, ok ? 'correct' : 'wrong', ok ? 0.25 : 0, 0.25, silent);
+        }
+ 
+        // ---- trả lời: đúng/sai từng ý ----
+        function pickTF(q, row, val, silent) {
+            if (row.dataset.val) return;
+            row.dataset.val = val;
+            const ok = (val === row.dataset.ans);
+            $$('.tfb button', row).forEach(b => {
+                b.disabled = true;
+                if (b.dataset.v === row.dataset.ans) b.classList.add('correct');
+                else if (b.dataset.v === val) b.classList.add('wrong');
+            });
+            row.classList.add(ok ? 'r-ok' : 'r-bad');
+            const rows = $$('.tfrow', q);
+            const map = {};
+            rows.forEach(r => { if (r.dataset.val) map[r.dataset.k] = r.dataset.val; });
+            if (!silent) { state.ans[q.dataset.id] = map; save(); }
+            if (Object.keys(map).length === rows.length) {
+                const c = rows.filter(r => r.dataset.val === r.dataset.ans).length;
+                const pts = rows.length === 4 ? TF_PTS[c] : (c / rows.length);
+                q.dataset.done = '1';
+                finish(q, c === rows.length ? 'correct' : (c === 0 ? 'wrong' : 'partial'), pts, 1, silent);
+            }
+        }
+ 
+        // ---- trả lời: trả lời ngắn ----
+        function norm(s) { return s.replace(/\u2212/g, '-').replace(/,/g, '.').replace(/\s+/g, ''); }
+        function sameAns(a, b) {
+            a = norm(a); b = norm(b);
+            if (a === '' || b === '') return false;
+            if (a === b) return true;
+            const x = Number(a), y = Number(b);
+            return isFinite(x) && isFinite(y) && Math.abs(x - y) < 1e-9;
+        }
+        function checkShort(q, silent, text) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id, inp = $('.sans', q);
+            if (text !== undefined) inp.value = text;
+            if (norm(inp.value) === '') { if (!silent) inp.focus(); return; }
+            q.dataset.done = '1';
+            inp.readOnly = true;
+            $('.chk', q).disabled = true;
+            const ok = sameAns(inp.value, KEY[id].a);
+            inp.classList.add(ok ? 'correct' : 'wrong');
+            const ta = $('.true-ans', q);
+            ta.textContent = 'Đáp án đúng: ' + KEY[id].a;
+            ta.hidden = false;
+            if (!silent) { state.ans[id] = inp.value; save(); }
+            finish(q, ok ? 'correct' : 'wrong', ok ? 0.5 : 0, 0.5, silent);
+        }
+ 
+        // ---- lời giải (chỉ dàn chữ ở lần mở đầu tiên) ----
+        function toggleSol(q, btn) {
+            const s = $('.solution-box', q);
+            if (!s) return;
+            const open = s.style.display === 'block';
+            s.style.display = open ? 'none' : 'block';
+            btn.textContent = open ? 'Xem lời giải' : 'Ẩn lời giải';
+            if (!open) {
+                initMedia();
+                if (!s.dataset.ts) { s.dataset.ts = '1'; typesetNodes([s]); }
+            }
+        }
+ 
+        // ---- làm lại ----
+        function resetQuestion(q) {
+            const id = q.dataset.id;
+            delete q.dataset.done; delete res[id]; delete state.ans[id];
+            q.classList.remove('s-correct', 's-wrong', 's-partial', 'done-hide');
+            $$('.opt', q).forEach(o => o.classList.remove('locked', 'correct', 'wrong'));
+            $$('.tfrow', q).forEach(r => {
+                delete r.dataset.val;
+                r.classList.remove('r-ok', 'r-bad');
+                $$('.tfb button', r).forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+            });
+            const inp = $('.sans', q);
+            if (inp) { inp.value = ''; inp.readOnly = false; inp.classList.remove('correct', 'wrong'); $('.chk', q).disabled = false; }
+            const ta = $('.true-ans', q); if (ta) ta.hidden = true;
+            const fb = $('.fb', q); fb.textContent = ''; fb.className = 'fb';
+            const sb = $('.sol-btn', q); if (sb) { sb.hidden = true; sb.textContent = 'Xem lời giải'; }
+            const s = $('.solution-box', q); if (s) s.style.display = 'none';
+        }
+ 
+        function retryWrong() {
+            questions.forEach(q => {
+                const id = q.dataset.id, r = res[id];
+                if (r && r.status === 'correct') return;
+                if (q.dataset.done || state.ans[id]) {
+                    resetQuestion(q);
+                    if (q.dataset.kind === 'mc') arrangeChoices(q);
+                }
+            });
+            state.set.hide = true;
+            $('#optHide').checked = true;
+            document.body.classList.add('hide-done');
+            markDone();                           // chỉ ẩn các câu đã đúng TẠI THỜI ĐIỂM này
+            summaryShown = false;
+            save(); updateStats(); closeSummary();
+            fillBlock();
+            setTimeout(() => {
+                const f = $$('.question.shown').find(visibleQuestion);
+                if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
+ 
+        function restart(ask) {
+            if (ask && Object.keys(res).length && !confirm('Xoá toàn bộ kết quả và làm lại từ đầu?')) return;
+            questions.forEach(resetQuestion);
+            state.ans = {};
+            applyLayout(true);
+            $('#note').textContent = '';
+            summaryShown = false;
+            closeSummary(); updateStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+ 
+        // ---- bảng kết quả ----
+        function buildSummary() {
+            let score = 0;
+            const byPart = {};
+            questions.forEach(q => {
+                const p = q.dataset.part;
+                const b = byPart[p] = byPart[p] || { n: 0, ok: 0, part: 0, done: 0 };
+                b.n++;
+                const r = res[q.dataset.id];
+                if (r) { b.done++; score += r.pts; if (r.status === 'correct') b.ok++; else if (r.status === 'partial') b.part++; }
+            });
+            const pct = MAX_SCORE > 0 ? score / MAX_SCORE * 100 : 0;
+            const names = { 1: 'Phần 1 · Trắc nghiệm', 2: 'Phần 2 · Đúng/Sai', 3: 'Phần 3 · Trả lời ngắn' };
+            let html = '<div class="bigscore">' + fmt(score) + ' / ' + fmt(MAX_SCORE) + '</div><div class="pct">' + Math.round(pct) + '%</div><ul class="plist">';
+            Object.keys(byPart).sort().forEach(p => {
+                const b = byPart[p];
+                html += '<li><span>' + names[p] + '</span><b>' + b.ok + '/' + b.n + ' đúng' +
+                        (b.part ? ' · ' + b.part + ' một phần' : '') + (b.done < b.n ? ' · ' + (b.n - b.done) + ' chưa làm' : '') + '</b></li>';
+            });
+            html += '</ul>';
+            $('#sumBody').innerHTML = html;
+            $('#sumMsg').textContent = pct >= 80 ? 'Rất tốt!' : (pct >= 50 ? 'Khá ổn, hãy ôn lại các câu chưa đúng.' : 'Hãy xem lại lời giải và thử lại.');
+            const notOk = questions.filter(q => { const r = res[q.dataset.id]; return !r || r.status !== 'correct'; }).length;
+            $('#sumRetry').hidden = (notOk === 0);
+        }
+        function openSummary() { buildSummary(); $('#summary').classList.add('open'); }
+        function closeSummary() { $('#summary').classList.remove('open'); }
+        function maybeShowSummary() {
+            if (!summaryShown && Object.keys(res).length === questions.length) { summaryShown = true; openSummary(); }
+        }
+ 
+        // ---- sự kiện ----
+        document.addEventListener('click', e => {
+            if (e.target.closest('.zoom-toolbar')) return;           // nút phóng to/thu nhỏ ảnh không tính là chọn đáp án
+            const opt = e.target.closest('.opt');
+            if (opt) { answerMC(opt.closest('.question'), opt.dataset.k); return; }
+            const tb = e.target.closest('.tfb button');
+            if (tb) { const row = tb.closest('.tfrow'); pickTF(row.closest('.question'), row, tb.dataset.v); return; }
+            const cb = e.target.closest('.chk');
+            if (cb) { checkShort(cb.closest('.question')); return; }
+            const sb = e.target.closest('.sol-btn');
+            if (sb) { toggleSol(sb.closest('.question'), sb); }
+        });
+        document.addEventListener('keydown', e => {
+            const t = e.target;
+            if (e.key === 'Enter' && t.classList && t.classList.contains('sans')) { e.preventDefault(); checkShort(t.closest('.question')); }
+            else if ((e.key === 'Enter' || e.key === ' ') && t.classList && t.classList.contains('opt')) { e.preventDefault(); answerMC(t.closest('.question'), t.dataset.k); }
+            else if (e.key === 'Escape') { closeSummary(); closeToc(); }
+        });
+        $('#btnResult').onclick = openSummary;
+        $('#btnRetry').onclick = retryWrong;
+        $('#btnRestart').onclick = () => restart(true);
+        $('#sumRetry').onclick = retryWrong;
+        $('#sumRestart').onclick = () => restart(false);
+        $('#sumClose').onclick = closeSummary;
+        $('#summary').addEventListener('click', e => { if (e.target.id === 'summary') closeSummary(); });
+        $('#moreBtn').onclick = () => revealMore(BLOCK);
+ 
+        function onLayoutSetting() {
+            save();
+            if (Object.keys(state.ans).length === 0) { applyLayout(true); $('#note').textContent = ''; }
+            else $('#note').textContent = 'Tuỳ chọn trộn sẽ áp dụng khi bấm “Làm lại từ đầu”.';
+        }
+        $('#optSQ').checked = state.set.sq;
+        $('#optSC').checked = state.set.sc;
+        $('#optHide').checked = state.set.hide;
+        $('#optSQ').onchange = e => { state.set.sq = e.target.checked; onLayoutSetting(); };
+        $('#optSC').onchange = e => { state.set.sc = e.target.checked; onLayoutSetting(); };
+        $('#optHide').onchange = e => {
+            state.set.hide = e.target.checked;
+            document.body.classList.toggle('hide-done', state.set.hide);
+            if (state.set.hide) markDone(); else questions.forEach(q => q.classList.remove('done-hide'));
+            save(); fillBlock();
+        };
+        document.body.classList.toggle('hide-done', state.set.hide);
+ 
+        // =====================================================================
+        // THANH ĐIỀU HƯỚNG: lên đầu, nhảy đến câu, mục lục
+        // =====================================================================
+        function scrollToQuestion(q, smooth) { q.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }); }
+ 
+        function jumpTo(n) {
+            const all = $$('.question');
+            if (!all.length) return;
+            n = Math.min(Math.max(parseInt(n, 10) || 1, 1), all.length);
+            const q = all[n - 1];
+            if (n > shownCount) revealMore(n - shownCount, true);                    // câu chưa được tải -> tải tới câu đó
+            if (q.classList.contains('done-hide')) q.classList.remove('done-hide');  // câu đang bị ẩn do "Ẩn câu đã đúng" -> cho hiện
+            pendingJump = q;
+            setTimeout(() => { if (pendingJump === q) pendingJump = null; }, 5000);
+            scrollToQuestion(q, false);
+            q.classList.remove('flash'); void q.offsetWidth; q.classList.add('flash');
+            setTimeout(() => q.classList.remove('flash'), 1800);
+            $('#navNum').value = n;
+        }
+        // người dùng tự cuộn thì thôi giữ vị trí
+        ['wheel', 'touchstart', 'mousedown'].forEach(ev => window.addEventListener(ev, () => { pendingJump = null; }, { passive: true }));
+        window.addEventListener('keydown', e => { if (e.key !== 'Enter') pendingJump = null; });
+ 
+        function openToc() {
+            const grid = $('#tocGrid');
+            grid.textContent = '';
+            $$('.question').forEach((q, i) => {
+                const r = res[q.dataset.id];
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'tocitem ' + (r ? 't-' + r.status : 't-none');
+                b.textContent = i + 1;
+                b.title = 'Câu ' + (i + 1) + (r ? (r.status === 'correct' ? ' · đúng' : (r.status === 'partial' ? ' · một phần' : ' · sai')) : ' · chưa làm');
+                b.onclick = () => { closeToc(); jumpTo(i + 1); };
+                grid.appendChild(b);
+            });
+            $('#tocModal').classList.add('open');
+        }
+        function closeToc() { $('#tocModal').classList.remove('open'); }
+ 
+        $('#navTotal').textContent = '/ ' + questions.length;
+        $('#navNum').max = questions.length;
+        $('#navTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        $('#navGo').onclick = () => { const v = $('#navNum').value; if (v !== '') jumpTo(v); else $('#navNum').focus(); };
+        $('#navNum').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#navGo').click(); } });
+        $('#navToc').onclick = openToc;
+        $('#tocClose').onclick = closeToc;
+        $('#tocModal').addEventListener('click', e => { if (e.target.id === 'tocModal') closeToc(); });
+ 
+        // tự tải khối tiếp theo khi cuộn gần cuối
+        if ('IntersectionObserver' in window) {
+            io = new IntersectionObserver(entries => {
+                if (entries.some(e => e.isIntersecting)) revealMore(BLOCK);
+            }, { rootMargin: '300px 0px' });
+            io.observe($('#moreWrap'));
+        }
+ 
+        // ---- khởi tạo: khôi phục thứ tự, đáp án đã lưu, rồi hiện khối đầu ----
+        if (state.order && state.order.length === questions.length) applyOrder(state.order);
+        questions.forEach(q => {
+            if (q.dataset.kind !== 'mc') return;
+            const l = state.copts[q.dataset.id];
+            if (l && l.length === ORIG_CH[q.dataset.id].length) layoutChoices(q, l); else arrangeChoices(q);
+        });
+        state.order = currentOrder();
+        renumber();
+        Object.keys(state.ans).forEach(id => {
+            const q = byId[id];
+            if (!q) return;
+            const a = state.ans[id], kind = q.dataset.kind;
+            if (kind === 'mc') answerMC(q, a, true);
+            else if (kind === 'tf') Object.keys(a).forEach(k => { const row = $('.tfrow[data-k="' + k + '"]', q); if (row) pickTF(q, row, a[k], true); });
+            else if (kind === 'short') checkShort(q, true, a);
+        });
+        summaryShown = (questions.length > 0 && Object.keys(res).length === questions.length);   // mở lại trang không bật lại hộp kết quả
+        if (state.set.hide) markDone();
+        (function () {
+            // số câu cần hiện ngay: ít nhất 1 khối, đủ bao gồm câu đã làm và số câu đã hiện lần trước
+            const all = $$('.question');
+            let need = Math.max(BLOCK, state.shown || 0);
+            all.forEach((q, i) => { if (state.ans[q.dataset.id]) need = Math.max(need, i + 1); });
+            need = Math.min(all.length, Math.ceil(need / BLOCK) * BLOCK);
+            revealMore(need, true);
+        })();
+        updateStats();
+        save();
+    </script>
+<script>
+(function () {
+    'use strict';
+    var CFG = {"s": "U4nlJBrtm/uL8F30el5eaQ==", "i": 60000, "c": "abCFH8gcEXwMCMLr", "m": "practice", "g": ".sol-btn", "r": true, "t": false};
+    // ---------------- SHA-256 / PBKDF2 (thuần JS, dùng WebCrypto khi có) ----------------
+    var K = new Int32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+        0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb,
+        0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f,
+        0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+    var IV = new Int32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    var W = new Int32Array(64);
+    function blk(H, m, o) {
+        var i, x, y, t1, t2;
+        for (i = 0; i < 16; i++) W[i] = m[o + 4 * i] << 24 | m[o + 4 * i + 1] << 16 | m[o + 4 * i + 2] << 8 | m[o + 4 * i + 3];
+        for (i = 16; i < 64; i++) {
+            x = W[i - 15]; y = W[i - 2];
+            W[i] = (W[i - 16] + ((x >>> 7 | x << 25) ^ (x >>> 18 | x << 14) ^ (x >>> 3)) + W[i - 7] +
+                    ((y >>> 17 | y << 15) ^ (y >>> 19 | y << 13) ^ (y >>> 10))) | 0;
+        }
+        var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+        for (i = 0; i < 64; i++) {
+            t1 = (h + ((e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0;
+            t2 = (((a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+            h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H[0] = H[0] + a | 0; H[1] = H[1] + b | 0; H[2] = H[2] + c | 0; H[3] = H[3] + d | 0;
+        H[4] = H[4] + e | 0; H[5] = H[5] + f | 0; H[6] = H[6] + g | 0; H[7] = H[7] + h | 0;
+    }
+    function out(H, d, o) {
+        for (var i = 0; i < 8; i++) { var x = H[i]; d[o + 4 * i] = x >>> 24; d[o + 4 * i + 1] = x >>> 16 & 255; d[o + 4 * i + 2] = x >>> 8 & 255; d[o + 4 * i + 3] = x & 255; }
+    }
+    function cat() {
+        var n = 0, i, o = 0;
+        for (i = 0; i < arguments.length; i++) n += arguments[i].length;
+        var r = new Uint8Array(n);
+        for (i = 0; i < arguments.length; i++) { r.set(arguments[i], o); o += arguments[i].length; }
+        return r;
+    }
+    function sha256(b) {
+        var n = b.length, nb = ((n + 72) >> 6) << 6, m = new Uint8Array(nb), H = new Int32Array(IV), r = new Uint8Array(32);
+        m.set(b); m[n] = 0x80;
+        var hi = Math.floor(n / 0x20000000), lo = (n * 8) >>> 0;
+        m[nb - 8] = hi >>> 24; m[nb - 7] = hi >>> 16 & 255; m[nb - 6] = hi >>> 8 & 255; m[nb - 5] = hi & 255;
+        m[nb - 4] = lo >>> 24; m[nb - 3] = lo >>> 16 & 255; m[nb - 2] = lo >>> 8 & 255; m[nb - 1] = lo & 255;
+        for (var o = 0; o < nb; o += 64) blk(H, m, o);
+        out(H, r, 0);
+        return r;
+    }
+    function hmac(k, msg) {
+        if (k.length > 64) k = sha256(k);
+        var ip = new Uint8Array(64), op = new Uint8Array(64);
+        for (var i = 0; i < 64; i++) { var x = i < k.length ? k[i] : 0; ip[i] = x ^ 0x36; op[i] = x ^ 0x5c; }
+        return sha256(cat(op, sha256(cat(ip, msg))));
+    }
+    function pbkdf2js(pw, salt, it) {                       // PBKDF2-HMAC-SHA256, 32 byte
+        if (pw.length > 64) pw = sha256(pw);
+        var ip = new Uint8Array(64), op = new Uint8Array(64), i, c;
+        for (i = 0; i < 64; i++) { var x = i < pw.length ? pw[i] : 0; ip[i] = x ^ 0x36; op[i] = x ^ 0x5c; }
+        var Hi = new Int32Array(IV), Ho = new Int32Array(IV), H = new Int32Array(8), buf = new Uint8Array(64);
+        blk(Hi, ip, 0); blk(Ho, op, 0);
+        var u = hmac(pw, cat(salt, [0, 0, 0, 1])), t = new Uint8Array(u);
+        for (c = 1; c < it; c++) {
+            buf.fill(0); buf.set(u); buf[32] = 0x80; buf[62] = 3;        // 64 + 32 byte = 768 bit
+            H.set(Hi); blk(H, buf, 0); out(H, buf, 0);
+            buf.fill(0, 32); buf[32] = 0x80; buf[62] = 3;
+            H.set(Ho); blk(H, buf, 0); out(H, u, 0);
+            for (i = 0; i < 32; i++) t[i] ^= u[i];
+        }
+        return t;
+    }
+    function pbkdf2(pw, salt, it) {
+        var js = function () { return pbkdf2js(pw, salt, it); };
+        var s = null;
+        try { s = window.TTH_KHOA_JS ? null : (window.crypto && window.crypto.subtle) || null; } catch (e) { s = null; }
+        if (s) {
+            try {
+                return s.importKey('raw', pw, { name: 'PBKDF2' }, false, ['deriveBits'])
+                    .then(function (k) { return s.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: it }, k, 256); })
+                    .then(function (b) { return new Uint8Array(b); }, js);
+            } catch (e) { /* dùng bản thuần JS */ }
+        }
+        return new Promise(function (ok) { setTimeout(function () { ok(js()); }, 30); });
+    }
+    function utf8(s) {
+        if (window.TextEncoder) return new TextEncoder().encode(s);
+        var b = unescape(encodeURIComponent(s)), r = new Uint8Array(b.length);
+        for (var i = 0; i < b.length; i++) r[i] = b.charCodeAt(i);
+        return r;
+    }
+    function deUtf8(a) {
+        if (window.TextDecoder) return new TextDecoder('utf-8').decode(a);
+        var s = '';
+        for (var i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192));
+        return decodeURIComponent(escape(s));
+    }
+    function b64(s) {
+        var b = atob(s), r = new Uint8Array(b.length);
+        for (var i = 0; i < b.length; i++) r[i] = b.charCodeAt(i);
+        return r;
+    }
+    function normPw(s) {
+        s = String(s == null ? '' : s);
+        if (s.normalize) s = s.normalize('NFC');
+        return s.replace(/^\s+|\s+$/g, '');
+    }
+    // mật khẩu đúng -> {e: khóa giải mã}, sai -> null
+    function moKhoa(pw, cfg) {
+        pw = normPw(pw);
+        if (!pw || !cfg) return Promise.resolve(null);
+        return pbkdf2(utf8(pw), b64(cfg.s), cfg.i).then(function (dk) {
+            var kE = sha256(cat(dk, [0x45])), kM = sha256(cat(dk, [0x4d]));
+            var c = sha256(cat(kM, utf8('tth-sol-check'))), w = b64(cfg.c);
+            for (var i = 0; i < w.length; i++) if (c[i] !== w[i]) return null;
+            return { e: kE };
+        });
+    }
+    function giaiMa(kE, data) {                             // data = nonce(12) ‖ bản mã
+        var n = Math.max(0, data.length - 12), r = new Uint8Array(n), m = new Uint8Array(64), H = new Int32Array(8), ks = new Uint8Array(32);
+        m.set(kE, 0); m.set(data.subarray(0, 12), 32); m[48] = 0x80; m[62] = 0x01; m[63] = 0x80;   // 48 byte = 384 bit
+        for (var j = 0, o = 0; o < n; j++, o += 32) {
+            m[44] = j >>> 24; m[45] = j >>> 16 & 255; m[46] = j >>> 8 & 255; m[47] = j & 255;
+            H.set(IV); blk(H, m, 0); out(H, ks, 0);
+            for (var i = 0; i < 32 && o + i < n; i++) r[o + i] = data[12 + o + i] ^ ks[i];
+        }
+        return r;
+    }
+    window.TTHKhoa = {
+        kiemTra: function (pw, cfg) { return moKhoa(pw, cfg).then(function (k) { return !!k; }); },
+        daMo: function () { return unlocked; }
+    };
+
+    // ---------------- chặn nút xem lời giải tới khi nhập đúng mật khẩu ----------------
+    var unlocked = false, pending = null, box = null, inp = null, err = null, okBtn = null, busy = false, fails = 0, waitUntil = 0;
+    if (!CFG) return;                                       // trang chỉ dùng bộ kiểm tra mật khẩu (vd làm lại đề)
+    var RE_ALL = /(tất cả|toàn bộ)/i, RE_SOL = /(lời giải|đáp án)/i;
+    function isGate(b) {
+        var t = b.textContent || '';
+        if (!(b.closest(CFG.g) || (CFG.r && RE_ALL.test(t) && RE_SOL.test(t)))) return false;
+        var c = b.closest('.slide, .q, .question');            // nút của một câu: chỉ chặn khi câu đó có lời giải bị khóa
+        return c ? !!c.querySelector('[data-sol]') : true;
+    }
+    function moTatCa(kE) {
+        unlocked = true;
+        var ds = [];
+        Array.prototype.forEach.call(document.querySelectorAll('[data-sol]'), function (el) {
+            try { el.innerHTML = deUtf8(giaiMa(kE, b64(el.getAttribute('data-sol')))); }
+            catch (e) { el.innerHTML = '<i>Không giải mã được lời giải.</i>'; }
+            el.removeAttribute('data-sol');
+            if (!el.classList.contains('tex2jax_ignore')) ds.push(el);
+        });
+        if (CFG.t && ds.length) {
+            var go = function () {
+                if (!(window.MathJax && MathJax.startup && MathJax.startup.promise && MathJax.typesetPromise)) { setTimeout(go, 150); return; }
+                MathJax.startup.promise = MathJax.startup.promise
+                    .then(function () { return MathJax.typesetPromise(ds); })
+                    .then(function () { ds.forEach(function (d) { d.setAttribute('data-ts', '1'); }); if (typeof initMedia === 'function') initMedia(); })
+                    .catch(function (e) { console.warn(e); });
+            };
+            go();
+        }
+        try { document.dispatchEvent(new CustomEvent('tth-sol-mo')); } catch (e) { /* trình duyệt cũ */ }
+    }
+    function build() {
+        if (box) return;
+        box = document.createElement('div');
+        box.className = 'lz-lock';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.innerHTML = '<div class="lz-lock-box"><h4>🔒 Mở khóa lời giải</h4>' +
+            '<p>Nhập mật khẩu của giáo viên để xem ' + (CFG.m === 'exam' || CFG.m === 'quiz' ? 'đáp án và lời giải' : 'lời giải') + '.</p>' +
+            '<input type="password" autocomplete="off" placeholder="Mật khẩu…">' +
+            '<div class="lz-lock-err"></div>' +
+            '<div class="lz-lock-btns"><button type="button" class="cancel">Hủy</button><button type="button" class="ok">Mở khóa</button></div></div>';
+        document.body.appendChild(box);
+        inp = box.querySelector('input');
+        err = box.querySelector('.lz-lock-err');
+        okBtn = box.querySelector('.ok');
+        okBtn.onclick = submit;
+        box.querySelector('.cancel').onclick = close;
+        box.addEventListener('click', function (e) { if (e.target === box) close(); });
+        inp.addEventListener('keydown', function (e) {
+            e.stopPropagation();
+            if (e.key === 'Enter') { e.preventDefault(); submit(); }
+            else if (e.key === 'Escape') { e.preventDefault(); close(); }
+        });
+    }
+    function open(btn) {
+        build();
+        pending = btn;
+        inp.value = ''; inp.classList.remove('bad'); err.textContent = ''; err.className = 'lz-lock-err';
+        box.classList.add('open');
+        setTimeout(function () { try { inp.focus(); } catch (e) {} }, 30);
+    }
+    function close() { if (box) box.classList.remove('open'); pending = null; }
+    function bad(msg) {
+        err.className = 'lz-lock-err';
+        err.textContent = msg;
+        inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad');
+        try { inp.select(); } catch (e) {}
+    }
+    function submit() {
+        if (busy) return;
+        var now = Date.now();
+        if (now < waitUntil) { bad('Nhập sai nhiều lần. Chờ ' + Math.ceil((waitUntil - now) / 1000) + ' giây rồi thử lại.'); return; }
+        if (!normPw(inp.value)) { bad('Hãy nhập mật khẩu.'); return; }
+        busy = true; okBtn.disabled = true;
+        err.className = 'lz-lock-err wait'; err.textContent = 'Đang kiểm tra…';
+        moKhoa(inp.value, CFG).then(function (k) {
+            busy = false; okBtn.disabled = false;
+            if (!k) {
+                fails++;
+                if (fails >= 5) { fails = 0; waitUntil = Date.now() + 30000; bad('Nhập sai 5 lần. Chờ 30 giây rồi thử lại.'); }
+                else bad('Mật khẩu không đúng!');
+                return;
+            }
+            moTatCa(k.e);
+            var b = pending;
+            close();
+            if (b && document.contains(b)) b.click();          // làm tiếp việc của nút vừa bấm
+        }, function (e) {
+            busy = false; okBtn.disabled = false;
+            bad('Không kiểm tra được mật khẩu: ' + (e && e.message ? e.message : e));
+        });
+    }
+    // pha bắt (capture) chạy TRƯỚC các trình xử lý của trang nên chặn được cả nút gắn trực tiếp / onclick
+    document.addEventListener('click', function (e) {
+        if (unlocked || !e.target || !e.target.closest) return;
+        var b = e.target.closest('button, a, [role="button"], input[type="button"]');
+        if (!b || !isGate(b)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        open(b);
+    }, true);
+})();
+</script>
+<script>
+(function () {
+    var timer = 0, TAG = { '1': 'TN', '2': 'ĐS', '3': 'TLN', '4': 'TL' };
+    function setText(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+    function renumber() {
+        var secs = document.querySelectorAll('section.part[data-off]');
+        var all = document.querySelectorAll('.question');
+        var shown = {}, tag = {}, per = false;
+        Array.prototype.forEach.call(secs, function (sec) {
+            var off = parseInt(sec.getAttribute('data-off'), 10) || 0;
+            if (sec.getAttribute('data-cont') === '0') per = true;
+            var qs = sec.querySelectorAll('.question');
+            Array.prototype.forEach.call(qs, function (q, i) {
+                var want = String(off + i + 1);
+                setText(q.querySelector('.qno'), want);
+                shown[q.getAttribute('data-id')] = want;
+                tag[q.getAttribute('data-id')] = TAG[sec.getAttribute('data-part')] || '';
+            });
+        });
+        // lưới mục lục (được dựng lại mỗi lần mở): nhãn theo số đã hiển thị
+        var btns = document.querySelectorAll('#tocGrid .tocitem');
+        Array.prototype.forEach.call(btns, function (b, i) {
+            var q = all[i]; if (!q) return;
+            var id = q.getAttribute('data-id'), n = shown[id]; if (!n) return;
+            setText(b, per ? tag[id] + n : n);
+            var t = b.getAttribute('title') || '';
+            var nt = t.replace(/^Câu \d+( \([^)]*\))?/, 'Câu ' + n + (per ? ' (' + tag[id] + ')' : ''));
+            if (nt !== t) b.setAttribute('title', nt);
+        });
+        var lb = document.querySelector('label[for="navNum"]');
+        if (lb && per) { setText(lb, 'Thứ tự'); lb.title = 'Nhảy tới câu thứ n trong toàn bộ đề'; }
+    }
+    function later() { clearTimeout(timer); timer = setTimeout(renumber, 30); }
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
+    document.addEventListener('click', later, true);
+    window.addEventListener('load', later);
+    [100, 500, 1500, 3000].forEach(function (ms) { setTimeout(renumber, ms); });
+    renumber();
+})();
+</script>
+</body>
+</html>
