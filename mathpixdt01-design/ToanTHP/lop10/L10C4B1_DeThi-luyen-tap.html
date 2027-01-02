@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="xuat-de" content="khong-loi-giai">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toán 10 · CÁC KHÁI NIỆM MỞ ĐẦU - Luyện tập</title>
+    <style>
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f7fbff; color: #1c2b3a; line-height: 1.6; }
+ 
+        .topbar { position: sticky; top: 0; z-index: 50; background: #1e88e5; color: #fff; padding: 8px 14px 6px; box-shadow: 0 2px 6px rgba(30,136,229,.25); }
+        .topbar .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; max-width: 820px; margin: auto; }
+        .topbar h1 { margin: 0; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+        .stats { font-size: 13px; opacity: .95; }
+        .bar { max-width: 820px; margin: 6px auto 0; height: 6px; background: rgba(255,255,255,.35); border-radius: 3px; overflow: hidden; }
+        .bar > i { display: block; height: 100%; width: 0; background: #fff; transition: width .3s; }
+        .tbtn { background: #fff; color: #1565c0; border: none; border-radius: 4px; padding: 5px 12px; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .tbtn:hover { background: #e3f0fb; }
+ 
+        main { max-width: 820px; margin: auto; padding: 14px; }
+        details.settings { background: #fff; border: 1px solid #b3d4fc; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; }
+        details.settings summary { cursor: pointer; font-weight: bold; color: #1565c0; }
+        .setrow { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 6px; font-size: 14px; }
+        .setrow label { cursor: pointer; }
+        .setbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .sbtn { background: #1e88e5; color: #fff; border: none; border-radius: 4px; padding: 7px 14px; cursor: pointer; font-weight: bold; }
+        .sbtn:hover { background: #1565c0; }
+        .sbtn.warn { background: #ef6c00; }
+        .sbtn.warn:hover { background: #e65100; }
+        #note { font-size: 12px; color: #8a5a00; margin-top: 6px; min-height: 1em; }
+ 
+        h3.parttitle { color: #1565c0; border-bottom: 2px solid #b3d4fc; padding-bottom: 5px; margin: 26px 0 12px; text-transform: uppercase; font-size: 17px; }
+ 
+        .question { background: #eef6fc; border: 2px solid #b3d4fc; border-radius: 6px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+        .question:not(.shown) { display: none; }
+        .question.s-correct { border-color: #28a745; }
+        .question.s-wrong { border-color: #dc3545; }
+        .question.s-partial { border-color: #ff9800; }
+        .hide-done .question.done-hide { display: none; }
+        .qtext { margin-bottom: 12px; word-wrap: break-word; }
+        mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+ 
+        #moreWrap { text-align: center; margin: 6px 0 26px; }
+        #moreBtn { background: #fff; color: #1565c0; border: 2px dashed #1e88e5; border-radius: 6px; padding: 10px 22px; font-weight: bold; cursor: pointer; }
+        #moreBtn:hover { background: #e3f0fb; }
+ 
+        .opt { display: flex; gap: 8px; align-items: flex-start; background: #fff; border: 1px solid #b3d4fc; border-radius: 4px; padding: 9px 11px; margin: 7px 0; cursor: pointer; transition: .2s; }
+        .opt:hover:not(.locked) { background: #e3f0fb; border-color: #1e88e5; }
+        .opt:focus-visible, .tfb button:focus-visible { outline: 3px solid #ff9800; outline-offset: 1px; }
+        .opt.locked { cursor: default; }
+        .opt.locked:not(.correct):not(.wrong) { opacity: .55; }
+        .opt.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .lab { font-weight: bold; min-width: 1.7em; }
+        .ob { flex: 1; min-width: 0; overflow-x: auto; }
+ 
+        .tfrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid #b3d4fc; border-radius: 4px; padding: 8px 10px; margin: 7px 0; }
+        .tfrow.r-ok { border-color: #28a745; }
+        .tfrow.r-bad { border-color: #dc3545; }
+        .tfc { flex: 1 1 60%; min-width: 0; overflow-x: auto; }
+        .tfb { display: flex; gap: 8px; }
+        .tfb button { padding: 6px 16px; font-weight: bold; border: 2px solid #b3d4fc; background: #fff; border-radius: 5px; cursor: pointer; }
+        .tfb button:hover:not(:disabled) { background: #e3f0fb; }
+        .tfb button:disabled { cursor: default; }
+        .tfb button.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .tfb button.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+ 
+        .shortrow { display: flex; gap: 8px; flex-wrap: wrap; }
+        .sans { width: 190px; max-width: 100%; padding: 9px 12px; font-size: 18px; font-weight: bold; border: 2px solid #1e88e5; border-radius: 5px; color: #1565c0; }
+        .sans.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .sans.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .chk { background: #ffc107; border: none; border-radius: 5px; padding: 0 18px; font-weight: bold; cursor: pointer; min-height: 42px; }
+        .chk:disabled { background: #ccc; cursor: default; }
+        .true-ans { margin-top: 10px; color: #28a745; font-weight: bold; }
+ 
+        .fb { margin-top: 8px; font-weight: bold; min-height: 1.2em; }
+        .f-correct { color: #28a745; } .f-wrong { color: #dc3545; } .f-partial { color: #ef6c00; }
+        .qtools { margin-top: 6px; }
+        .sol-btn { background: #17a2b8; color: #fff; border: none; border-radius: 4px; padding: 6px 14px; cursor: pointer; font-weight: bold; }
+        .sol-btn:hover { background: #138496; }
+        .solution-box { display: none; margin-top: 12px; padding: 14px; background: #e8f4fc; border-left: 5px solid #0288d1; border-radius: 4px; overflow-x: auto; }
+ 
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px; }
+        .modal.open { display: flex; }
+        .mbox { background: #fff; border-radius: 10px; width: 100%; max-width: 440px; padding: 22px 22px 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-height: 92vh; overflow-y: auto; }
+        .mbox h2 { margin: 0 0 4px; color: #1565c0; }
+        .bigscore { font-size: 40px; font-weight: bold; color: #e53935; line-height: 1.2; }
+        .pct { font-size: 18px; color: #555; margin-bottom: 6px; }
+        #sumMsg { margin: 4px 0 10px; color: #333; }
+        .plist { list-style: none; padding: 0; margin: 10px 0 14px; text-align: left; }
+        .plist li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed #cfe0f1; padding: 6px 0; font-size: 14px; }
+        .mbtns { display: flex; flex-direction: column; gap: 8px; }
+ 
+        /* --- SVG / ẢNH + KHUNG ZOOM DÙNG CHUNG (khung tự co giãn, không đặt chiều cao cố định) --- */
+        :root {
+            --zoom-accent: #1e88e5; --zoom-accent-hover: #1565c0;
+            --zoom-border: #b3d4fc; --zoom-bar-bg: #eef6fc; --zoom-max-h: none;
+        }
+        svg { max-width: 100%; height: auto; display: block; margin: 10px auto; overflow: visible; }
+        svg text { font-family: Arial, sans-serif; }
+        img { max-width: 100%; height: auto; }
+        .zoom-container { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; }
+        .zoom-viewport {
+            flex: 1 1 auto; min-width: 0;
+            overflow: auto; -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--zoom-border); border-radius: 4px; background: #fff;
+            box-sizing: border-box; padding: 4px;
+        }
+        /* chỉ giới hạn chiều cao và giữ cuộn bên trong khi ảnh đang được phóng to */
+        .zoom-viewport.can-pan { cursor: grab; max-height: var(--zoom-max-h); overscroll-behavior: contain; }
+        .zoom-viewport.dragging { cursor: grabbing; user-select: none; }
+        .zoom-toolbar { display: flex; flex-direction: column; gap: 5px; background: var(--zoom-bar-bg); padding: 5px; border-radius: 4px; border: 1px solid var(--zoom-border); flex-shrink: 0; }
+        .zoom-btn { background: var(--zoom-accent); color: #fff; border: none; padding: 6px 10px; font-size: 14px; border-radius: 4px; cursor: pointer; transition: background .2s, opacity .2s; white-space: nowrap; }
+        .zoom-btn:hover:not(:disabled) { background: var(--zoom-accent-hover); }
+        .zoom-btn:disabled { background: #ccc; cursor: not-allowed; opacity: .6; }
+        .zoom-media { display: block; margin: 0 auto; max-width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+        .zoom-media.zoomed { width: var(--zw) !important; max-width: none !important; height: auto !important; }
+        /* --- BẢNG DÀI: bọc trong khung cuộn ngang, không làm tràn lề --- */
+        .table-scroll { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 10px 0; }
+        .table-scroll > table { margin: 0; max-width: 100%; border-collapse: collapse; }
+        .table-scroll th, .table-scroll td { overflow-wrap: break-word; }
+        /* .table-responsive do TeX2HTML tạo ra: trước đây chỉ mẫu làm bài có CSS này nên bảng rộng bị tràn ở trình chiếu / luyện tập */
+        .table-responsive { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 15px 0; }
+        /* --- BẢNG RỘNG TRÊN ĐIỆN THOẠI: gợi ý vuốt ngang, cột đầu cố định, xem toàn màn hình --- */
+        .tbl-box { position: relative; margin: 12px 0; max-width: 100%; min-width: 0; }
+        .tbl-box > .tbl-wrap { position: relative; }
+        .tbl-box .table-responsive, .tbl-box .table-scroll { margin: 0; }
+        .tbl-hint { display: none; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 12.5px; color: #5f7b94; }
+        .tbl-box.has-scroll > .tbl-hint { display: flex; }
+        .tbl-open { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--zoom-border); background: var(--zoom-bar-bg); color: var(--zoom-accent-hover); cursor: pointer; white-space: nowrap; }
+        .tbl-fade { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 30px; pointer-events: none; background: linear-gradient(to right, rgba(255,255,255,0), rgba(120,140,160,.28)); }
+        .tbl-box.has-scroll:not(.at-end) .tbl-fade { display: block; }
+        .tbl-box.has-scroll table.sticky-first tr > :first-child { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 2px 0 4px -2px rgba(0,0,0,.35); }
+        @media (max-width: 600px) {
+            .tbl-box td, .tbl-box th { font-size: 14px; padding: 4px 7px !important; }
+        }
+        #tblOverlay { position: fixed; inset: 0; z-index: 99999; background: #fff; display: none; flex-direction: column; }
+        #tblOverlay.open { display: flex; }
+        .tbl-ov-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--zoom-bar-bg); border-bottom: 1px solid var(--zoom-border); }
+        .tbl-ov-bar .ttl { flex: 1; min-width: 0; font-size: 13px; font-weight: bold; color: #333; }
+        .tbl-ov-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px; touch-action: pan-x pan-y; }
+        .tbl-ov-body table { margin: 0; width: auto; max-width: none; border-collapse: collapse; font-size: calc(15px * var(--tbl-s, 1)); }
+        .tbl-ov-body td, .tbl-ov-body th { font-size: inherit !important; padding: 5px 9px; }
+
+        
+        /* ===== Bổ sung của bộ chuyển đổi TeX2HTML (PyQt6) ===== */
+        .tp { margin: 6px 0; }
+        .center { text-align: center; }
+        /* Huy hiệu mức độ khó (suy ra từ ID câu hỏi, HTML bài giảng) */
+        .lvl { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 12px; border: 1px solid; font-size: 12px; font-weight: bold; line-height: 1.6; white-space: nowrap; vertical-align: middle; cursor: help; }
+        .lvl .dots { letter-spacing: 1px; margin-right: 4px; }
+        .lvl.lv1 { background: #e6f4ea; border-color: #34a853; color: #1b6b32; }
+        .lvl.lv2 { background: #e3f0fb; border-color: #4a90d9; color: #0d47a1; }
+        .lvl.lv3 { background: #fff3e0; border-color: #fb8c00; color: #8a4b00; }
+        .lvl.lv4 { background: #fdeaea; border-color: #e53935; color: #a31515; }
+        .figure svg, .figure img { max-width: 100%; height: auto; }
+        .fig-error { color: #b00020; border: 1px dashed #b00020; padding: 6px 10px; text-align: center; margin: 8px 0; font-size: 14px; }
+        .fbox { border: 1px solid currentColor; padding: 0 4px; }
+        blockquote { margin: 8px 20px; }
+        img { max-width: 100%; height: auto; }
+        ul, ol { margin: 6px 0; padding-left: 24px; }
+        ul.desc, li.cl { list-style: none; }
+        li.cl .lbl { font-weight: bold; margin-right: .4em; }
+        ol[class^="paren-"] { list-style: none; counter-reset: pc; padding-left: 2.2em; }
+        ol[class^="paren-"] > li { counter-increment: pc; position: relative; margin: 4px 0; }
+        ol[class^="paren-"] > li::before { position: absolute; left: -2.2em; width: 2em; text-align: right; font-weight: bold; }
+        ol.paren-a > li::before { content: counter(pc, lower-alpha) ")"; }
+        ol.paren-A > li::before { content: counter(pc, upper-alpha) ")"; }
+        ol.paren-i > li::before { content: counter(pc, lower-roman) ")"; }
+        ol.paren-I > li::before { content: counter(pc, upper-roman) ")"; }
+        ol.paren-1 > li::before { content: counter(pc, decimal) ")"; }
+        table.tex-table { border-collapse: collapse; margin: 8px auto; }
+        table.tex-table td { padding: 4px 10px; }
+        table.tex-table.bordered td { border: 1px solid #555; }
+        .tex-fa { margin: 0 .25em; font-style: normal; }
+        .nbox { border: 1px solid #b3d4fc; border-left: 4px solid #1e88e5; border-radius: 6px; margin: 8px 0; background: #f7fbff; text-align: left; }
+        .nbox-h { font-weight: bold; padding: 4px 10px; background: #e8f4fc; border-radius: 6px 6px 0 0; }
+        .nbox-b { padding: 2px 10px 6px; }
+        .nbox-sub { font-weight: normal; font-style: italic; }
+        .nbox.n-k-def { border-left-color: #1e88e5; }
+        .nbox.n-k-thm { border-left-color: #8e44ad; }
+        .nbox.n-k-note { border-left-color: #43a047; }
+        .nbox.n-k-warn { border-left-color: #e53935; }
+        .nbox.n-k-key { border-left-color: #fb8c00; }
+        .nbox.n-k-sum { border-left-color: #00838f; }
+        .nbox.n-k-try, .nbox.n-k-ask { border-left-color: #6d4c41; }
+
+
+ 
+        /* ---- THANH ĐIỀU HƯỚNG CỐ ĐỊNH Ở CUỐI TRANG (kèm footer) ---- */
+        body { padding-bottom: 64px; }
+        .question { scroll-margin-top: 84px; }
+        .question.flash { animation: flash 1.6s ease; }
+        @keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,152,0,0); } 30% { box-shadow: 0 0 0 6px rgba(255,152,0,.7); } }
+        .navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 2px solid #b3d4fc; box-shadow: 0 -2px 8px rgba(0,0,0,.08); padding: 6px 12px; }
+        .navin { max-width: 820px; margin: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nbtn { background: #1e88e5; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap; }
+        .nbtn:hover { background: #1565c0; }
+        .jump { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #1565c0; font-weight: bold; white-space: nowrap; }
+        .jump input { width: 62px; padding: 5px 6px; border: 2px solid #1e88e5; border-radius: 4px; font-size: 14px; text-align: center; }
+        .nav-credit { margin-left: auto; font-size: 12px; color: #5f7b94; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40%; }
+        .nav-credit:empty { display: none; }
+        #tocModal .mbox { max-width: 540px; }
+        .tocleg { display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; margin: 8px 0 10px; font-size: 12px; }
+        .tocleg span { padding: 1px 9px; border: 2px solid; border-radius: 12px; }
+        .tocgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 7px; margin-bottom: 14px; }
+        .tocitem { min-height: 40px; border: 2px solid; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
+        .tocitem:hover { filter: brightness(.94); }
+        .t-none { background: #e2eefb; border-color: #1e88e5; color: #0d47a1; }
+        .t-correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .t-wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .t-partial { background: #fff3cd; border-color: #ff9800; color: #7a4b00; }
+        @media (max-width: 600px) {
+            main { padding: 10px; } .question { padding: 10px; } .tfc { flex-basis: 100%; }
+            body { padding-bottom: 92px; }
+            .navin { justify-content: center; }
+            .nav-credit { flex-basis: 100%; max-width: 100%; margin-left: 0; text-align: center; font-size: 11px; }
+        }
+    </style>
+ 
+    <script>
+        window.MathJax = {
+          tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']], processEscapes: true, macros: {"wideparen": ["\\overset{\\frown}{#1}", 1], "overarc": ["\\overset{\\frown}{#1}", 1], "colorInterval": "white", "skipInterval": "0.4cm", "Interval": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw[color=\\colorInterval] decorate[decoration={ticks,amplitude=3pt,segment length=1mm}] {(a)--(b)};\n", 4], "IntervalR": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,-3pt) -- (3pt,3pt);\n }}] {(a)--(b)};\n", 4], "IntervalL": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw decorate[decoration={\n\t\tmarkings,\n\t\tmark=between positions 0 and 1 step 1mm\n with\n {\n\t\t\\draw[color=\\colorInterval] (-3pt,3pt) -- (3pt,-3pt);\n }\n\t\t}\n\t\t] {(a)--(b)};\n", 4], "IntervalLF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\fill[pattern=north west lines,pattern color=\\colorInterval](#2,-3pt)rectangle(#4,3pt);\n", 4], "IntervalRF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\fill[pattern=north east lines,pattern color=\\colorInterval](#2,-3pt)rectangle(#4,3pt);\n", 4], "pre": "0", "next": "2", "IntervalLR": ["\n\\def\\pre{#1}\n\\def\\next{#2}\n", 2], "IntervalG": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw[color=\\colorInterval] decorate[decoration={ticks,amplitude=3pt,segment length=1mm}] {(a)--(b)};\n", 4], "IntervalGL": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,3pt) -- (3pt,-3pt);\n }}] {(a)--(b)};\n", 4], "IntervalGR": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,-3pt) -- (3pt,3pt);\n }}] {(a)--(b)};\n", 4], "IntervalGLF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\fill[pattern=north west lines,pattern color=\\colorInterval](\\pre,-3pt)rectangle(\\next,3pt);\n", 4], "IntervalGRF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\fill[pattern=north east lines,pattern color=\\colorInterval](\\pre,-3pt)rectangle(\\next,3pt);\n", 4], "tikzsetnextfilename": ["", 1], "sotracnghiem": "12", "sodungsai": "4", "sotrln": "5", "sotuluan": "7"} },
+          startup: { typeset: false },
+          options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+</head>
+<body>
+    <div class="topbar">
+        <div class="row">
+            <h1>Toán 10 · CÁC KHÁI NIỆM MỞ ĐẦU</h1>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="stats" id="stStats"></span>
+                <button type="button" class="tbtn" id="btnResult">Kết quả</button>
+            </div>
+        </div>
+        <div class="bar"><i id="barFill"></i></div>
+    </div>
+ 
+    <main>
+        <details class="settings">
+            <summary>⚙ Tuỳ chọn luyện tập</summary>
+            <div class="setrow">
+                <label><input type="checkbox" id="optSQ"> Trộn thứ tự câu hỏi</label>
+                <label><input type="checkbox" id="optSC"> Trộn thứ tự phương án (phần 1)</label>
+                <label><input type="checkbox" id="optHide"> Ẩn các câu đã làm đúng</label>
+            </div>
+            <div class="setbtns">
+                <button type="button" class="sbtn" id="btnRetry">Làm lại câu chưa đúng</button>
+                <button type="button" class="sbtn warn" id="btnRestart">Làm lại từ đầu</button>
+            </div>
+            <div id="note"></div>
+        </details>
+ 
+        <section class="part" data-part="1" data-off="0" data-cont="1"><h3 class="parttitle">PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn</h3><div class="qlist"><div class="question" id="q_P1_1" data-id="P1_1" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">1</span>:</b> Vectơ có điểm đầu $D$, điểm cuối $E$ được kí hiệu là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\overrightarrow{ED}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\overrightarrow{DE}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\overline{DE}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\left| \overrightarrow{DE}\right| $</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_2" data-id="P1_2" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">2</span>:</b> Cho hình bình hành $ABCD$. Có bao nhiêu vectơ khác vectơ-không cùng phương với $\overrightarrow{AB}$ (không kể chính $\overrightarrow{AB}$) có điểm đầu và cuối là các đỉnh của hình bình hành?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$3$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$4$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$6$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$5$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_3" data-id="P1_3" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">3</span>:</b> Cho ba điểm $M, N, P$ thẳng hàng, trong đó $N$ nằm giữa hai điểm $M$ và $P$. Khi đó cặp vectơ nào sau đây cùng hướng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\overrightarrow{MP}$ và $\overrightarrow{PN}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\overrightarrow{MN}$ và $\overrightarrow{PN}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\overrightarrow{NP}$ và $\overrightarrow{NM}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\overrightarrow{MN}$ và $\overrightarrow{MP}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_4" data-id="P1_4" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">4</span>:</b> Cho lục giác đều $ABCDEF$ tâm $O$. Hãy tìm các vectơ khác vectơ-không có điểm đầu, điểm cuối là đỉnh của lục giác và tâm $O$ sao cho bằng với $\overrightarrow{AB}$.</div><div class="tp"><div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="119.389pt" height="105.282pt" viewBox="0 0 119.389 105.282" version="1.2"><defs><g><symbol overflow="visible" id="f1_glyph0-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f1_glyph0-1"><path style="stroke:none;" d="M 1.766 -1.141 C 1.375 -0.469 0.984 -0.344 0.547 -0.312 C 0.438 -0.297 0.344 -0.297 0.344 -0.109 C 0.344 -0.047 0.391 0 0.469 0 C 0.734 0 1.047 -0.031 1.328 -0.031 C 1.656 -0.031 2 0 2.312 0 C 2.375 0 2.5 0 2.5 -0.188 C 2.5 -0.297 2.406 -0.312 2.344 -0.312 C 2.109 -0.328 1.875 -0.406 1.875 -0.656 C 1.875 -0.766 1.938 -0.875 2.016 -1.016 L 2.766 -2.281 L 5.25 -2.281 C 5.266 -2.078 5.406 -0.734 5.406 -0.641 C 5.406 -0.344 4.891 -0.312 4.703 -0.312 C 4.562 -0.312 4.453 -0.312 4.453 -0.109 C 4.453 0 4.578 0 4.594 0 C 5 0 5.438 -0.031 5.828 -0.031 C 6.078 -0.031 6.703 0 6.953 0 C 7.016 0 7.125 0 7.125 -0.203 C 7.125 -0.312 7.031 -0.312 6.906 -0.312 C 6.297 -0.312 6.297 -0.375 6.266 -0.656 L 5.656 -6.844 C 5.641 -7.047 5.641 -7.078 5.469 -7.078 C 5.312 -7.078 5.266 -7.016 5.219 -6.906 Z M 2.953 -2.594 L 4.906 -5.859 L 5.219 -2.594 Z M 2.953 -2.594 " /></symbol><symbol overflow="visible" id="f1_glyph0-2"><path style="stroke:none;" d="M 1.578 -0.766 C 1.484 -0.391 1.469 -0.312 0.688 -0.312 C 0.516 -0.312 0.422 -0.312 0.422 -0.109 C 0.422 0 0.5 0 0.688 0 L 4.219 0 C 5.781 0 6.938 -1.172 6.938 -2.141 C 6.938 -2.844 6.375 -3.422 5.406 -3.531 C 6.438 -3.719 7.484 -4.453 7.484 -5.391 C 7.484 -6.125 6.828 -6.75 5.641 -6.75 L 2.312 -6.75 C 2.125 -6.75 2.031 -6.75 2.031 -6.562 C 2.031 -6.453 2.109 -6.453 2.297 -6.453 C 2.328 -6.453 2.516 -6.453 2.688 -6.422 C 2.859 -6.406 2.953 -6.406 2.953 -6.266 C 2.953 -6.234 2.938 -6.203 2.906 -6.078 Z M 3.078 -3.625 L 3.688 -6.078 C 3.781 -6.422 3.797 -6.453 4.219 -6.453 L 5.5 -6.453 C 6.375 -6.453 6.578 -5.859 6.578 -5.438 C 6.578 -4.562 5.734 -3.625 4.516 -3.625 Z M 2.625 -0.312 C 2.5 -0.312 2.469 -0.312 2.406 -0.312 C 2.312 -0.328 2.281 -0.344 2.281 -0.422 C 2.281 -0.438 2.281 -0.469 2.328 -0.641 L 3.016 -3.406 L 4.891 -3.406 C 5.828 -3.406 6.016 -2.672 6.016 -2.25 C 6.016 -1.266 5.141 -0.312 3.969 -0.312 Z M 2.625 -0.312 " /></symbol><symbol overflow="visible" id="f1_glyph0-3"><path style="stroke:none;" d="M 7.516 -6.875 C 7.516 -6.906 7.5 -6.969 7.406 -6.969 C 7.375 -6.969 7.375 -6.969 7.266 -6.859 L 6.562 -6.094 C 6.484 -6.234 6.016 -6.969 4.922 -6.969 C 2.719 -6.969 0.5 -4.781 0.5 -2.5 C 0.5 -0.859 1.656 0.219 3.172 0.219 C 4.031 0.219 4.781 -0.172 5.312 -0.641 C 6.234 -1.438 6.406 -2.344 6.406 -2.375 C 6.406 -2.469 6.297 -2.469 6.281 -2.469 C 6.219 -2.469 6.172 -2.453 6.156 -2.375 C 6.062 -2.094 5.828 -1.391 5.156 -0.812 C 4.469 -0.25 3.844 -0.094 3.328 -0.094 C 2.438 -0.094 1.391 -0.609 1.391 -2.141 C 1.391 -2.703 1.609 -4.312 2.594 -5.469 C 3.188 -6.172 4.125 -6.672 5 -6.672 C 6.016 -6.672 6.594 -5.906 6.594 -4.75 C 6.594 -4.359 6.562 -4.359 6.562 -4.25 C 6.562 -4.156 6.672 -4.156 6.719 -4.156 C 6.844 -4.156 6.844 -4.172 6.891 -4.359 Z M 7.516 -6.875 " /></symbol><symbol overflow="visible" id="f1_glyph0-4"><path style="stroke:none;" d="M 1.578 -0.766 C 1.469 -0.391 1.453 -0.312 0.672 -0.312 C 0.5 -0.312 0.391 -0.312 0.391 -0.125 C 0.391 0 0.484 0 0.672 0 L 3.953 0 C 6 0 7.953 -2.094 7.953 -4.25 C 7.953 -5.641 7.109 -6.75 5.625 -6.75 L 2.297 -6.75 C 2.109 -6.75 2 -6.75 2 -6.562 C 2 -6.453 2.094 -6.453 2.297 -6.453 C 2.422 -6.453 2.594 -6.438 2.719 -6.422 C 2.875 -6.406 2.938 -6.375 2.938 -6.266 C 2.938 -6.234 2.922 -6.203 2.891 -6.078 Z M 3.703 -6.078 C 3.797 -6.422 3.812 -6.453 4.25 -6.453 L 5.297 -6.453 C 6.266 -6.453 7.094 -5.922 7.094 -4.625 C 7.094 -4.141 6.891 -2.516 6.047 -1.422 C 5.766 -1.062 4.984 -0.312 3.766 -0.312 L 2.656 -0.312 C 2.516 -0.312 2.5 -0.312 2.438 -0.312 C 2.328 -0.328 2.297 -0.344 2.297 -0.422 C 2.297 -0.438 2.297 -0.469 2.359 -0.641 Z M 3.703 -6.078 " /></symbol><symbol overflow="visible" id="f1_glyph0-5"><path style="stroke:none;" d="M 7 -2.297 C 7.016 -2.359 7.047 -2.422 7.047 -2.438 C 7.047 -2.453 7.047 -2.547 6.938 -2.547 C 6.844 -2.547 6.828 -2.5 6.812 -2.438 C 6.156 -0.969 5.797 -0.312 4.109 -0.312 L 2.656 -0.312 C 2.516 -0.312 2.5 -0.312 2.438 -0.312 C 2.344 -0.328 2.312 -0.344 2.312 -0.422 C 2.312 -0.438 2.312 -0.469 2.359 -0.641 L 3.031 -3.344 L 4.016 -3.344 C 4.859 -3.344 4.859 -3.141 4.859 -2.891 C 4.859 -2.812 4.859 -2.703 4.781 -2.406 C 4.766 -2.359 4.75 -2.328 4.75 -2.297 C 4.75 -2.25 4.797 -2.188 4.891 -2.188 C 4.969 -2.188 5 -2.234 5.031 -2.391 L 5.594 -4.703 C 5.594 -4.75 5.547 -4.812 5.484 -4.812 C 5.391 -4.812 5.375 -4.75 5.344 -4.625 C 5.141 -3.875 4.953 -3.656 4.047 -3.656 L 3.109 -3.656 L 3.703 -6.031 C 3.797 -6.375 3.812 -6.422 4.25 -6.422 L 5.641 -6.422 C 6.844 -6.422 7.141 -6.125 7.141 -5.328 C 7.141 -5.078 7.141 -5.062 7.094 -4.797 C 7.094 -4.734 7.094 -4.672 7.094 -4.625 C 7.094 -4.562 7.125 -4.5 7.203 -4.5 C 7.312 -4.5 7.328 -4.562 7.344 -4.75 L 7.547 -6.453 C 7.578 -6.719 7.531 -6.719 7.281 -6.719 L 2.281 -6.719 C 2.094 -6.719 1.984 -6.719 1.984 -6.531 C 1.984 -6.422 2.078 -6.422 2.266 -6.422 C 2.625 -6.422 2.906 -6.422 2.906 -6.234 C 2.906 -6.203 2.906 -6.188 2.859 -6 L 1.547 -0.766 C 1.453 -0.391 1.438 -0.312 0.656 -0.312 C 0.484 -0.312 0.375 -0.312 0.375 -0.125 C 0.375 0 0.469 0 0.656 0 L 5.781 0 C 6.016 0 6.016 -0.016 6.094 -0.172 Z M 7 -2.297 " /></symbol><symbol overflow="visible" id="f1_glyph0-6"><path style="stroke:none;" d="M 3 -3.219 L 3.953 -3.219 C 4.703 -3.219 4.781 -3.062 4.781 -2.766 C 4.781 -2.703 4.781 -2.578 4.703 -2.281 C 4.688 -2.234 4.672 -2.203 4.672 -2.172 C 4.672 -2.094 4.734 -2.062 4.797 -2.062 C 4.891 -2.062 4.891 -2.094 4.938 -2.266 L 5.484 -4.406 C 5.516 -4.516 5.516 -4.547 5.516 -4.562 C 5.516 -4.594 5.5 -4.672 5.406 -4.672 C 5.297 -4.672 5.297 -4.625 5.25 -4.469 C 5.047 -3.703 4.812 -3.516 3.969 -3.516 L 3.078 -3.516 L 3.703 -6.031 C 3.797 -6.375 3.812 -6.422 4.25 -6.422 L 5.547 -6.422 C 6.766 -6.422 7 -6.094 7 -5.328 C 7 -5.109 7 -5.062 6.969 -4.797 C 6.938 -4.672 6.938 -4.656 6.938 -4.625 C 6.938 -4.562 6.969 -4.5 7.062 -4.5 C 7.172 -4.5 7.188 -4.562 7.203 -4.75 L 7.391 -6.453 C 7.422 -6.719 7.375 -6.719 7.125 -6.719 L 2.281 -6.719 C 2.094 -6.719 1.984 -6.719 1.984 -6.531 C 1.984 -6.422 2.078 -6.422 2.266 -6.422 C 2.625 -6.422 2.906 -6.422 2.906 -6.234 C 2.906 -6.203 2.906 -6.188 2.859 -6 L 1.547 -0.766 C 1.453 -0.391 1.438 -0.312 0.656 -0.312 C 0.484 -0.312 0.375 -0.312 0.375 -0.125 C 0.375 0 0.5 0 0.531 0 C 0.812 0 1.547 -0.031 1.828 -0.031 C 2.156 -0.031 2.984 0 3.297 0 C 3.391 0 3.516 0 3.516 -0.188 C 3.516 -0.266 3.453 -0.281 3.453 -0.297 C 3.422 -0.312 3.406 -0.312 3.172 -0.312 C 2.953 -0.312 2.906 -0.312 2.656 -0.328 C 2.375 -0.359 2.344 -0.391 2.344 -0.531 C 2.344 -0.547 2.344 -0.609 2.391 -0.75 Z M 3 -3.219 " /></symbol><symbol overflow="visible" id="f1_glyph0-7"><path style="stroke:none;" d="M 7.312 -4.312 C 7.312 -5.906 6.266 -6.969 4.797 -6.969 C 2.656 -6.969 0.484 -4.734 0.484 -2.422 C 0.484 -0.781 1.594 0.219 3.016 0.219 C 5.109 0.219 7.312 -1.953 7.312 -4.312 Z M 3.078 -0.047 C 2.094 -0.047 1.406 -0.844 1.406 -2.141 C 1.406 -2.578 1.547 -4.031 2.297 -5.188 C 2.984 -6.219 3.953 -6.719 4.734 -6.719 C 5.547 -6.719 6.438 -6.172 6.438 -4.703 C 6.438 -3.984 6.172 -2.438 5.188 -1.219 C 4.719 -0.625 3.906 -0.047 3.078 -0.047 Z M 3.078 -0.047 " /></symbol></g></defs><g id="f1_surface1"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 59.784 -52.642 L 38.527 -15.818" transform="matrix(0.993226,0,0,-0.993226,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -20.512 36.823 C -20.512 37.236 -20.85 37.57 -21.259 37.57 C -21.672 37.57 -22.006 37.236 -22.006 36.823 C -22.006 36.414 -21.672 36.076 -21.259 36.076 C -20.85 36.076 -20.512 36.414 -20.512 36.823 Z M -20.512 36.823 " transform="matrix(0.993226,0,0,-0.993226,59.38064,52.284432)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-1" x="31.386" y="13.604" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 59.784 -52.642 L 81.045 -15.818" transform="matrix(0.993226,0,0,-0.993226,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 22.007 36.823 C 22.007 37.236 21.672 37.57 21.259 37.57 C 20.847 37.57 20.512 37.236 20.512 36.823 C 20.512 36.414 20.847 36.076 21.259 36.076 C 21.672 36.076 22.007 36.414 22.007 36.823 Z M 22.007 36.823 " transform="matrix(0.993226,0,0,-0.993226,59.38064,52.284432)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-2" x="79.663" y="13.604" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 59.784 -52.642 L 102.306 -52.642" transform="matrix(0.993226,0,0,-0.993226,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 43.268 -0.001 C 43.268 0.412 42.934 0.747 42.521 0.747 C 42.108 0.747 41.773 0.412 41.773 -0.001 C 41.773 -0.414 42.108 -0.748 42.521 -0.748 C 42.934 -0.748 43.268 -0.414 43.268 -0.001 Z M 43.268 -0.001 " transform="matrix(0.993226,0,0,-0.993226,59.38064,52.284432)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-3" x="104.058" y="55.665" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 59.784 -52.642 L 81.045 -89.465" transform="matrix(0.993226,0,0,-0.993226,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 22.007 -36.824 C 22.007 -36.411 21.672 -36.077 21.259 -36.077 C 20.847 -36.077 20.512 -36.411 20.512 -36.824 C 20.512 -37.237 20.847 -37.572 21.259 -37.572 C 21.672 -37.572 22.007 -37.237 22.007 -36.824 Z M 22.007 -36.824 " transform="matrix(0.993226,0,0,-0.993226,59.38064,52.284432)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-4" x="79.43" y="97.727" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 59.784 -52.642 L 38.527 -89.465" transform="matrix(0.993226,0,0,-0.993226,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -20.512 -36.824 C -20.512 -36.411 -20.85 -36.077 -21.259 -36.077 C -21.672 -36.077 -22.006 -36.411 -22.006 -36.824 C -22.006 -37.237 -21.672 -37.572 -21.259 -37.572 C -20.85 -37.572 -20.512 -37.237 -20.512 -36.824 Z M -20.512 -36.824 " transform="matrix(0.993226,0,0,-0.993226,59.38064,52.284432)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-5" x="31.159" y="97.727" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 59.784 -52.642 L 17.265 -52.642" transform="matrix(0.993226,0,0,-0.993226,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -41.773 -0.001 C -41.773 0.412 -42.107 0.747 -42.52 0.747 C -42.933 0.747 -43.267 0.412 -43.267 -0.001 C -43.267 -0.414 -42.933 -0.748 -42.52 -0.748 C -42.107 -0.748 -41.773 -0.414 -41.773 -0.001 Z M -41.773 -0.001 " transform="matrix(0.993226,0,0,-0.993226,59.38064,52.284432)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-6" x="6.943" y="55.665" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 38.527 -15.818 L 81.045 -15.818 L 102.306 -52.642 L 81.045 -89.465 L 38.527 -89.465 L 17.265 -52.642 L 38.527 -15.818" transform="matrix(0.993226,0,0,-0.993226,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 0.746 -0.001 C 0.746 0.412 0.411 0.747 -0.002 0.747 C -0.411 0.747 -0.749 0.412 -0.749 -0.001 C -0.749 -0.414 -0.411 -0.748 -0.002 -0.748 C 0.411 -0.748 0.746 -0.414 0.746 -0.001 Z M 0.746 -0.001 " transform="matrix(0.993226,0,0,-0.993226,59.38064,52.284432)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-7" x="55.469" y="64.112" /></g></g></svg></div></div></div></div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\overrightarrow{FO}$, $\overrightarrow{OC}$, $\overrightarrow{ED}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\overrightarrow{BO}$, $\overrightarrow{OC}$, $\overrightarrow{ED}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\overrightarrow{FO}$, $\overrightarrow{AC}$, $\overrightarrow{ED}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\overrightarrow{FO}$, $\overrightarrow{OC}$, $\overrightarrow{FD}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_5" data-id="P1_5" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">5</span>:</b> Mệnh đề nào sau đây <b>sai</b>?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$|\overrightarrow{A B}|=|\overrightarrow{B A}|$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">Vectơ $\overrightarrow{0}$ cùng hướng với mọi vectơ</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\overrightarrow{A A}=0$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">Vectơ $\overrightarrow{0}$ cùng phương với mọi vectơ</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_6" data-id="P1_6" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">6</span>:</b> Cho hình chữ nhật $ABCD$ có $AB=a$, $AD=2a$. Tính $\left|\overrightarrow{AC}\right|$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$3a$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\sqrt{5}a$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sqrt{2}a$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$2a$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_7" data-id="P1_7" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">7</span>:</b> Cho hình bình hành $ABCD$ tâm $O$. Trên hình vẽ, số vectơ (khác $\overrightarrow{0}$, khác $\overrightarrow{AC}$) cùng phương với vectơ $\overrightarrow{AC}$ là</div><div class="tp"><div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="176.542pt" height="83.072pt" viewBox="0 0 176.542 83.072" version="1.2"><defs><g><symbol overflow="visible" id="f2_glyph0-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f2_glyph0-1"><path style="stroke:none;" d="M 2.016 -1.312 C 1.594 -0.609 1.188 -0.375 0.625 -0.344 C 0.5 -0.328 0.406 -0.328 0.406 -0.125 C 0.406 -0.047 0.469 0 0.547 0 C 0.75 0 1.297 -0.031 1.5 -0.031 C 1.844 -0.031 2.219 0 2.562 0 C 2.625 0 2.766 0 2.766 -0.219 C 2.766 -0.328 2.672 -0.344 2.609 -0.344 C 2.328 -0.359 2.109 -0.469 2.109 -0.75 C 2.109 -0.906 2.172 -1.047 2.328 -1.297 L 3.234 -2.797 L 6.25 -2.797 C 6.25 -2.688 6.25 -2.594 6.266 -2.484 C 6.297 -2.172 6.453 -0.953 6.453 -0.719 C 6.453 -0.359 5.844 -0.344 5.656 -0.344 C 5.531 -0.344 5.391 -0.344 5.391 -0.125 C 5.391 0 5.5 0 5.578 0 C 5.766 0 6.016 -0.031 6.203 -0.031 L 6.891 -0.031 C 7.609 -0.031 8.125 0 8.141 0 C 8.219 0 8.344 0 8.344 -0.219 C 8.344 -0.344 8.25 -0.344 8.062 -0.344 C 7.422 -0.344 7.406 -0.453 7.375 -0.797 L 6.641 -8.188 C 6.625 -8.422 6.578 -8.453 6.453 -8.453 C 6.328 -8.453 6.25 -8.422 6.156 -8.25 Z M 3.438 -3.141 L 5.812 -7.109 L 6.203 -3.141 Z M 3.438 -3.141 " /></symbol><symbol overflow="visible" id="f2_glyph0-2"><path style="stroke:none;" d="M 4.328 -7.281 C 4.438 -7.719 4.484 -7.734 4.938 -7.734 L 6.484 -7.734 C 7.812 -7.734 7.812 -6.594 7.812 -6.5 C 7.812 -5.531 6.859 -4.312 5.297 -4.312 L 3.594 -4.312 Z M 6.328 -4.219 C 7.625 -4.453 8.781 -5.359 8.781 -6.453 C 8.781 -7.375 7.969 -8.078 6.641 -8.078 L 2.844 -8.078 C 2.609 -8.078 2.5 -8.078 2.5 -7.859 C 2.5 -7.734 2.609 -7.734 2.797 -7.734 C 3.516 -7.734 3.516 -7.641 3.516 -7.516 C 3.516 -7.484 3.516 -7.422 3.469 -7.234 L 1.875 -0.875 C 1.766 -0.469 1.734 -0.344 0.906 -0.344 C 0.688 -0.344 0.562 -0.344 0.562 -0.125 C 0.562 0 0.641 0 0.875 0 L 4.938 0 C 6.734 0 8.141 -1.375 8.141 -2.562 C 8.141 -3.531 7.281 -4.125 6.328 -4.219 Z M 4.656 -0.344 L 3.047 -0.344 C 2.891 -0.344 2.859 -0.344 2.797 -0.359 C 2.656 -0.359 2.656 -0.391 2.656 -0.484 C 2.656 -0.562 2.672 -0.641 2.703 -0.75 L 3.531 -4.078 L 5.75 -4.078 C 7.141 -4.078 7.141 -2.781 7.141 -2.688 C 7.141 -1.547 6.109 -0.344 4.656 -0.344 Z M 4.656 -0.344 " /></symbol><symbol overflow="visible" id="f2_glyph0-3"><path style="stroke:none;" d="M 8.828 -8.219 C 8.828 -8.328 8.75 -8.328 8.734 -8.328 C 8.703 -8.328 8.656 -8.328 8.562 -8.203 L 7.75 -7.219 C 7.328 -7.922 6.688 -8.328 5.797 -8.328 C 3.234 -8.328 0.594 -5.734 0.594 -2.953 C 0.594 -0.984 1.969 0.25 3.703 0.25 C 4.656 0.25 5.469 -0.156 6.156 -0.734 C 7.188 -1.594 7.5 -2.75 7.5 -2.844 C 7.5 -2.938 7.406 -2.938 7.375 -2.938 C 7.266 -2.938 7.25 -2.875 7.234 -2.828 C 6.688 -0.984 5.094 -0.094 3.906 -0.094 C 2.656 -0.094 1.562 -0.906 1.562 -2.578 C 1.562 -2.953 1.672 -5.016 3.016 -6.562 C 3.672 -7.328 4.781 -7.984 5.906 -7.984 C 7.203 -7.984 7.781 -6.906 7.781 -5.703 C 7.781 -5.391 7.75 -5.141 7.75 -5.094 C 7.75 -4.984 7.859 -4.984 7.906 -4.984 C 8.031 -4.984 8.047 -4.984 8.094 -5.203 Z M 8.828 -8.219 " /></symbol><symbol overflow="visible" id="f2_glyph0-4"><path style="stroke:none;" d="M 1.859 -0.875 C 1.75 -0.469 1.734 -0.344 0.906 -0.344 C 0.672 -0.344 0.562 -0.344 0.562 -0.125 C 0.562 0 0.625 0 0.859 0 L 4.609 0 C 7 0 9.328 -2.469 9.328 -5.109 C 9.328 -6.812 8.312 -8.078 6.625 -8.078 L 2.828 -8.078 C 2.609 -8.078 2.5 -8.078 2.5 -7.859 C 2.5 -7.734 2.609 -7.734 2.781 -7.734 C 3.5 -7.734 3.5 -7.641 3.5 -7.516 C 3.5 -7.484 3.5 -7.422 3.453 -7.234 Z M 4.359 -7.281 C 4.453 -7.719 4.5 -7.734 4.969 -7.734 L 6.266 -7.734 C 7.375 -7.734 8.391 -7.125 8.391 -5.5 C 8.391 -4.906 8.156 -2.844 7.016 -1.547 C 6.688 -1.156 5.781 -0.344 4.422 -0.344 L 3.078 -0.344 C 2.906 -0.344 2.891 -0.344 2.812 -0.359 C 2.688 -0.359 2.672 -0.391 2.672 -0.484 C 2.672 -0.562 2.703 -0.641 2.719 -0.75 Z M 4.359 -7.281 " /></symbol><symbol overflow="visible" id="f2_glyph0-5"><path style="stroke:none;" d="M 8.594 -5.188 C 8.594 -7.125 7.312 -8.328 5.656 -8.328 C 3.125 -8.328 0.562 -5.609 0.562 -2.875 C 0.562 -1.016 1.797 0.25 3.516 0.25 C 6 0.25 8.594 -2.344 8.594 -5.188 Z M 3.578 -0.031 C 2.609 -0.031 1.578 -0.734 1.578 -2.578 C 1.578 -3.656 1.969 -5.422 2.938 -6.594 C 3.812 -7.641 4.797 -8.062 5.594 -8.062 C 6.641 -8.062 7.641 -7.312 7.641 -5.609 C 7.641 -4.547 7.188 -2.906 6.406 -1.781 C 5.531 -0.578 4.453 -0.031 3.578 -0.031 Z M 3.578 -0.031 " /></symbol></g></defs><g id="f2_surface1"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 18.047 -66.086 L 131.432 -66.086 L 159.781 -16.988 L 46.395 -16.988 Z M 18.047 -66.086 L 159.781 -16.988 M 131.432 -66.086 L 46.395 -16.988" transform="matrix(0.988952,0,0,-0.988952,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 0.995 -0.001 C 0.995 0.548 0.549 0.995 0 0.995 C -0.549 0.995 -0.995 0.548 -0.995 -0.001 C -0.995 -0.55 -0.549 -0.996 0 -0.996 C 0.549 -0.996 0.995 -0.55 0.995 -0.001 Z M 0.995 -0.001 " transform="matrix(0.988952,0,0,-0.988952,17.847701,65.354918)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f2_glyph0-1" x="7.562" y="75.341" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 114.385 -0.001 C 114.385 0.548 113.938 0.995 113.385 0.995 C 112.836 0.995 112.39 0.548 112.39 -0.001 C 112.39 -0.55 112.836 -0.996 113.385 -0.996 C 113.938 -0.996 114.385 -0.55 114.385 -0.001 Z M 114.385 -0.001 " transform="matrix(0.988952,0,0,-0.988952,17.847701,65.354918)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f2_glyph0-2" x="131.232" y="75.341" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 142.729 49.097 C 142.729 49.65 142.283 50.096 141.734 50.096 C 141.185 50.096 140.738 49.65 140.738 49.097 C 140.738 48.548 141.185 48.101 141.734 48.101 C 142.283 48.101 142.729 48.548 142.729 49.097 Z M 142.729 49.097 " transform="matrix(0.988952,0,0,-0.988952,17.847701,65.354918)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f2_glyph0-3" x="159.395" y="14.893" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 29.344 49.097 C 29.344 49.65 28.897 50.096 28.348 50.096 C 27.795 50.096 27.349 49.65 27.349 49.097 C 27.349 48.548 27.795 48.101 28.348 48.101 C 28.897 48.101 29.344 48.548 29.344 49.097 Z M 29.344 49.097 " transform="matrix(0.988952,0,0,-0.988952,17.847701,65.354918)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f2_glyph0-4" x="34.967" y="14.893" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 71.868 24.552 C 71.868 25.101 71.422 25.547 70.873 25.547 C 70.324 25.547 69.877 25.101 69.877 24.552 C 69.877 23.999 70.324 23.553 70.873 23.553 C 71.422 23.553 71.868 23.999 71.868 24.552 Z M 71.868 24.552 " transform="matrix(0.988952,0,0,-0.988952,17.847701,65.354918)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f2_glyph0-5" x="83.352" y="53.526" /></g></g></svg></div></div></div></div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$2$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$3$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$4$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$5$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_8" data-id="P1_8" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">8</span>:</b> Gọi $M$ là trung điểm của đoạn thẳng $AB$. Khẳng định nào sau đây là khẳng định đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\overrightarrow{AB}$ và $\overrightarrow{AM}$ cùng phương</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\overrightarrow{MA}=\overrightarrow{MB}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\left|\overrightarrow{AB}\right|=\left|\overrightarrow{MB}\right|$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\overrightarrow{AB}$ và $\overrightarrow{MB}$ ngược hướng</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_9" data-id="P1_9" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">9</span>:</b> Cho tam giác $ABC$. Có bao nhiêu vectơ khác $\overrightarrow{0}$ có điểm đầu và điểm cuối là các đỉnh của tam giác $ABC$?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$3$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$6$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$9$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$8$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_10" data-id="P1_10" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">10</span>:</b> Cho hình chữ nhật $ABCD$ có tâm là $I$. Khẳng định nào sau đây là đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\overrightarrow{IC}=\overrightarrow{DI}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\overrightarrow{AI}=\overrightarrow{IC}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\overrightarrow{BI}=\overrightarrow{DI}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\overrightarrow{IA}=\overrightarrow{BI}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_11" data-id="P1_11" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">11</span>:</b> Cho bốn điểm phân biệt $A$, $B$, $C$, $D$ thỏa mãn $\overrightarrow{AB}=\overrightarrow{DC}$. Khẳng định nào sau đây là khẳng định <b>sai</b>?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$AB=CD$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\overrightarrow{AB}$ và $\overrightarrow{DC}$ là hai vectơ cùng hướng</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$AC$ và $BD$ nhận cùng một điểm làm trung điểm</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$ABCD$ là hình bình hành</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_12" data-id="P1_12" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">12</span>:</b> Cho tam giác $ABC$ có $M$, $N$ lần lượt là trung điểm của hai cạnh $AB$ và $AC$. Khẳng định nào sau đây là khẳng định đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\overrightarrow{MN}$ và $\overrightarrow{AC}$ cùng phương</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\overrightarrow{MN}$ và $\overrightarrow{BC}$ cùng phương</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\overrightarrow{MN}$ và $\overrightarrow{AB}$ cùng phương</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\overrightarrow{MN}$ và $\overrightarrow{BN}$ cùng phương</div></div></div><div class="fb"></div><div class="qtools"></div></div></div></section>
+<section class="part" data-part="2" data-off="12" data-cont="1"><h3 class="parttitle">PHẦN 2. Câu trắc nghiệm đúng sai</h3><div class="qlist"><div class="question" id="q_P2_13" data-id="P2_13" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">13</span>:</b> Gọi ${K}$ là trung điểm của đoạn thẳng ${PQ}$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> $\overrightarrow{QP}$ cùng phương với $\overrightarrow{QK}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> $\overrightarrow{KP}=\overrightarrow{KQ}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> $\left|\overrightarrow{QP}\right|=\left|\overrightarrow{QK}\right|$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Sai"><div class="tfc"><b>d.</b> $\overrightarrow{QP}$ ngược hướng với $\overrightarrow{QK}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P2_14" data-id="P2_14" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">14</span>:</b> Cho hình bình hành ${ABCD}$ tâm $O$.</div><div class="tp"><div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="174.78pt" height="84.423pt" viewBox="0 0 174.78 84.423" version="1.2"><defs><g><symbol overflow="visible" id="f3_glyph0-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f3_glyph0-1"><path style="stroke:none;" d="M 2.016 -1.312 C 1.609 -0.625 1.203 -0.375 0.625 -0.344 C 0.5 -0.328 0.406 -0.328 0.406 -0.125 C 0.406 -0.047 0.469 0 0.547 0 C 0.766 0 1.297 -0.031 1.516 -0.031 C 1.859 -0.031 2.234 0 2.562 0 C 2.641 0 2.781 0 2.781 -0.219 C 2.781 -0.328 2.688 -0.344 2.609 -0.344 C 2.344 -0.375 2.109 -0.469 2.109 -0.75 C 2.109 -0.922 2.188 -1.047 2.344 -1.312 L 3.234 -2.797 L 6.266 -2.797 C 6.281 -2.703 6.281 -2.594 6.297 -2.5 C 6.328 -2.188 6.469 -0.953 6.469 -0.719 C 6.469 -0.375 5.859 -0.344 5.672 -0.344 C 5.547 -0.344 5.422 -0.344 5.422 -0.125 C 5.422 0 5.516 0 5.594 0 C 5.797 0 6.031 -0.031 6.234 -0.031 L 6.906 -0.031 C 7.641 -0.031 8.156 0 8.172 0 C 8.25 0 8.391 0 8.391 -0.219 C 8.391 -0.344 8.281 -0.344 8.094 -0.344 C 7.453 -0.344 7.438 -0.453 7.391 -0.812 L 6.672 -8.219 C 6.656 -8.453 6.609 -8.484 6.469 -8.484 C 6.359 -8.484 6.281 -8.453 6.172 -8.281 Z M 3.438 -3.141 L 5.828 -7.141 L 6.234 -3.141 Z M 3.438 -3.141 " /></symbol><symbol overflow="visible" id="f3_glyph0-2"><path style="stroke:none;" d="M 4.344 -7.297 C 4.453 -7.75 4.5 -7.766 4.969 -7.766 L 6.5 -7.766 C 7.844 -7.766 7.844 -6.625 7.844 -6.516 C 7.844 -5.562 6.891 -4.328 5.312 -4.328 L 3.609 -4.328 Z M 6.359 -4.234 C 7.641 -4.484 8.828 -5.375 8.828 -6.469 C 8.828 -7.391 8 -8.109 6.656 -8.109 L 2.844 -8.109 C 2.625 -8.109 2.516 -8.109 2.516 -7.891 C 2.516 -7.766 2.625 -7.766 2.797 -7.766 C 3.531 -7.766 3.531 -7.672 3.531 -7.547 C 3.531 -7.516 3.531 -7.453 3.484 -7.266 L 1.875 -0.875 C 1.766 -0.469 1.75 -0.344 0.922 -0.344 C 0.688 -0.344 0.562 -0.344 0.562 -0.125 C 0.562 0 0.641 0 0.875 0 L 4.953 0 C 6.766 0 8.172 -1.375 8.172 -2.578 C 8.172 -3.547 7.312 -4.141 6.359 -4.234 Z M 4.672 -0.344 L 3.062 -0.344 C 2.891 -0.344 2.875 -0.344 2.797 -0.359 C 2.672 -0.375 2.656 -0.391 2.656 -0.484 C 2.656 -0.562 2.688 -0.641 2.703 -0.75 L 3.531 -4.094 L 5.766 -4.094 C 7.172 -4.094 7.172 -2.797 7.172 -2.703 C 7.172 -1.562 6.141 -0.344 4.672 -0.344 Z M 4.672 -0.344 " /></symbol><symbol overflow="visible" id="f3_glyph0-3"><path style="stroke:none;" d="M 8.875 -8.25 C 8.875 -8.359 8.781 -8.359 8.766 -8.359 C 8.734 -8.359 8.688 -8.359 8.594 -8.234 L 7.781 -7.25 C 7.359 -7.953 6.703 -8.359 5.812 -8.359 C 3.25 -8.359 0.594 -5.766 0.594 -2.969 C 0.594 -0.984 1.984 0.25 3.719 0.25 C 4.672 0.25 5.5 -0.156 6.188 -0.734 C 7.219 -1.609 7.531 -2.75 7.531 -2.844 C 7.531 -2.953 7.438 -2.953 7.391 -2.953 C 7.297 -2.953 7.281 -2.891 7.25 -2.844 C 6.703 -0.984 5.109 -0.094 3.922 -0.094 C 2.656 -0.094 1.562 -0.906 1.562 -2.594 C 1.562 -2.969 1.688 -5.031 3.031 -6.594 C 3.688 -7.344 4.797 -8.016 5.922 -8.016 C 7.234 -8.016 7.812 -6.938 7.812 -5.719 C 7.812 -5.422 7.781 -5.156 7.781 -5.109 C 7.781 -5 7.891 -5 7.938 -5 C 8.062 -5 8.078 -5.016 8.125 -5.219 Z M 8.875 -8.25 " /></symbol><symbol overflow="visible" id="f3_glyph0-4"><path style="stroke:none;" d="M 1.859 -0.875 C 1.75 -0.469 1.734 -0.344 0.906 -0.344 C 0.672 -0.344 0.562 -0.344 0.562 -0.125 C 0.562 0 0.625 0 0.859 0 L 4.625 0 C 7.031 0 9.375 -2.484 9.375 -5.125 C 9.375 -6.844 8.344 -8.109 6.656 -8.109 L 2.844 -8.109 C 2.609 -8.109 2.5 -8.109 2.5 -7.891 C 2.5 -7.766 2.609 -7.766 2.797 -7.766 C 3.516 -7.766 3.516 -7.672 3.516 -7.547 C 3.516 -7.516 3.516 -7.453 3.469 -7.266 Z M 4.375 -7.297 C 4.484 -7.75 4.531 -7.766 4.984 -7.766 L 6.297 -7.766 C 7.406 -7.766 8.438 -7.156 8.438 -5.516 C 8.438 -4.922 8.188 -2.859 7.047 -1.562 C 6.703 -1.156 5.812 -0.344 4.438 -0.344 L 3.094 -0.344 C 2.922 -0.344 2.891 -0.344 2.828 -0.359 C 2.703 -0.375 2.688 -0.391 2.688 -0.484 C 2.688 -0.562 2.703 -0.641 2.734 -0.75 Z M 4.375 -7.297 " /></symbol><symbol overflow="visible" id="f3_glyph0-5"><path style="stroke:none;" d="M 8.625 -5.203 C 8.625 -7.156 7.344 -8.359 5.672 -8.359 C 3.141 -8.359 0.562 -5.625 0.562 -2.891 C 0.562 -1.016 1.812 0.25 3.531 0.25 C 6.016 0.25 8.625 -2.344 8.625 -5.203 Z M 3.594 -0.031 C 2.625 -0.031 1.594 -0.734 1.594 -2.594 C 1.594 -3.672 1.984 -5.438 2.953 -6.625 C 3.828 -7.672 4.828 -8.094 5.609 -8.094 C 6.656 -8.094 7.672 -7.344 7.672 -5.625 C 7.672 -4.578 7.219 -2.922 6.422 -1.797 C 5.562 -0.578 4.484 -0.031 3.594 -0.031 Z M 3.594 -0.031 " /></symbol></g></defs><g id="f3_surface1"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 17.777 -67.434 L 131.164 -67.434 L 159.512 -18.339 L 46.126 -18.339 Z M 17.777 -67.434 L 159.512 -18.339 M 131.164 -67.434 L 46.126 -18.339" transform="matrix(0.993212,0,0,-0.993212,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 0.995 0.002 C 0.995 0.548 0.55 0.997 0 0.997 C -0.551 0.997 -0.995 0.548 -0.995 0.002 C -0.995 -0.549 -0.551 -0.997 0 -0.997 C 0.55 -0.997 0.995 -0.549 0.995 0.002 Z M 0.995 0.002 " transform="matrix(0.993212,0,0,-0.993212,17.656602,66.978229)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f3_glyph0-1" x="7.326" y="77.008" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 114.382 0.002 C 114.382 0.548 113.937 0.997 113.387 0.997 C 112.836 0.997 112.391 0.548 112.391 0.002 C 112.391 -0.549 112.836 -0.997 113.387 -0.997 C 113.937 -0.997 114.382 -0.549 114.382 0.002 Z M 114.382 0.002 " transform="matrix(0.993212,0,0,-0.993212,17.656602,66.978229)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f3_glyph0-2" x="131.529" y="77.008" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 142.73 49.097 C 142.73 49.647 142.286 50.096 141.735 50.096 C 141.185 50.096 140.736 49.647 140.736 49.097 C 140.736 48.546 141.185 48.102 141.735 48.102 C 142.286 48.102 142.73 48.546 142.73 49.097 Z M 142.73 49.097 " transform="matrix(0.993212,0,0,-0.993212,17.656602,66.978229)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f3_glyph0-3" x="158.064" y="14.957" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 29.343 49.097 C 29.343 49.647 28.899 50.096 28.348 50.096 C 27.798 50.096 27.349 49.647 27.349 49.097 C 27.349 48.546 27.798 48.102 28.348 48.102 C 28.899 48.102 29.343 48.546 29.343 49.097 Z M 29.343 49.097 " transform="matrix(0.993212,0,0,-0.993212,17.656602,66.978229)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f3_glyph0-4" x="33.508" y="18.048" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 71.87 24.551 C 71.87 25.102 71.422 25.546 70.871 25.546 C 70.321 25.546 69.876 25.102 69.876 24.551 C 69.876 24.001 70.321 23.552 70.871 23.552 C 71.422 23.552 71.87 24.001 71.87 24.551 Z M 71.87 24.551 " transform="matrix(0.993212,0,0,-0.993212,17.656602,66.978229)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f3_glyph0-5" x="82.708" y="55.066" /></g></g></svg></div></div></div></div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> $\overrightarrow{DA}$ và $\overrightarrow{CB}$ là cùng hướng</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> $\overrightarrow{OA}=\overrightarrow{OC}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Đúng"><div class="tfc"><b>c.</b> $\left|\overrightarrow{OB}\right|=\left|\overrightarrow{OD}\right|$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Sai"><div class="tfc"><b>d.</b> $\left|\overrightarrow{AC}\right|=\left|\overrightarrow{BD}\right|$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P2_15" data-id="P2_15" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">15</span>:</b> Cho hình vuông ${ABCD}$ cạnh bằng $a$, $I$ là điểm trên cạnh $BC$ thỏa $CI=\dfrac{1}{2}IB$.</div><div class="tp"><div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="121.892pt" height="119.414pt" viewBox="0 0 121.892 119.414" version="1.2"><defs><g><symbol overflow="visible" id="f4_glyph0-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f4_glyph0-1"><path style="stroke:none;" d="M 2.016 -1.312 C 1.609 -0.625 1.203 -0.375 0.625 -0.344 C 0.5 -0.328 0.406 -0.328 0.406 -0.125 C 0.406 -0.047 0.469 0 0.547 0 C 0.766 0 1.297 -0.031 1.516 -0.031 C 1.859 -0.031 2.234 0 2.562 0 C 2.641 0 2.781 0 2.781 -0.219 C 2.781 -0.328 2.688 -0.344 2.609 -0.344 C 2.344 -0.375 2.109 -0.469 2.109 -0.75 C 2.109 -0.922 2.188 -1.047 2.344 -1.312 L 3.25 -2.812 L 6.281 -2.812 C 6.297 -2.703 6.297 -2.609 6.297 -2.5 C 6.344 -2.188 6.484 -0.953 6.484 -0.719 C 6.484 -0.375 5.875 -0.344 5.688 -0.344 C 5.547 -0.344 5.422 -0.344 5.422 -0.125 C 5.422 0 5.531 0 5.594 0 C 5.797 0 6.047 -0.031 6.25 -0.031 L 6.922 -0.031 C 7.641 -0.031 8.172 0 8.188 0 C 8.266 0 8.391 0 8.391 -0.219 C 8.391 -0.344 8.281 -0.344 8.109 -0.344 C 7.453 -0.344 7.438 -0.453 7.406 -0.812 L 6.688 -8.234 C 6.656 -8.469 6.609 -8.484 6.484 -8.484 C 6.359 -8.484 6.297 -8.469 6.188 -8.281 Z M 3.453 -3.156 L 5.844 -7.141 L 6.25 -3.156 Z M 3.453 -3.156 " /></symbol><symbol overflow="visible" id="f4_glyph0-2"><path style="stroke:none;" d="M 4.359 -7.312 C 4.453 -7.75 4.5 -7.781 4.969 -7.781 L 6.516 -7.781 C 7.859 -7.781 7.859 -6.641 7.859 -6.531 C 7.859 -5.562 6.891 -4.344 5.328 -4.344 L 3.609 -4.344 Z M 6.359 -4.25 C 7.656 -4.484 8.828 -5.391 8.828 -6.484 C 8.828 -7.406 8.016 -8.125 6.672 -8.125 L 2.859 -8.125 C 2.625 -8.125 2.516 -8.125 2.516 -7.891 C 2.516 -7.781 2.625 -7.781 2.812 -7.781 C 3.531 -7.781 3.531 -7.688 3.531 -7.547 C 3.531 -7.531 3.531 -7.453 3.484 -7.281 L 1.875 -0.875 C 1.766 -0.469 1.75 -0.344 0.922 -0.344 C 0.688 -0.344 0.578 -0.344 0.578 -0.125 C 0.578 0 0.641 0 0.875 0 L 4.953 0 C 6.781 0 8.188 -1.375 8.188 -2.578 C 8.188 -3.562 7.328 -4.156 6.359 -4.25 Z M 4.672 -0.344 L 3.062 -0.344 C 2.906 -0.344 2.875 -0.344 2.812 -0.359 C 2.672 -0.375 2.656 -0.391 2.656 -0.484 C 2.656 -0.578 2.688 -0.641 2.719 -0.75 L 3.547 -4.109 L 5.781 -4.109 C 7.188 -4.109 7.188 -2.797 7.188 -2.703 C 7.188 -1.562 6.141 -0.344 4.672 -0.344 Z M 4.672 -0.344 " /></symbol><symbol overflow="visible" id="f4_glyph0-3"><path style="stroke:none;" d="M 8.875 -8.266 C 8.875 -8.375 8.797 -8.375 8.781 -8.375 C 8.75 -8.375 8.703 -8.375 8.609 -8.25 L 7.781 -7.25 C 7.375 -7.969 6.719 -8.375 5.828 -8.375 C 3.266 -8.375 0.594 -5.766 0.594 -2.969 C 0.594 -0.984 1.984 0.25 3.719 0.25 C 4.672 0.25 5.5 -0.156 6.188 -0.734 C 7.234 -1.609 7.531 -2.766 7.531 -2.859 C 7.531 -2.953 7.438 -2.953 7.406 -2.953 C 7.297 -2.953 7.281 -2.891 7.266 -2.844 C 6.719 -0.984 5.109 -0.094 3.922 -0.094 C 2.656 -0.094 1.562 -0.906 1.562 -2.594 C 1.562 -2.969 1.688 -5.047 3.031 -6.594 C 3.688 -7.359 4.797 -8.031 5.938 -8.031 C 7.234 -8.031 7.828 -6.938 7.828 -5.734 C 7.828 -5.422 7.781 -5.156 7.781 -5.109 C 7.781 -5 7.906 -5 7.938 -5 C 8.078 -5 8.078 -5.016 8.141 -5.234 Z M 8.875 -8.266 " /></symbol><symbol overflow="visible" id="f4_glyph0-4"><path style="stroke:none;" d="M 1.859 -0.875 C 1.766 -0.469 1.734 -0.344 0.906 -0.344 C 0.672 -0.344 0.562 -0.344 0.562 -0.125 C 0.562 0 0.625 0 0.875 0 L 4.641 0 C 7.047 0 9.375 -2.484 9.375 -5.141 C 9.375 -6.844 8.359 -8.125 6.656 -8.125 L 2.844 -8.125 C 2.609 -8.125 2.516 -8.125 2.516 -7.891 C 2.516 -7.781 2.609 -7.781 2.797 -7.781 C 3.516 -7.781 3.516 -7.688 3.516 -7.547 C 3.516 -7.531 3.516 -7.453 3.469 -7.281 Z M 4.375 -7.312 C 4.484 -7.75 4.531 -7.781 5 -7.781 L 6.297 -7.781 C 7.422 -7.781 8.438 -7.172 8.438 -5.531 C 8.438 -4.938 8.203 -2.859 7.047 -1.562 C 6.719 -1.172 5.812 -0.344 4.453 -0.344 L 3.094 -0.344 C 2.922 -0.344 2.906 -0.344 2.828 -0.359 C 2.703 -0.375 2.688 -0.391 2.688 -0.484 C 2.688 -0.578 2.719 -0.641 2.734 -0.75 Z M 4.375 -7.312 " /></symbol><symbol overflow="visible" id="f4_glyph0-5"><path style="stroke:none;" d="M 4.375 -7.234 C 4.484 -7.656 4.5 -7.781 5.375 -7.781 C 5.641 -7.781 5.734 -7.781 5.734 -8 C 5.734 -8.125 5.594 -8.125 5.562 -8.125 C 5.344 -8.125 5.094 -8.094 4.875 -8.094 L 3.406 -8.094 C 3.172 -8.094 2.906 -8.125 2.656 -8.125 C 2.562 -8.125 2.438 -8.125 2.438 -7.891 C 2.438 -7.781 2.531 -7.781 2.766 -7.781 C 3.5 -7.781 3.5 -7.688 3.5 -7.547 C 3.5 -7.469 3.484 -7.391 3.453 -7.281 L 1.859 -0.875 C 1.75 -0.469 1.719 -0.344 0.859 -0.344 C 0.594 -0.344 0.484 -0.344 0.484 -0.125 C 0.484 0 0.609 0 0.672 0 C 0.875 0 1.141 -0.031 1.359 -0.031 L 2.812 -0.031 C 3.062 -0.031 3.312 0 3.562 0 C 3.656 0 3.797 0 3.797 -0.219 C 3.797 -0.344 3.719 -0.344 3.453 -0.344 C 2.719 -0.344 2.719 -0.438 2.719 -0.578 C 2.719 -0.609 2.719 -0.672 2.766 -0.859 Z M 4.375 -7.234 " /></symbol></g></defs><g id="f4_surface1"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 18.371 -17.185 L 103.411 -17.185 L 103.411 -102.226 L 18.371 -102.226 L 18.371 -17.185 L 103.411 -73.88" transform="matrix(0.995117,0,0,-0.995117,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 1.135 85.042 C 1.135 85.666 0.625 86.176 0.001 86.176 C -0.627 86.176 -1.134 85.666 -1.134 85.042 C -1.134 84.413 -0.627 83.907 0.001 83.907 C 0.625 83.907 1.135 84.413 1.135 85.042 Z M 1.135 85.042 " transform="matrix(0.995117,0,0,-0.995117,18.280373,101.727791)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f4_glyph0-1" x="7.731" y="14.985" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 86.176 85.042 C 86.176 85.666 85.665 86.176 85.041 86.176 C 84.413 86.176 83.907 85.666 83.907 85.042 C 83.907 84.413 84.413 83.907 85.041 83.907 C 85.665 83.907 86.176 84.413 86.176 85.042 Z M 86.176 85.042 " transform="matrix(0.995117,0,0,-0.995117,18.280373,101.727791)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f4_glyph0-2" x="104.363" y="14.985" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 86.176 0.001 C 86.176 0.625 85.665 1.132 85.041 1.132 C 84.413 1.132 83.907 0.625 83.907 0.001 C 83.907 -0.627 84.413 -1.133 85.041 -1.133 C 85.665 -1.133 86.176 -0.627 86.176 0.001 Z M 86.176 0.001 " transform="matrix(0.995117,0,0,-0.995117,18.280373,101.727791)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f4_glyph0-3" x="104.493" y="111.976" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 1.135 0.001 C 1.135 0.625 0.625 1.132 0.001 1.132 C -0.627 1.132 -1.134 0.625 -1.134 0.001 C -1.134 -0.627 -0.627 -1.133 0.001 -1.133 C 0.625 -1.133 1.135 -0.627 1.135 0.001 Z M 1.135 0.001 " transform="matrix(0.995117,0,0,-0.995117,18.280373,101.727791)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f4_glyph0-4" x="7.099" y="111.976" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 86.176 28.347 C 86.176 28.971 85.665 29.481 85.041 29.481 C 84.413 29.481 83.907 28.971 83.907 28.347 C 83.907 27.719 84.413 27.212 85.041 27.212 C 85.665 27.212 86.176 27.719 86.176 28.347 Z M 86.176 28.347 " transform="matrix(0.995117,0,0,-0.995117,18.280373,101.727791)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f4_glyph0-5" x="108.612" y="77.584" /></g></g></svg></div></div></div></div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> $\overrightarrow{DA}$ và $\overrightarrow{BC}$ là ngược hướng</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> $\overrightarrow{AC}=\overrightarrow{BD}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> $\left|\overrightarrow{AC}\right|=2a$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> $\left|\overrightarrow{AI}\right|=\dfrac{\sqrt{13}a}{3}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P2_16" data-id="P2_16" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">16</span>:</b> Cho hình chữ nhật $ABCD$ có $O$ là giao điểm của hai đường chéo và $AB=a$, $BC=3a$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> $\left|\overrightarrow{DC}\right|=a$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> $\left|\overrightarrow{AD}\right|=4a$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Đúng"><div class="tfc"><b>c.</b> $\left|\overrightarrow{BD}\right|=\sqrt{10}a$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> $\left|\overrightarrow{OB}\right|=\dfrac{\sqrt{10}a}{2}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div></div></section>
+<section class="part" data-part="3" data-off="16" data-cont="1"><h3 class="parttitle">PHẦN 3. Câu trắc nghiệm trả lời ngắn</h3><div class="qlist"><div class="question" id="q_P3_17" data-id="P3_17" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">17</span>:</b> Cho các vectơ như hình vẽ. Có bao nhiêu cặp vectơ cùng phương xuất hiện trong hình?</div><div class="tp"><div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="278.206pt" height="108.125pt" viewBox="0 0 278.206 108.125" version="1.2"><defs><g><symbol overflow="visible" id="f5_glyph0-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f5_glyph0-1"><path style="stroke:none;" d="M 7.812 -2.734 C 8.016 -2.734 8.234 -2.734 8.234 -2.969 C 8.234 -3.203 8.016 -3.203 7.812 -3.203 L 1.406 -3.203 C 1.203 -3.203 0.984 -3.203 0.984 -2.969 C 0.984 -2.734 1.203 -2.734 1.406 -2.734 Z M 7.812 -2.734 " /></symbol><symbol overflow="visible" id="f5_glyph0-2"><path style="stroke:none;" d="M 9.891 -2.734 C 9.234 -2.234 8.922 -1.75 8.828 -1.594 C 8.297 -0.766 8.188 -0.031 8.188 -0.016 C 8.188 0.125 8.344 0.125 8.438 0.125 C 8.641 0.125 8.641 0.109 8.688 -0.109 C 8.969 -1.266 9.672 -2.266 11 -2.812 C 11.141 -2.859 11.188 -2.875 11.188 -2.969 C 11.188 -3.047 11.109 -3.078 11.094 -3.094 C 10.562 -3.297 9.125 -3.891 8.688 -5.875 C 8.641 -6.031 8.641 -6.062 8.438 -6.062 C 8.344 -6.062 8.188 -6.062 8.188 -5.922 C 8.188 -5.891 8.297 -5.141 8.797 -4.359 C 9.031 -4 9.375 -3.578 9.891 -3.203 L 1.078 -3.203 C 0.859 -3.203 0.656 -3.203 0.656 -2.969 C 0.656 -2.734 0.859 -2.734 1.078 -2.734 Z M 9.891 -2.734 " /></symbol><symbol overflow="visible" id="f5_glyph1-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f5_glyph1-1"><path style="stroke:none;" d="M 3.562 -1.406 C 3.516 -1.203 3.516 -1.188 3.344 -0.953 C 3.078 -0.625 2.562 -0.125 2 -0.125 C 1.516 -0.125 1.25 -0.562 1.25 -1.25 C 1.25 -1.906 1.609 -3.234 1.844 -3.734 C 2.234 -4.562 2.797 -5 3.266 -5 C 4.047 -5 4.203 -4.016 4.203 -3.922 C 4.203 -3.906 4.156 -3.766 4.156 -3.734 Z M 4.328 -4.453 C 4.203 -4.75 3.875 -5.234 3.266 -5.234 C 1.922 -5.234 0.469 -3.5 0.469 -1.75 C 0.469 -0.562 1.156 0.125 1.969 0.125 C 2.625 0.125 3.172 -0.391 3.516 -0.781 C 3.625 -0.078 4.188 0.125 4.547 0.125 C 4.891 0.125 5.188 -0.094 5.391 -0.516 C 5.578 -0.922 5.75 -1.656 5.75 -1.703 C 5.75 -1.75 5.703 -1.797 5.641 -1.797 C 5.531 -1.797 5.516 -1.75 5.469 -1.562 C 5.297 -0.859 5.062 -0.125 4.578 -0.125 C 4.234 -0.125 4.203 -0.422 4.203 -0.672 C 4.203 -0.938 4.25 -1.062 4.359 -1.531 C 4.438 -1.828 4.5 -2.094 4.594 -2.438 C 5.031 -4.203 5.141 -4.641 5.141 -4.703 C 5.141 -4.875 5 -5 4.828 -5 C 4.453 -5 4.359 -4.594 4.328 -4.453 Z M 4.328 -4.453 " /></symbol><symbol overflow="visible" id="f5_glyph1-2"><path style="stroke:none;" d="M 2.734 -7.938 C 2.75 -7.984 2.781 -8.047 2.781 -8.109 C 2.781 -8.234 2.656 -8.234 2.625 -8.234 C 2.625 -8.234 2.188 -8.188 1.984 -8.172 C 1.781 -8.156 1.594 -8.141 1.391 -8.125 C 1.109 -8.094 1.016 -8.094 1.016 -7.875 C 1.016 -7.75 1.141 -7.75 1.25 -7.75 C 1.859 -7.75 1.859 -7.656 1.859 -7.531 C 1.859 -7.453 1.766 -7.109 1.719 -6.891 L 1.438 -5.75 C 1.312 -5.281 0.641 -2.578 0.594 -2.375 C 0.531 -2.078 0.531 -1.875 0.531 -1.719 C 0.531 -0.516 1.203 0.125 1.984 0.125 C 3.359 0.125 4.781 -1.656 4.781 -3.375 C 4.781 -4.453 4.156 -5.234 3.266 -5.234 C 2.656 -5.234 2.094 -4.719 1.875 -4.484 Z M 2 -0.125 C 1.609 -0.125 1.203 -0.406 1.203 -1.328 C 1.203 -1.719 1.234 -1.938 1.453 -2.781 C 1.484 -2.922 1.672 -3.688 1.719 -3.844 C 1.75 -3.938 2.438 -5 3.25 -5 C 3.766 -5 4.016 -4.469 4.016 -3.859 C 4.016 -3.281 3.672 -1.938 3.375 -1.328 C 3.078 -0.688 2.531 -0.125 2 -0.125 Z M 2 -0.125 " /></symbol><symbol overflow="visible" id="f5_glyph1-3"><path style="stroke:none;" d="M 4.047 -0.688 C 4.203 -0.031 4.766 0.125 5.047 0.125 C 5.438 0.125 5.719 -0.125 5.906 -0.531 C 6.109 -0.953 6.266 -1.656 6.266 -1.703 C 6.266 -1.75 6.219 -1.797 6.141 -1.797 C 6.031 -1.797 6.031 -1.75 5.984 -1.562 C 5.766 -0.75 5.547 -0.125 5.078 -0.125 C 4.719 -0.125 4.719 -0.516 4.719 -0.672 C 4.719 -0.938 4.75 -1.062 4.875 -1.547 C 4.953 -1.875 5.047 -2.188 5.109 -2.531 L 5.594 -4.453 C 5.688 -4.75 5.688 -4.781 5.688 -4.812 C 5.688 -5 5.531 -5.109 5.359 -5.109 C 5.016 -5.109 4.938 -4.812 4.859 -4.516 C 4.75 -4.062 4.109 -1.5 4.016 -1.094 C 4.016 -1.094 3.547 -0.125 2.688 -0.125 C 2.062 -0.125 1.938 -0.656 1.938 -1.094 C 1.938 -1.766 2.281 -2.719 2.578 -3.516 C 2.734 -3.891 2.781 -4.047 2.781 -4.281 C 2.781 -4.797 2.422 -5.234 1.844 -5.234 C 0.766 -5.234 0.312 -3.516 0.312 -3.422 C 0.312 -3.375 0.375 -3.312 0.453 -3.312 C 0.562 -3.312 0.562 -3.359 0.609 -3.516 C 0.906 -4.547 1.359 -5 1.812 -5 C 1.938 -5 2.125 -4.984 2.125 -4.594 C 2.125 -4.297 2 -3.953 1.812 -3.5 C 1.297 -2.094 1.234 -1.641 1.234 -1.281 C 1.234 -0.078 2.141 0.125 2.625 0.125 C 3.391 0.125 3.812 -0.406 4.047 -0.688 Z M 4.047 -0.688 " /></symbol><symbol overflow="visible" id="f5_glyph1-4"><path style="stroke:none;" d="M 5.422 -4.438 C 5.422 -5.188 5.047 -5.234 4.953 -5.234 C 4.656 -5.234 4.406 -4.953 4.406 -4.703 C 4.406 -4.562 4.484 -4.484 4.531 -4.438 C 4.656 -4.328 4.953 -4.016 4.953 -3.391 C 4.953 -2.891 4.25 -0.125 2.828 -0.125 C 2.094 -0.125 1.953 -0.719 1.953 -1.156 C 1.953 -1.75 2.234 -2.578 2.547 -3.438 C 2.734 -3.922 2.781 -4.047 2.781 -4.281 C 2.781 -4.781 2.438 -5.234 1.844 -5.234 C 0.766 -5.234 0.312 -3.516 0.312 -3.422 C 0.312 -3.375 0.375 -3.312 0.453 -3.312 C 0.562 -3.312 0.562 -3.359 0.609 -3.516 C 0.906 -4.547 1.359 -5 1.812 -5 C 1.922 -5 2.125 -5 2.125 -4.594 C 2.125 -4.297 2 -3.953 1.812 -3.5 C 1.25 -1.984 1.25 -1.609 1.25 -1.328 C 1.25 -1.062 1.281 -0.578 1.656 -0.25 C 2.078 0.125 2.672 0.125 2.781 0.125 C 4.75 0.125 5.422 -3.766 5.422 -4.438 Z M 5.422 -4.438 " /></symbol><symbol overflow="visible" id="f5_glyph1-5"><path style="stroke:none;" d="M 1.5 -0.953 C 2.016 -1.547 2.438 -1.906 3.031 -2.438 C 3.734 -3.062 4.047 -3.359 4.203 -3.531 C 5.047 -4.359 5.453 -5.047 5.453 -5.141 C 5.453 -5.234 5.359 -5.234 5.344 -5.234 C 5.25 -5.234 5.234 -5.188 5.172 -5.094 C 4.875 -4.594 4.594 -4.344 4.281 -4.344 C 4.031 -4.344 3.906 -4.453 3.672 -4.734 C 3.422 -5.031 3.219 -5.234 2.875 -5.234 C 2.016 -5.234 1.5 -4.156 1.5 -3.906 C 1.5 -3.859 1.5 -3.797 1.609 -3.797 C 1.703 -3.797 1.719 -3.844 1.75 -3.922 C 1.953 -4.406 2.531 -4.484 2.75 -4.484 C 3 -4.484 3.234 -4.406 3.484 -4.297 C 3.938 -4.109 4.125 -4.109 4.25 -4.109 C 4.328 -4.109 4.375 -4.109 4.438 -4.109 C 4.047 -3.656 3.406 -3.078 2.875 -2.594 L 1.672 -1.5 C 0.953 -0.766 0.516 -0.062 0.516 0.031 C 0.516 0.094 0.562 0.125 0.641 0.125 C 0.719 0.125 0.719 0.109 0.812 -0.031 C 1 -0.328 1.375 -0.766 1.812 -0.766 C 2.062 -0.766 2.188 -0.688 2.422 -0.391 C 2.641 -0.125 2.844 0.125 3.219 0.125 C 4.391 0.125 5.047 -1.391 5.047 -1.656 C 5.047 -1.703 5.047 -1.781 4.922 -1.781 C 4.828 -1.781 4.812 -1.734 4.781 -1.609 C 4.516 -0.906 3.812 -0.625 3.359 -0.625 C 3.109 -0.625 2.875 -0.719 2.625 -0.812 C 2.141 -1.016 2.016 -1.016 1.859 -1.016 C 1.75 -1.016 1.609 -1.016 1.5 -0.953 Z M 1.5 -0.953 " /></symbol><symbol overflow="visible" id="f5_glyph1-6"><path style="stroke:none;" d="M 5.625 -4.844 C 5.234 -4.766 5.094 -4.484 5.094 -4.25 C 5.094 -3.969 5.328 -3.875 5.484 -3.875 C 5.844 -3.875 6.094 -4.188 6.094 -4.5 C 6.094 -5 5.531 -5.234 5.031 -5.234 C 4.312 -5.234 3.906 -4.516 3.797 -4.297 C 3.516 -5.188 2.781 -5.234 2.578 -5.234 C 1.359 -5.234 0.719 -3.672 0.719 -3.422 C 0.719 -3.375 0.766 -3.312 0.859 -3.312 C 0.953 -3.312 0.969 -3.375 1 -3.422 C 1.406 -4.75 2.188 -5 2.531 -5 C 3.078 -5 3.172 -4.5 3.172 -4.203 C 3.172 -3.953 3.109 -3.672 2.969 -3.109 L 2.562 -1.484 C 2.391 -0.766 2.047 -0.125 1.406 -0.125 C 1.359 -0.125 1.062 -0.125 0.812 -0.266 C 1.234 -0.359 1.328 -0.719 1.328 -0.859 C 1.328 -1.094 1.156 -1.234 0.922 -1.234 C 0.641 -1.234 0.328 -0.984 0.328 -0.609 C 0.328 -0.109 0.891 0.125 1.406 0.125 C 1.969 0.125 2.375 -0.328 2.625 -0.812 C 2.812 -0.125 3.406 0.125 3.844 0.125 C 5.047 0.125 5.688 -1.438 5.688 -1.703 C 5.688 -1.75 5.641 -1.797 5.578 -1.797 C 5.469 -1.797 5.453 -1.75 5.422 -1.656 C 5.094 -0.609 4.406 -0.125 3.875 -0.125 C 3.469 -0.125 3.234 -0.422 3.234 -0.906 C 3.234 -1.172 3.281 -1.359 3.469 -2.141 L 3.891 -3.766 C 4.062 -4.469 4.469 -5 5.016 -5 C 5.047 -5 5.375 -5 5.625 -4.844 Z M 5.625 -4.844 " /></symbol><symbol overflow="visible" id="f5_glyph1-7"><path style="stroke:none;" d="M 3.125 1.328 C 2.797 1.781 2.344 2.188 1.75 2.188 C 1.609 2.188 1.047 2.156 0.859 1.609 C 0.906 1.625 0.953 1.625 0.984 1.625 C 1.344 1.625 1.578 1.312 1.578 1.047 C 1.578 0.766 1.359 0.672 1.172 0.672 C 0.984 0.672 0.562 0.812 0.562 1.406 C 0.562 2 1.078 2.422 1.75 2.422 C 2.938 2.422 4.141 1.328 4.469 0.016 L 5.641 -4.609 C 5.641 -4.672 5.672 -4.75 5.672 -4.812 C 5.672 -5 5.531 -5.109 5.344 -5.109 C 5.234 -5.109 5 -5.062 4.891 -4.703 L 4.016 -1.219 C 3.969 -1.016 3.969 -0.984 3.859 -0.859 C 3.625 -0.516 3.234 -0.125 2.672 -0.125 C 2 -0.125 1.938 -0.766 1.938 -1.094 C 1.938 -1.766 2.266 -2.688 2.578 -3.531 C 2.719 -3.875 2.781 -4.047 2.781 -4.281 C 2.781 -4.781 2.438 -5.234 1.844 -5.234 C 0.766 -5.234 0.312 -3.516 0.312 -3.422 C 0.312 -3.375 0.375 -3.312 0.453 -3.312 C 0.562 -3.312 0.562 -3.359 0.609 -3.516 C 0.906 -4.516 1.359 -5 1.812 -5 C 1.922 -5 2.125 -5 2.125 -4.594 C 2.125 -4.297 2 -3.953 1.812 -3.5 C 1.234 -1.938 1.234 -1.547 1.234 -1.266 C 1.234 -0.141 2.047 0.125 2.625 0.125 C 2.984 0.125 3.406 0.016 3.812 -0.422 L 3.828 -0.422 C 3.656 0.281 3.531 0.75 3.125 1.328 Z M 3.125 1.328 " /></symbol><symbol overflow="visible" id="f5_glyph1-8"><path style="stroke:none;" d="M 4.078 -0.719 C 4.344 -0.016 5.078 0.125 5.531 0.125 C 6.422 0.125 6.969 -0.672 7.297 -1.484 C 7.562 -2.172 8 -3.734 8 -4.438 C 8 -5.156 7.641 -5.234 7.531 -5.234 C 7.25 -5.234 6.984 -4.953 6.984 -4.703 C 6.984 -4.562 7.062 -4.484 7.125 -4.438 C 7.234 -4.328 7.547 -4.016 7.547 -3.391 C 7.547 -2.984 7.203 -1.875 6.969 -1.312 C 6.625 -0.594 6.188 -0.125 5.578 -0.125 C 4.906 -0.125 4.703 -0.609 4.703 -1.156 C 4.703 -1.5 4.797 -1.922 4.844 -2.125 L 5.344 -4.109 C 5.406 -4.359 5.516 -4.766 5.516 -4.812 C 5.516 -5 5.375 -5.109 5.188 -5.109 C 4.844 -5.109 4.766 -4.812 4.703 -4.531 C 4.578 -4.062 4.078 -2.062 4.031 -1.797 C 3.984 -1.594 3.984 -1.469 3.984 -1.203 C 3.984 -0.922 3.609 -0.469 3.594 -0.453 C 3.469 -0.312 3.266 -0.125 2.906 -0.125 C 1.969 -0.125 1.969 -1.016 1.969 -1.203 C 1.969 -1.594 2.047 -2.109 2.578 -3.516 C 2.734 -3.891 2.781 -4.047 2.781 -4.281 C 2.781 -4.781 2.438 -5.234 1.844 -5.234 C 0.766 -5.234 0.312 -3.516 0.312 -3.422 C 0.312 -3.375 0.375 -3.312 0.453 -3.312 C 0.562 -3.312 0.562 -3.359 0.609 -3.516 C 0.906 -4.562 1.375 -5 1.812 -5 C 1.938 -5 2.125 -4.984 2.125 -4.594 C 2.125 -4.547 2.125 -4.297 1.922 -3.766 C 1.359 -2.281 1.25 -1.797 1.25 -1.359 C 1.25 -0.109 2.266 0.125 2.875 0.125 C 3.078 0.125 3.609 0.125 4.078 -0.719 Z M 4.078 -0.719 " /></symbol></g></defs><g id="f5_surface1"><path style="fill:none;stroke-width:0.09962;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:0.5;stroke-dasharray:2.98883,2.98883;stroke-miterlimit:10;" d="M -8.503 -0.002 L 263.627 -0.002 M -8.503 17.01 L 263.627 17.01 M -8.503 34.017 L 263.627 34.017 M -8.503 51.025 L 263.627 51.025 M -8.503 68.033 L 263.627 68.033 M -8.503 85.04 L 263.627 85.04 M -0.001 -8.504 L -0.001 93.546 M 17.006 -8.504 L 17.006 93.546 M 34.018 -8.504 L 34.018 93.546 M 51.025 -8.504 L 51.025 93.546 M 68.033 -8.504 L 68.033 93.546 M 85.041 -8.504 L 85.041 93.546 M 102.048 -8.504 L 102.048 93.546 M 119.056 -8.504 L 119.056 93.546 M 136.068 -8.504 L 136.068 93.546 M 153.075 -8.504 L 153.075 93.546 M 170.083 -8.504 L 170.083 93.546 M 187.09 -8.504 L 187.09 93.546 M 204.098 -8.504 L 204.098 93.546 M 221.106 -8.504 L 221.106 93.546 M 238.117 -8.504 L 238.117 93.546 M 255.125 -8.504 L 255.125 93.546 " transform="matrix(0.991972,0,0,-0.991972,12.173178,95.806686)" /><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 12.27 -62.565 L 44.88 -29.959" transform="matrix(0.991972,0,0,-0.991972,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 45.918 28.32 L 42.562 29.438 L 44.52 29.719 L 44.797 31.676 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 12.27 -96.584 L 78.895 -29.959" transform="matrix(0.991972,0,0,-0.991972,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 79.66 28.32 L 76.305 29.438 L 78.262 29.719 L 78.543 31.676 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 97.312 -28.55 L 146.347 -28.55" transform="matrix(0.991972,0,0,-0.991972,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 147.148 28.32 L 143.984 26.738 L 145.172 28.32 L 143.984 29.902 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 97.312 -62.565 L 146.449 -78.942" transform="matrix(0.991972,0,0,-0.991972,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 147.148 78.934 L 144.648 76.434 L 145.273 78.309 L 143.648 79.434 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 131.328 -45.557 L 180.362 -45.557" transform="matrix(0.991972,0,0,-0.991972,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 180.891 45.191 L 177.727 43.609 L 178.914 45.191 L 177.727 46.773 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 12.27 -62.565 L 44.88 -29.959" transform="matrix(0.991972,0,0,-0.991972,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 45.918 28.32 L 42.562 29.438 L 44.52 29.719 L 44.797 31.676 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 250.389 -28.55 L 167.339 -28.55" transform="matrix(0.991972,0,0,-0.991972,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 164.02 28.32 L 167.18 29.902 L 165.996 28.32 L 167.18 26.738 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 199.362 -62.565 L 265.404 -62.565" transform="matrix(0.991972,0,0,-0.991972,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 265.25 62.062 L 262.086 60.48 L 263.273 62.062 L 262.086 63.645 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 199.362 -79.572 L 150.229 -63.195" transform="matrix(0.991972,0,0,-0.991972,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 147.148 62.062 L 149.648 64.562 L 149.023 62.688 L 150.648 61.562 " /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-1" x="18.054" y="39.753" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-2" x="18.051" y="39.753" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph1-1" x="20.935" y="44.859" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-1" x="34.925" y="55.06" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-2" x="34.923" y="55.06" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph1-2" x="38.386" y="63.296" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-1" x="99.036" y="73.496" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-2" x="99.034" y="73.496" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph1-3" x="101.662" y="78.603" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-1" x="183.394" y="86.994" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-2" x="183.391" y="86.994" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph1-4" x="186.304" y="92.1" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-1" x="234.008" y="68.435" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-2" x="234.006" y="68.435" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph1-5" x="236.977" y="73.541" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-1" x="115.908" y="22.882" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-2" x="115.905" y="22.882" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph1-6" x="118.538" y="27.988" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-1" x="149.651" y="38.601" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-2" x="149.648" y="38.601" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph1-7" x="152.537" y="43.706" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-1" x="203.64" y="22.882" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph0-2" x="203.637" y="22.882" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f5_glyph1-8" x="205.26" y="27.988" /></g></g></svg></div></div></div></div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_18" data-id="P3_18" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">18</span>:</b> Cho hình vuông $ABCD$ có độ dài cạnh bằng $3$ cm. Tính độ dài của $\overrightarrow{AC}$. (kết quả làm tròn đến hai chữ số thập phân)</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_19" data-id="P3_19" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">19</span>:</b> Cho hình chữ nhật $ABCD$ có cạnh $AB=3$, $BC=4$. Độ dài của $\overrightarrow{DB}$ bằng bao nhiêu?</div><div class="tp"><div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="98.396pt" height="72.317pt" viewBox="0 0 98.396 72.317" version="1.2"><defs><g><symbol overflow="visible" id="f6_glyph0-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f6_glyph0-1"><path style="stroke:none;" d="M 1.406 -0.906 C 1.094 -0.375 0.797 -0.266 0.438 -0.25 C 0.344 -0.234 0.281 -0.234 0.281 -0.094 C 0.281 -0.047 0.312 0 0.375 0 C 0.594 0 0.844 -0.031 1.062 -0.031 C 1.312 -0.031 1.594 0 1.844 0 C 1.891 0 2 0 2 -0.156 C 2 -0.234 1.922 -0.25 1.875 -0.25 C 1.688 -0.266 1.5 -0.328 1.5 -0.516 C 1.5 -0.609 1.547 -0.703 1.609 -0.812 L 2.203 -1.828 L 4.188 -1.828 C 4.203 -1.656 4.312 -0.578 4.312 -0.5 C 4.312 -0.266 3.906 -0.25 3.75 -0.25 C 3.641 -0.25 3.562 -0.25 3.562 -0.094 C 3.562 0 3.656 0 3.672 0 C 4 0 4.328 -0.031 4.656 -0.031 C 4.859 -0.031 5.344 0 5.547 0 C 5.594 0 5.688 0 5.688 -0.156 C 5.688 -0.25 5.609 -0.25 5.5 -0.25 C 5.016 -0.25 5.016 -0.297 5 -0.531 L 4.516 -5.453 C 4.5 -5.625 4.5 -5.656 4.359 -5.656 C 4.234 -5.656 4.203 -5.594 4.156 -5.516 Z M 2.359 -2.062 L 3.906 -4.672 L 4.172 -2.062 Z M 2.359 -2.062 " /></symbol><symbol overflow="visible" id="f6_glyph0-2"><path style="stroke:none;" d="M 1.25 -0.609 C 1.172 -0.312 1.156 -0.25 0.531 -0.25 C 0.406 -0.25 0.312 -0.25 0.312 -0.094 C 0.312 0 0.391 0 0.531 0 L 3.141 0 C 4.797 0 6.344 -1.672 6.344 -3.391 C 6.344 -4.5 5.672 -5.391 4.484 -5.391 L 1.844 -5.391 C 1.688 -5.391 1.609 -5.391 1.609 -5.234 C 1.609 -5.141 1.672 -5.141 1.828 -5.141 C 1.938 -5.141 2.078 -5.141 2.172 -5.125 C 2.297 -5.109 2.344 -5.094 2.344 -5 C 2.344 -4.969 2.328 -4.953 2.312 -4.859 Z M 2.953 -4.844 C 3.031 -5.125 3.047 -5.141 3.391 -5.141 L 4.234 -5.141 C 5 -5.141 5.656 -4.719 5.656 -3.688 C 5.656 -3.297 5.5 -2 4.828 -1.141 C 4.594 -0.844 3.984 -0.25 3 -0.25 L 2.109 -0.25 C 2 -0.25 1.984 -0.25 1.938 -0.25 C 1.859 -0.266 1.844 -0.266 1.844 -0.328 C 1.844 -0.359 1.844 -0.375 1.875 -0.516 Z M 2.953 -4.844 " /></symbol><symbol overflow="visible" id="f6_glyph0-3"><path style="stroke:none;" d="M 6 -5.484 C 6 -5.5 5.984 -5.562 5.906 -5.562 C 5.891 -5.562 5.875 -5.562 5.797 -5.469 L 5.234 -4.859 C 5.172 -4.969 4.812 -5.562 3.922 -5.562 C 2.172 -5.562 0.391 -3.812 0.391 -1.984 C 0.391 -0.688 1.328 0.172 2.531 0.172 C 3.219 0.172 3.812 -0.141 4.234 -0.5 C 4.969 -1.156 5.109 -1.875 5.109 -1.891 C 5.109 -1.969 5.031 -1.969 5.016 -1.969 C 4.969 -1.969 4.922 -1.953 4.906 -1.891 C 4.844 -1.672 4.656 -1.109 4.109 -0.641 C 3.562 -0.203 3.062 -0.078 2.656 -0.078 C 1.953 -0.078 1.109 -0.484 1.109 -1.719 C 1.109 -2.156 1.281 -3.438 2.062 -4.359 C 2.547 -4.922 3.297 -5.312 4 -5.312 C 4.797 -5.312 5.266 -4.703 5.266 -3.797 C 5.266 -3.484 5.234 -3.469 5.234 -3.391 C 5.234 -3.312 5.328 -3.312 5.359 -3.312 C 5.453 -3.312 5.453 -3.328 5.5 -3.469 Z M 6 -5.484 " /></symbol><symbol overflow="visible" id="f6_glyph0-4"><path style="stroke:none;" d="M 1.266 -0.609 C 1.188 -0.312 1.172 -0.25 0.547 -0.25 C 0.406 -0.25 0.328 -0.25 0.328 -0.094 C 0.328 0 0.406 0 0.547 0 L 3.359 0 C 4.609 0 5.547 -0.938 5.547 -1.703 C 5.547 -2.266 5.078 -2.734 4.312 -2.812 C 5.141 -2.969 5.969 -3.547 5.969 -4.297 C 5.969 -4.891 5.438 -5.391 4.5 -5.391 L 1.844 -5.391 C 1.703 -5.391 1.625 -5.391 1.625 -5.234 C 1.625 -5.141 1.688 -5.141 1.844 -5.141 C 1.859 -5.141 2 -5.141 2.141 -5.125 C 2.281 -5.109 2.344 -5.109 2.344 -5 C 2.344 -4.969 2.344 -4.953 2.312 -4.859 Z M 2.453 -2.891 L 2.938 -4.844 C 3.016 -5.125 3.031 -5.141 3.375 -5.141 L 4.391 -5.141 C 5.078 -5.141 5.25 -4.672 5.25 -4.328 C 5.25 -3.641 4.562 -2.891 3.609 -2.891 Z M 2.094 -0.25 C 1.984 -0.25 1.969 -0.25 1.922 -0.25 C 1.844 -0.266 1.828 -0.266 1.828 -0.328 C 1.828 -0.359 1.828 -0.375 1.859 -0.516 L 2.406 -2.719 L 3.891 -2.719 C 4.656 -2.719 4.812 -2.125 4.812 -1.797 C 4.812 -1.016 4.109 -0.25 3.172 -0.25 Z M 2.094 -0.25 " /></symbol></g></defs><g id="f6_surface1"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 15.386 -14.724 L 15.386 -60.082 L 83.425 -60.086 L 83.421 -14.724 L 15.386 -14.724" transform="matrix(0.990644,0,0,-0.990644,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 16.031 14.586 C 16.031 14.148 15.68 13.797 15.242 13.797 C 14.805 13.797 14.453 14.148 14.453 14.586 C 14.453 15.023 14.805 15.375 15.242 15.375 C 15.68 15.375 16.031 15.023 16.031 14.586 Z M 16.031 14.586 " /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f6_glyph0-1" x="7.95" y="12.121" /></g><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 83.43 14.586 C 83.43 14.148 83.078 13.797 82.641 13.797 C 82.207 13.797 81.852 14.148 81.852 14.586 C 81.852 15.023 82.207 15.375 82.641 15.375 C 83.078 15.375 83.43 15.023 83.43 14.586 Z M 83.43 14.586 " /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f6_glyph0-2" x="82.632" y="11.448" /></g><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 83.434 59.523 C 83.434 59.086 83.082 58.73 82.645 58.73 C 82.207 58.73 81.855 59.086 81.855 59.523 C 81.855 59.957 82.207 60.312 82.645 60.312 C 83.082 60.312 83.434 59.957 83.434 59.523 Z M 83.434 59.523 " /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f6_glyph0-3" x="85.376" y="65.589" /></g><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 16.031 59.52 C 16.031 59.082 15.68 58.73 15.242 58.73 C 14.805 58.73 14.453 59.082 14.453 59.52 C 14.453 59.957 14.805 60.309 15.242 60.309 C 15.68 60.309 16.031 59.957 16.031 59.52 Z M 16.031 59.52 " /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f6_glyph0-4" x="6.213" y="65.586" /></g></g></svg></div></div></div></div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_20" data-id="P3_20" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">20</span>:</b> Cho tam giác $ABC$ đều cạnh bằng $1$, trọng tâm $G$. Độ dài của $\overrightarrow{AG}$ bằng bao nhiêu? (kết quả làm tròn đến hai chữ số thập phân)</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_21" data-id="P3_21" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">21</span>:</b> Cho tam giác $ABC$ đều có cạnh bằng $8$. Gọi $G$ là trọng tâm tam giác $ABC$ và $I$ là trung điểm của $AG$. Độ dài của $\overrightarrow{AI}$ (làm tròn kết quả đến hàng phần trăm) bằng bao nhiêu?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div></div></section>
+        <div id="moreWrap" hidden><button type="button" id="moreBtn"></button></div>
+ 
+    </main>
+ 
+    <!-- THANH ĐIỀU HƯỚNG Ở CUỐI TRANG: lên đầu, nhảy đến câu, mục lục, footer -->
+    <nav class="navbar" aria-label="Điều hướng">
+        <div class="navin">
+            <button type="button" class="nbtn" id="navTop" title="Lên đầu trang">⬆ Đầu trang</button>
+            <div class="jump">
+                <label for="navNum">Câu</label>
+                <input type="number" id="navNum" min="1" inputmode="numeric" placeholder="số">
+                <span id="navTotal"></span>
+                <button type="button" class="nbtn" id="navGo">Đi</button>
+            </div>
+            <button type="button" class="nbtn" id="navToc" title="Mục lục câu hỏi">☰ Mục lục</button>
+            <span class="nav-credit">Liên hệ Trần Lê Nam - 0947306694</span>
+        </div>
+    </nav>
+ 
+    <div class="modal" id="tocModal" role="dialog" aria-modal="true">
+        <div class="mbox">
+            <h2>Mục lục câu hỏi</h2>
+            <div class="tocleg">
+                <span class="t-correct">Đúng</span><span class="t-wrong">Sai</span><span class="t-partial">Một phần</span><span class="t-none">Chưa làm</span>
+            </div>
+            <div class="tocgrid" id="tocGrid"></div>
+            <div class="mbtns"><button type="button" class="sbtn" id="tocClose" style="background:#6c757d;">Đóng</button></div>
+        </div>
+    </div>
+ 
+    <div class="modal" id="summary" role="dialog" aria-modal="true">
+        <div class="mbox">
+            <h2>Kết quả luyện tập</h2>
+            <div id="sumBody"></div>
+            <div id="sumMsg"></div>
+            <div class="mbtns">
+                <button type="button" class="sbtn" id="sumRetry">Làm lại câu chưa đúng</button>
+                <button type="button" class="sbtn warn" id="sumRestart">Làm lại từ đầu</button>
+                <button type="button" class="sbtn" id="sumClose" style="background:#6c757d;">Đóng</button>
+            </div>
+        </div>
+    </div>
+ 
+    <script>
+        const MEDIA_SCOPE = '.question.shown';
+        // =====================================================================
+        // XỬ LÝ SVG / ẢNH (dùng chung cho quiz và trình chiếu)
+        // Mỗi template khai báo trước: const MEDIA_SCOPE = '.vung-chua-hinh, ...';
+        // =====================================================================
+        const MEDIA_SVG_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' svg').join(', ');
+        const MEDIA_ALL_SEL = MEDIA_SCOPE.split(',').map(s => s.trim()).flatMap(s => [s + ' svg', s + ' img']).join(', ');
+
+        // Chỉ nhận số thuần hoặc "px"; "10cm", "50%", "auto"... trả về NaN để không đọc sai đơn vị
+        function svgNum(v) {
+            if (v == null) return NaN;
+            const m = String(v).trim().match(/^([0-9]*\.?[0-9]+)(px)?$/i);
+            return m ? parseFloat(m[1]) : NaN;
+        }
+
+        // Đổi id trong từng SVG thành duy nhất để các hình không dùng nhầm clipPath/marker/gradient của nhau
+        let __svgSeq = 0;
+        function uniquifySvgIds(svg) {
+            if (svg.dataset.idsDone) return;
+            svg.dataset.idsDone = '1';
+            const withId = svg.querySelectorAll('[id]');
+            if (!withId.length) return;
+            const prefix = 'svg' + (++__svgSeq) + '_';
+            const map = {};
+            withId.forEach(n => { map[n.id] = prefix + n.id; });
+            const ids = Object.keys(map);
+            const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const urlRe = /url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g;
+            const fixUrls = str => str.replace(urlRe, (m, q, id) => map[id] ? `url(${q}#${map[id]}${q})` : m);
+
+            svg.querySelectorAll('*').forEach(n => {
+                if (n.tagName.toLowerCase() === 'style') {
+                    let css = fixUrls(n.textContent);
+                    css = css.replace(new RegExp('#(' + ids.map(esc).join('|') + ')(?![\\w-])', 'g'), '#' + prefix + '$1');
+                    n.textContent = css;
+                    return;
+                }
+                Array.from(n.attributes).forEach(a => {
+                    if (a.name === 'id' || a.value.indexOf('#') < 0) return;
+                    if ((a.name === 'href' || a.name === 'xlink:href') && a.value.charAt(0) === '#') {
+                        const id = a.value.slice(1);
+                        if (map[id]) n.setAttribute(a.name, '#' + map[id]);
+                    } else {
+                        const nv = fixUrls(a.value);
+                        if (nv !== a.value) n.setAttribute(a.name, nv);
+                    }
+                });
+            });
+            withId.forEach(n => { n.id = map[n.id]; });
+        }
+
+        // Chuẩn hóa SVG: id duy nhất + thêm viewBox nếu thiếu để SVG co giãn đúng
+        function normalizeSvgs() {
+            document.querySelectorAll(MEDIA_SVG_SEL).forEach(svg => {
+                if (svg.closest('mjx-container')) return;
+                uniquifySvgIds(svg);
+                if (svg.dataset.normalized) return;
+                const w = svgNum(svg.getAttribute('width'));
+                const h = svgNum(svg.getAttribute('height'));
+
+                if (!svg.hasAttribute('viewBox')) {
+                    if (w > 0 && h > 0) {
+                        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                    } else {
+                        try {   // đang bị ẩn thì getBBox lỗi -> sẽ thử lại khi phần chứa nó hiện ra
+                            const b = svg.getBBox();
+                            if (b.width && b.height)
+                                svg.setAttribute('viewBox', `${b.x - 2} ${b.y - 2} ${b.width + 4} ${b.height + 4}`);
+                        } catch (e) { return; }
+                    }
+                }
+                if (svg.hasAttribute('viewBox')) {
+                    if (w > 0) { svg.style.width = '100%'; svg.style.maxWidth = w + 'px'; }  // kích thước gốc làm trần
+                    svg.removeAttribute('height');
+                    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    svg.dataset.normalized = '1';
+                }
+            });
+        }
+
+        // Zoom: phóng to bằng cách tăng chiều rộng thật, khung tự cao theo, cuộn bằng thanh cuộn gốc
+        const __zoomRefresh = new Set();
+        let __zoomResizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(__zoomResizeTimer);
+            __zoomResizeTimer = setTimeout(() => __zoomRefresh.forEach(fn => fn()), 150);
+        });
+
+        function setupImageZoom() {
+            document.querySelectorAll(MEDIA_ALL_SEL).forEach(el => {
+                if (el.closest('.zoom-container') || el.closest('mjx-container') || el.classList.contains('no-zoom')) return;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'zoom-container';
+                const viewport = document.createElement('div');
+                viewport.className = 'zoom-viewport';
+                el.parentNode.insertBefore(wrapper, el);
+                viewport.appendChild(el);
+                wrapper.appendChild(viewport);
+                el.classList.add('zoom-media');
+
+                let scale = 1;
+                const STEP = 0.25, MIN = 1, MAX = 4;
+
+                const toolbar = document.createElement('div');
+                toolbar.className = 'zoom-toolbar';
+                const mk = (txt, title) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'zoom-btn'; b.innerHTML = txt; b.title = title;
+                    b.setAttribute('aria-label', title);
+                    return b;
+                };
+                const btnIn = mk('➕', 'Phóng to'), btnOut = mk('➖', 'Thu nhỏ'), btnReset = mk('↺', 'Mặc định');
+
+                function apply(newScale) {
+                    const cx = viewport.scrollWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth : 0.5;
+                    const cy = viewport.scrollHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight : 0.5;
+
+                    scale = Math.min(MAX, Math.max(MIN, Math.round(newScale * 100) / 100));
+
+                    el.classList.remove('zoomed');
+                    el.style.removeProperty('--zw');
+                    const base = el.getBoundingClientRect().width;   // chiều rộng vừa khung hiện tại
+                    if (scale > 1 && base > 0) {
+                        el.style.setProperty('--zw', (base * scale) + 'px');
+                        el.classList.add('zoomed');
+                        viewport.scrollLeft = cx * viewport.scrollWidth - viewport.clientWidth / 2;
+                        viewport.scrollTop = cy * viewport.scrollHeight - viewport.clientHeight / 2;
+                    }
+                    viewport.classList.toggle('can-pan', el.classList.contains('zoomed'));
+                    btnIn.disabled = scale >= MAX;
+                    btnOut.disabled = scale <= MIN;
+                }
+
+                btnIn.onclick = () => apply(scale + STEP);
+                btnOut.onclick = () => apply(scale - STEP);
+                btnReset.onclick = () => apply(1);
+                __zoomRefresh.add(() => { if (scale > 1) apply(scale); });
+
+                // Ctrl + lăn chuột để zoom, nhấp đúp để phóng to/reset
+                viewport.addEventListener('wheel', e => {
+                    if (!e.ctrlKey) return;
+                    e.preventDefault();
+                    apply(scale + (e.deltaY < 0 ? STEP : -STEP));
+                }, { passive: false });
+                viewport.addEventListener('dblclick', () => apply(scale > 1 ? 1 : 2));
+
+                // Kéo thả bằng chuột (cảm ứng dùng cuộn gốc của trình duyệt)
+                let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
+                viewport.addEventListener('pointerdown', e => {
+                    if (e.pointerType !== 'mouse' || !el.classList.contains('zoomed')) return;
+                    dragging = true; sx = e.clientX; sy = e.clientY; sl = viewport.scrollLeft; st = viewport.scrollTop;
+                    viewport.setPointerCapture(e.pointerId);
+                    viewport.classList.add('dragging');
+                });
+                viewport.addEventListener('pointermove', e => {
+                    if (!dragging) return;
+                    viewport.scrollLeft = sl - (e.clientX - sx);
+                    viewport.scrollTop = st - (e.clientY - sy);
+                });
+                const stop = () => { dragging = false; viewport.classList.remove('dragging'); };
+                viewport.addEventListener('pointerup', stop);
+                viewport.addEventListener('pointercancel', stop);
+
+                toolbar.append(btnIn, btnOut, btnReset);
+                wrapper.appendChild(toolbar);
+                apply(1);
+            });
+        }
+
+        // Bọc từng <table> trong khung cuộn ngang (bỏ qua bảng của MathJax hoặc bảng đã được bọc)
+        const MEDIA_TABLE_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' table').join(', ');
+        function wrapTables() {
+            document.querySelectorAll(MEDIA_TABLE_SEL).forEach(t => {
+                if (t.closest('mjx-container, .table-scroll, .table-responsive, #tblOverlay')) return;
+                if (!t.parentNode) return;
+                const w = document.createElement('div');
+                w.className = 'table-scroll';
+                t.parentNode.insertBefore(w, t);
+                w.appendChild(t);
+            });
+        }
+
+        // ---- Bảng rộng: gợi ý vuốt ngang, cột đầu cố định, nút xem toàn màn hình ----
+        const __tblRefresh = [];
+        window.addEventListener('resize', () => __tblRefresh.forEach(fn => fn()));
+        function tblState(box, sc) {
+            const over = sc.scrollWidth > sc.clientWidth + 2;
+            box.classList.toggle('has-scroll', over);
+            box.classList.toggle('at-end', !over || sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+        }
+        function enhanceTables() {
+            document.querySelectorAll('.table-responsive, .table-scroll').forEach(sc => {
+                if (sc.dataset.tblDone || sc.closest('#tblOverlay')) return;
+                const table = sc.querySelector('table');
+                if (!table || !sc.parentNode) return;
+                sc.dataset.tblDone = '1';
+                const box = document.createElement('div'); box.className = 'tbl-box';
+                const hint = document.createElement('div'); hint.className = 'tbl-hint';
+                const msg = document.createElement('span'); msg.textContent = '\u2194 Vuốt ngang để xem thêm';
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tbl-open'; btn.textContent = '\u26F6 Xem toàn màn hình';
+                btn.addEventListener('click', e => { e.stopPropagation(); openTableOverlay(table); });
+                hint.append(msg, btn);
+                const wrap = document.createElement('div'); wrap.className = 'tbl-wrap';
+                const fade = document.createElement('div'); fade.className = 'tbl-fade';
+                sc.parentNode.insertBefore(box, sc);
+                box.append(hint, wrap);
+                wrap.append(sc, fade);
+                const first = table.rows[0];
+                if (first && first.cells.length >= 4 && first.cells[0].colSpan === 1 && first.cells[0].rowSpan === 1) table.classList.add('sticky-first');
+                const upd = () => tblState(box, sc);
+                sc.addEventListener('scroll', upd, { passive: true });
+                if (window.ResizeObserver) new ResizeObserver(upd).observe(table);
+                __tblRefresh.push(upd);
+                upd();
+            });
+        }
+        let tblOv = null, tblScale = 1;
+        function closeTableOverlay() {
+            if (!tblOv) return;
+            tblOv.classList.remove('open');
+            document.documentElement.style.overflow = '';
+        }
+        function openTableOverlay(table) {
+            if (!tblOv) {
+                tblOv = document.createElement('div'); tblOv.id = 'tblOverlay';
+                tblOv.innerHTML = '<div class="tbl-ov-bar"><span class="ttl">Kéo để xem; A+ / A\u2212 đổi cỡ chữ</span>'
+                    + '<button type="button" class="zoom-btn" data-a="-">A\u2212</button><button type="button" class="zoom-btn" data-a="+">A+</button>'
+                    + '<button type="button" class="zoom-btn" data-a="x">\u2715 Đóng</button></div><div class="tbl-ov-body"></div>';
+                document.body.appendChild(tblOv);
+                tblOv.addEventListener('click', e => {
+                    const b = e.target.closest('button[data-a]');
+                    if (!b) return;
+                    if (b.dataset.a === 'x') { closeTableOverlay(); return; }
+                    tblScale = Math.min(2.6, Math.max(0.6, tblScale + (b.dataset.a === '+' ? 0.2 : -0.2)));
+                    tblOv.style.setProperty('--tbl-s', tblScale);
+                });
+                window.addEventListener('keydown', e => {                 // đang xem bảng: không để phím chuyển câu / slide
+                    if (!tblOv.classList.contains('open')) return;
+                    e.stopImmediatePropagation();
+                    if (e.key === 'Escape') closeTableOverlay();
+                }, true);
+            }
+            const body = tblOv.querySelector('.tbl-ov-body');
+            body.innerHTML = '';
+            const c = table.cloneNode(true);
+            c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+            c.classList.remove('sticky-first');
+            body.appendChild(c);
+            tblScale = 1;
+            tblOv.style.setProperty('--tbl-s', 1);
+            tblOv.classList.add('open');
+            document.documentElement.style.overflow = 'hidden';
+            body.scrollTo(0, 0);
+        }
+
+        function initMedia() { wrapTables(); enhanceTables(); normalizeSvgs(); setupImageZoom(); }
+
+        window.addEventListener('load', () => setTimeout(initMedia, 300));
+
+ 
+        // =====================================================================
+        // LUYỆN TẬP
+        // =====================================================================
+        const KEY = {"P1_1": {"k": "mc", "a": "B"}, "P1_2": {"k": "mc", "a": "A"}, "P1_3": {"k": "mc", "a": "D"}, "P1_4": {"k": "mc", "a": "A"}, "P1_5": {"k": "mc", "a": "C"}, "P1_6": {"k": "mc", "a": "B"}, "P1_7": {"k": "mc", "a": "D"}, "P1_8": {"k": "mc", "a": "A"}, "P1_9": {"k": "mc", "a": "B"}, "P1_10": {"k": "mc", "a": "B"}, "P1_11": {"k": "mc", "a": "D"}, "P1_12": {"k": "mc", "a": "B"}, "P2_13": {"k": "tf"}, "P2_14": {"k": "tf"}, "P2_15": {"k": "tf"}, "P2_16": {"k": "tf"}, "P3_17": {"k": "short", "a": "8"}, "P3_18": {"k": "short", "a": "4,24"}, "P3_19": {"k": "short", "a": "5"}, "P3_20": {"k": "short", "a": "0,58"}, "P3_21": {"k": "short", "a": "2,31"}};                 // { id: {k:'mc', a:'B'} | {k:'tf'} | {k:'short', a:'-4'} }
+        const MAX_SCORE = 10, HE_SO = 10 / 9.5;     // quy về thang 10
+        const TF_PTS = [0, 0.1, 0.25, 0.5, 1];    // thang điểm đúng/sai theo số ý đúng
+ 
+        const $ = (s, r) => (r || document).querySelector(s);
+        const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+        const fmt = x => (Math.round(x * 100) / 100).toString().replace('.', ',');
+        function hashStr(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+ 
+        // ---- trạng thái được lưu ----
+        const STORE_KEY = 'practice:v1:' + location.pathname + '|' + hashStr(document.title + JSON.stringify(KEY));
+        if (/[?&]reset=1(&|$)/.test(location.search)) { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+        let state = {};
+        try { state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { state = {}; }
+        state.ans = state.ans || {};              // id -> đáp án đã chọn
+        state.copts = state.copts || {};          // id -> thứ tự phương án (chữ cái gốc)
+        state.set = Object.assign({ sq: false, sc: false, hide: false }, state.set || {});
+        function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+ 
+        // ---- dữ liệu DOM ----
+        const questions = $$('.question');
+        const byId = {};
+        questions.forEach(q => { byId[q.dataset.id] = q; });
+        const ORIG_Q = questions.map(q => q.dataset.id);
+        const ORIG_CH = {};
+        questions.forEach(q => { if (q.dataset.kind === 'mc') ORIG_CH[q.dataset.id] = $$('.opt', q).map(o => o.dataset.k); });
+        const res = {};                           // id -> {status, pts, max}
+        let summaryShown = false;
+ 
+        // =====================================================================
+        // TẢI THEO KHỐI (mỗi đợt BLOCK câu)
+        // =====================================================================
+        const BLOCK = 5;
+        let shownCount = 0;                       // số câu (theo thứ tự đang hiển thị) đã hiện
+        let io = null;
+        let pendingJump = null;                   // câu đang được nhảy tới (giữ vị trí khi các khối phía trên dàn chữ xong)
+        function keepJump() { if (pendingJump) scrollToQuestion(pendingJump, false); }
+ 
+        // Dàn chữ toán + xử lý hình cho một số phần tử; xếp hàng để không chạy chồng nhau
+        function typesetNodes(nodes) {
+            const run = () => {
+                if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+                    MathJax.startup.promise = MathJax.startup.promise
+                        .then(() => MathJax.typesetPromise(nodes))
+                        .then(() => { initMedia(); rearm(); keepJump(); })
+                        .catch(err => console.warn(err));
+                } else setTimeout(run, 150);      // MathJax chưa tải xong
+            };
+            run();
+        }
+        function typesetQuestions(els) {
+            const nodes = [];
+            els.forEach(q => { const a = $('.qtext', q), b = $('.opts', q); if (a) nodes.push(a); if (b) nodes.push(b); });
+            typesetNodes(nodes);
+        }
+        function rearm() {                        // mốc cuối vẫn trong tầm nhìn thì tự tải tiếp
+            const s = $('#moreWrap');
+            if (io && s && !s.hidden) { io.unobserve(s); io.observe(s); }
+        }
+ 
+        function visibleQuestion(q) { return !(state.set.hide && q.classList.contains('done-hide')); }
+        function markDone() { questions.forEach(q => { if (q.classList.contains('s-correct')) q.classList.add('done-hide'); }); }
+        function syncParts() { $$('.part').forEach(p => { p.hidden = !p.querySelector('.question.shown'); }); }
+        function updateMore() {
+            const left = Math.max(questions.length - shownCount, 0);
+            $('#moreWrap').hidden = left <= 0;
+            $('#moreBtn').textContent = 'Tải thêm ' + Math.min(BLOCK, left) + ' câu (còn ' + left + ')';
+        }
+ 
+        // Hiện thêm n câu. exact=true: đếm cả câu đang bị ẩn do "Ẩn câu đã đúng"
+        function revealMore(n, exact) {
+            const all = $$('.question');
+            if (shownCount >= all.length) return;
+            const els = [];
+            let added = 0;
+            while (shownCount < all.length && added < n) {
+                const q = all[shownCount++];
+                q.classList.add('shown');
+                els.push(q);
+                if (exact || visibleQuestion(q)) added++;
+            }
+            state.shown = shownCount;
+            save();
+            syncParts();
+            updateMore();
+            typesetQuestions(els);
+        }
+        function resetShown() { questions.forEach(q => q.classList.remove('shown')); shownCount = 0; }
+        function fillBlock() {                    // luôn có đủ câu chưa ẩn để làm
+            const vis = $$('.question.shown').filter(visibleQuestion).length;
+            if (vis < BLOCK) revealMore(BLOCK - vis);
+        }
+ 
+        // ---- bố cục: thứ tự câu, thứ tự phương án, số câu ----
+        function currentOrder() { return $$('.question').map(q => q.dataset.id); }
+        function applyOrder(order) { order.forEach(id => { const q = byId[id]; if (q) q.parentNode.appendChild(q); }); }
+        function renumber() { $$('.question').forEach((q, i) => { const n = $('.qno', q); if (n) n.textContent = i + 1; }); }
+        function layoutChoices(q, letters) {
+            const box = $('.opts', q);
+            letters.forEach((L, i) => {
+                const o = $('.opt[data-k="' + L + '"]', box);
+                if (o) { box.appendChild(o); $('.lab', o).textContent = 'ABCDEFGH'[i] + '.'; }
+            });
+            state.copts[q.dataset.id] = letters;
+        }
+        function arrangeChoices(q) {
+            const base = ORIG_CH[q.dataset.id].slice();
+            layoutChoices(q, state.set.sc ? shuffle(base) : base);
+        }
+        function applyLayout(fresh) {
+            if (fresh) {
+                applyOrder(ORIG_Q);
+                if (state.set.sq) $$('.qlist').forEach(box => shuffle(Array.from(box.children)).forEach(q => box.appendChild(q)));
+                state.order = currentOrder();
+                state.copts = {};
+                questions.forEach(q => { if (q.dataset.kind === 'mc') arrangeChoices(q); });
+            }
+            renumber();
+            save();
+            if (fresh) { resetShown(); revealMore(BLOCK, true); }
+        }
+ 
+        // ---- thống kê ----
+        function updateStats() {
+            const ids = Object.keys(res);
+            let score = 0, ok = 0;
+            ids.forEach(id => { score += res[id].pts; if (res[id].status === 'correct') ok++; });
+            const total = questions.length;
+            $('#stStats').textContent = 'Đã làm ' + ids.length + '/' + total + ' · Đúng ' + ok + ' · ' + fmt(score) + '/' + fmt(MAX_SCORE) + ' điểm';
+            $('#barFill').style.width = (total ? ids.length / total * 100 : 0) + '%';
+        }
+ 
+        function finish(q, status, pts, max, silent) {
+            pts *= HE_SO; max *= HE_SO;
+            const id = q.dataset.id;
+            res[id] = { status: status, pts: pts, max: max };
+            q.classList.remove('s-correct', 's-wrong', 's-partial');
+            q.classList.add('s-' + status);
+            const fb = $('.fb', q);
+            fb.textContent = status === 'correct' ? '✔ Chính xác' : (status === 'partial' ? '½ Đúng một phần' : '✘ Chưa đúng');
+            fb.className = 'fb f-' + status;
+            const sb = $('.sol-btn', q);
+            if (sb) sb.hidden = false;
+            updateStats();
+            if (!silent) maybeShowSummary();
+        }
+ 
+        // ---- trả lời: trắc nghiệm ----
+        function answerMC(q, val, silent) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id, correct = KEY[id].a;
+            q.dataset.done = '1';
+            $$('.opt', q).forEach(o => {
+                o.classList.add('locked');
+                if (o.dataset.k === correct) o.classList.add('correct');
+                else if (o.dataset.k === val) o.classList.add('wrong');
+            });
+            if (!silent) { state.ans[id] = val; save(); }
+            const ok = (val === correct);
+            finish(q, ok ? 'correct' : 'wrong', ok ? 0.25 : 0, 0.25, silent);
+        }
+ 
+        // ---- trả lời: đúng/sai từng ý ----
+        function pickTF(q, row, val, silent) {
+            if (row.dataset.val) return;
+            row.dataset.val = val;
+            const ok = (val === row.dataset.ans);
+            $$('.tfb button', row).forEach(b => {
+                b.disabled = true;
+                if (b.dataset.v === row.dataset.ans) b.classList.add('correct');
+                else if (b.dataset.v === val) b.classList.add('wrong');
+            });
+            row.classList.add(ok ? 'r-ok' : 'r-bad');
+            const rows = $$('.tfrow', q);
+            const map = {};
+            rows.forEach(r => { if (r.dataset.val) map[r.dataset.k] = r.dataset.val; });
+            if (!silent) { state.ans[q.dataset.id] = map; save(); }
+            if (Object.keys(map).length === rows.length) {
+                const c = rows.filter(r => r.dataset.val === r.dataset.ans).length;
+                const pts = rows.length === 4 ? TF_PTS[c] : (c / rows.length);
+                q.dataset.done = '1';
+                finish(q, c === rows.length ? 'correct' : (c === 0 ? 'wrong' : 'partial'), pts, 1, silent);
+            }
+        }
+ 
+        // ---- trả lời: trả lời ngắn ----
+        function norm(s) { return s.replace(/\u2212/g, '-').replace(/,/g, '.').replace(/\s+/g, ''); }
+        function sameAns(a, b) {
+            a = norm(a); b = norm(b);
+            if (a === '' || b === '') return false;
+            if (a === b) return true;
+            const x = Number(a), y = Number(b);
+            return isFinite(x) && isFinite(y) && Math.abs(x - y) < 1e-9;
+        }
+        function checkShort(q, silent, text) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id, inp = $('.sans', q);
+            if (text !== undefined) inp.value = text;
+            if (norm(inp.value) === '') { if (!silent) inp.focus(); return; }
+            q.dataset.done = '1';
+            inp.readOnly = true;
+            $('.chk', q).disabled = true;
+            const ok = sameAns(inp.value, KEY[id].a);
+            inp.classList.add(ok ? 'correct' : 'wrong');
+            const ta = $('.true-ans', q);
+            ta.textContent = 'Đáp án đúng: ' + KEY[id].a;
+            ta.hidden = false;
+            if (!silent) { state.ans[id] = inp.value; save(); }
+            finish(q, ok ? 'correct' : 'wrong', ok ? 0.5 : 0, 0.5, silent);
+        }
+ 
+        // ---- lời giải (chỉ dàn chữ ở lần mở đầu tiên) ----
+        function toggleSol(q, btn) {
+            const s = $('.solution-box', q);
+            if (!s) return;
+            const open = s.style.display === 'block';
+            s.style.display = open ? 'none' : 'block';
+            btn.textContent = open ? 'Xem lời giải' : 'Ẩn lời giải';
+            if (!open) {
+                initMedia();
+                if (!s.dataset.ts) { s.dataset.ts = '1'; typesetNodes([s]); }
+            }
+        }
+ 
+        // ---- làm lại ----
+        function resetQuestion(q) {
+            const id = q.dataset.id;
+            delete q.dataset.done; delete res[id]; delete state.ans[id];
+            q.classList.remove('s-correct', 's-wrong', 's-partial', 'done-hide');
+            $$('.opt', q).forEach(o => o.classList.remove('locked', 'correct', 'wrong'));
+            $$('.tfrow', q).forEach(r => {
+                delete r.dataset.val;
+                r.classList.remove('r-ok', 'r-bad');
+                $$('.tfb button', r).forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+            });
+            const inp = $('.sans', q);
+            if (inp) { inp.value = ''; inp.readOnly = false; inp.classList.remove('correct', 'wrong'); $('.chk', q).disabled = false; }
+            const ta = $('.true-ans', q); if (ta) ta.hidden = true;
+            const fb = $('.fb', q); fb.textContent = ''; fb.className = 'fb';
+            const sb = $('.sol-btn', q); if (sb) { sb.hidden = true; sb.textContent = 'Xem lời giải'; }
+            const s = $('.solution-box', q); if (s) s.style.display = 'none';
+        }
+ 
+        function retryWrong() {
+            questions.forEach(q => {
+                const id = q.dataset.id, r = res[id];
+                if (r && r.status === 'correct') return;
+                if (q.dataset.done || state.ans[id]) {
+                    resetQuestion(q);
+                    if (q.dataset.kind === 'mc') arrangeChoices(q);
+                }
+            });
+            state.set.hide = true;
+            $('#optHide').checked = true;
+            document.body.classList.add('hide-done');
+            markDone();                           // chỉ ẩn các câu đã đúng TẠI THỜI ĐIỂM này
+            summaryShown = false;
+            save(); updateStats(); closeSummary();
+            fillBlock();
+            setTimeout(() => {
+                const f = $$('.question.shown').find(visibleQuestion);
+                if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
+ 
+        function restart(ask) {
+            if (ask && Object.keys(res).length && !confirm('Xoá toàn bộ kết quả và làm lại từ đầu?')) return;
+            questions.forEach(resetQuestion);
+            state.ans = {};
+            applyLayout(true);
+            $('#note').textContent = '';
+            summaryShown = false;
+            closeSummary(); updateStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+ 
+        // ---- bảng kết quả ----
+        function buildSummary() {
+            let score = 0;
+            const byPart = {};
+            questions.forEach(q => {
+                const p = q.dataset.part;
+                const b = byPart[p] = byPart[p] || { n: 0, ok: 0, part: 0, done: 0 };
+                b.n++;
+                const r = res[q.dataset.id];
+                if (r) { b.done++; score += r.pts; if (r.status === 'correct') b.ok++; else if (r.status === 'partial') b.part++; }
+            });
+            const pct = MAX_SCORE > 0 ? score / MAX_SCORE * 100 : 0;
+            const names = { 1: 'Phần 1 · Trắc nghiệm', 2: 'Phần 2 · Đúng/Sai', 3: 'Phần 3 · Trả lời ngắn' };
+            let html = '<div class="bigscore">' + fmt(score) + ' / ' + fmt(MAX_SCORE) + '</div><div class="pct">' + Math.round(pct) + '%</div><ul class="plist">';
+            Object.keys(byPart).sort().forEach(p => {
+                const b = byPart[p];
+                html += '<li><span>' + names[p] + '</span><b>' + b.ok + '/' + b.n + ' đúng' +
+                        (b.part ? ' · ' + b.part + ' một phần' : '') + (b.done < b.n ? ' · ' + (b.n - b.done) + ' chưa làm' : '') + '</b></li>';
+            });
+            html += '</ul>';
+            $('#sumBody').innerHTML = html;
+            $('#sumMsg').textContent = pct >= 80 ? 'Rất tốt!' : (pct >= 50 ? 'Khá ổn, hãy ôn lại các câu chưa đúng.' : 'Hãy xem lại các câu chưa đúng và thử lại.');
+            const notOk = questions.filter(q => { const r = res[q.dataset.id]; return !r || r.status !== 'correct'; }).length;
+            $('#sumRetry').hidden = (notOk === 0);
+        }
+        function openSummary() { buildSummary(); $('#summary').classList.add('open'); }
+        function closeSummary() { $('#summary').classList.remove('open'); }
+        function maybeShowSummary() {
+            if (!summaryShown && Object.keys(res).length === questions.length) { summaryShown = true; openSummary(); }
+        }
+ 
+        // ---- sự kiện ----
+        document.addEventListener('click', e => {
+            if (e.target.closest('.zoom-toolbar')) return;           // nút phóng to/thu nhỏ ảnh không tính là chọn đáp án
+            const opt = e.target.closest('.opt');
+            if (opt) { answerMC(opt.closest('.question'), opt.dataset.k); return; }
+            const tb = e.target.closest('.tfb button');
+            if (tb) { const row = tb.closest('.tfrow'); pickTF(row.closest('.question'), row, tb.dataset.v); return; }
+            const cb = e.target.closest('.chk');
+            if (cb) { checkShort(cb.closest('.question')); return; }
+            const sb = e.target.closest('.sol-btn');
+            if (sb) { toggleSol(sb.closest('.question'), sb); }
+        });
+        document.addEventListener('keydown', e => {
+            const t = e.target;
+            if (e.key === 'Enter' && t.classList && t.classList.contains('sans')) { e.preventDefault(); checkShort(t.closest('.question')); }
+            else if ((e.key === 'Enter' || e.key === ' ') && t.classList && t.classList.contains('opt')) { e.preventDefault(); answerMC(t.closest('.question'), t.dataset.k); }
+            else if (e.key === 'Escape') { closeSummary(); closeToc(); }
+        });
+        $('#btnResult').onclick = openSummary;
+        $('#btnRetry').onclick = retryWrong;
+        $('#btnRestart').onclick = () => restart(true);
+        $('#sumRetry').onclick = retryWrong;
+        $('#sumRestart').onclick = () => restart(false);
+        $('#sumClose').onclick = closeSummary;
+        $('#summary').addEventListener('click', e => { if (e.target.id === 'summary') closeSummary(); });
+        $('#moreBtn').onclick = () => revealMore(BLOCK);
+ 
+        function onLayoutSetting() {
+            save();
+            if (Object.keys(state.ans).length === 0) { applyLayout(true); $('#note').textContent = ''; }
+            else $('#note').textContent = 'Tuỳ chọn trộn sẽ áp dụng khi bấm “Làm lại từ đầu”.';
+        }
+        $('#optSQ').checked = state.set.sq;
+        $('#optSC').checked = state.set.sc;
+        $('#optHide').checked = state.set.hide;
+        $('#optSQ').onchange = e => { state.set.sq = e.target.checked; onLayoutSetting(); };
+        $('#optSC').onchange = e => { state.set.sc = e.target.checked; onLayoutSetting(); };
+        $('#optHide').onchange = e => {
+            state.set.hide = e.target.checked;
+            document.body.classList.toggle('hide-done', state.set.hide);
+            if (state.set.hide) markDone(); else questions.forEach(q => q.classList.remove('done-hide'));
+            save(); fillBlock();
+        };
+        document.body.classList.toggle('hide-done', state.set.hide);
+ 
+        // =====================================================================
+        // THANH ĐIỀU HƯỚNG: lên đầu, nhảy đến câu, mục lục
+        // =====================================================================
+        function scrollToQuestion(q, smooth) { q.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }); }
+ 
+        function jumpTo(n) {
+            const all = $$('.question');
+            if (!all.length) return;
+            n = Math.min(Math.max(parseInt(n, 10) || 1, 1), all.length);
+            const q = all[n - 1];
+            if (n > shownCount) revealMore(n - shownCount, true);                    // câu chưa được tải -> tải tới câu đó
+            if (q.classList.contains('done-hide')) q.classList.remove('done-hide');  // câu đang bị ẩn do "Ẩn câu đã đúng" -> cho hiện
+            pendingJump = q;
+            setTimeout(() => { if (pendingJump === q) pendingJump = null; }, 5000);
+            scrollToQuestion(q, false);
+            q.classList.remove('flash'); void q.offsetWidth; q.classList.add('flash');
+            setTimeout(() => q.classList.remove('flash'), 1800);
+            $('#navNum').value = n;
+        }
+        // người dùng tự cuộn thì thôi giữ vị trí
+        ['wheel', 'touchstart', 'mousedown'].forEach(ev => window.addEventListener(ev, () => { pendingJump = null; }, { passive: true }));
+        window.addEventListener('keydown', e => { if (e.key !== 'Enter') pendingJump = null; });
+ 
+        function openToc() {
+            const grid = $('#tocGrid');
+            grid.textContent = '';
+            $$('.question').forEach((q, i) => {
+                const r = res[q.dataset.id];
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'tocitem ' + (r ? 't-' + r.status : 't-none');
+                b.textContent = i + 1;
+                b.title = 'Câu ' + (i + 1) + (r ? (r.status === 'correct' ? ' · đúng' : (r.status === 'partial' ? ' · một phần' : ' · sai')) : ' · chưa làm');
+                b.onclick = () => { closeToc(); jumpTo(i + 1); };
+                grid.appendChild(b);
+            });
+            $('#tocModal').classList.add('open');
+        }
+        function closeToc() { $('#tocModal').classList.remove('open'); }
+ 
+        $('#navTotal').textContent = '/ ' + questions.length;
+        $('#navNum').max = questions.length;
+        $('#navTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        $('#navGo').onclick = () => { const v = $('#navNum').value; if (v !== '') jumpTo(v); else $('#navNum').focus(); };
+        $('#navNum').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#navGo').click(); } });
+        $('#navToc').onclick = openToc;
+        $('#tocClose').onclick = closeToc;
+        $('#tocModal').addEventListener('click', e => { if (e.target.id === 'tocModal') closeToc(); });
+ 
+        // tự tải khối tiếp theo khi cuộn gần cuối
+        if ('IntersectionObserver' in window) {
+            io = new IntersectionObserver(entries => {
+                if (entries.some(e => e.isIntersecting)) revealMore(BLOCK);
+            }, { rootMargin: '300px 0px' });
+            io.observe($('#moreWrap'));
+        }
+ 
+        // ---- khởi tạo: khôi phục thứ tự, đáp án đã lưu, rồi hiện khối đầu ----
+        if (state.order && state.order.length === questions.length) applyOrder(state.order);
+        questions.forEach(q => {
+            if (q.dataset.kind !== 'mc') return;
+            const l = state.copts[q.dataset.id];
+            if (l && l.length === ORIG_CH[q.dataset.id].length) layoutChoices(q, l); else arrangeChoices(q);
+        });
+        state.order = currentOrder();
+        renumber();
+        Object.keys(state.ans).forEach(id => {
+            const q = byId[id];
+            if (!q) return;
+            const a = state.ans[id], kind = q.dataset.kind;
+            if (kind === 'mc') answerMC(q, a, true);
+            else if (kind === 'tf') Object.keys(a).forEach(k => { const row = $('.tfrow[data-k="' + k + '"]', q); if (row) pickTF(q, row, a[k], true); });
+            else if (kind === 'short') checkShort(q, true, a);
+        });
+        summaryShown = (questions.length > 0 && Object.keys(res).length === questions.length);   // mở lại trang không bật lại hộp kết quả
+        if (state.set.hide) markDone();
+        (function () {
+            // số câu cần hiện ngay: ít nhất 1 khối, đủ bao gồm câu đã làm và số câu đã hiện lần trước
+            const all = $$('.question');
+            let need = Math.max(BLOCK, state.shown || 0);
+            all.forEach((q, i) => { if (state.ans[q.dataset.id]) need = Math.max(need, i + 1); });
+            need = Math.min(all.length, Math.ceil(need / BLOCK) * BLOCK);
+            revealMore(need, true);
+        })();
+        updateStats();
+        save();
+    </script>
+<script>
+(function () {
+    var timer = 0, TAG = { '1': 'TN', '2': 'ĐS', '3': 'TLN', '4': 'TL' };
+    function setText(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+    function renumber() {
+        var secs = document.querySelectorAll('section.part[data-off]');
+        var all = document.querySelectorAll('.question');
+        var shown = {}, tag = {}, per = false;
+        Array.prototype.forEach.call(secs, function (sec) {
+            var off = parseInt(sec.getAttribute('data-off'), 10) || 0;
+            if (sec.getAttribute('data-cont') === '0') per = true;
+            var qs = sec.querySelectorAll('.question');
+            Array.prototype.forEach.call(qs, function (q, i) {
+                var want = String(off + i + 1);
+                setText(q.querySelector('.qno'), want);
+                shown[q.getAttribute('data-id')] = want;
+                tag[q.getAttribute('data-id')] = TAG[sec.getAttribute('data-part')] || '';
+            });
+        });
+        // lưới mục lục (được dựng lại mỗi lần mở): nhãn theo số đã hiển thị
+        var btns = document.querySelectorAll('#tocGrid .tocitem');
+        Array.prototype.forEach.call(btns, function (b, i) {
+            var q = all[i]; if (!q) return;
+            var id = q.getAttribute('data-id'), n = shown[id]; if (!n) return;
+            setText(b, per ? tag[id] + n : n);
+            var t = b.getAttribute('title') || '';
+            var nt = t.replace(/^Câu \d+( \([^)]*\))?/, 'Câu ' + n + (per ? ' (' + tag[id] + ')' : ''));
+            if (nt !== t) b.setAttribute('title', nt);
+        });
+        var lb = document.querySelector('label[for="navNum"]');
+        if (lb && per) { setText(lb, 'Thứ tự'); lb.title = 'Nhảy tới câu thứ n trong toàn bộ đề'; }
+    }
+    function later() { clearTimeout(timer); timer = setTimeout(renumber, 30); }
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
+    document.addEventListener('click', later, true);
+    window.addEventListener('load', later);
+    [100, 500, 1500, 3000].forEach(function (ms) { setTimeout(renumber, ms); });
+    renumber();
+})();
+</script>
+</body>
+</html>
