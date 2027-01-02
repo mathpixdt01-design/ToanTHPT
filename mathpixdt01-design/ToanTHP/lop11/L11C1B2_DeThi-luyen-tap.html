@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="xuat-de" content="khong-loi-giai">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toán 11 · CÔNG THỨC LƯỢNG GIÁC - Luyện tập</title>
+    <style>
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f7fbff; color: #1c2b3a; line-height: 1.6; }
+ 
+        .topbar { position: sticky; top: 0; z-index: 50; background: #1e88e5; color: #fff; padding: 8px 14px 6px; box-shadow: 0 2px 6px rgba(30,136,229,.25); }
+        .topbar .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; max-width: 820px; margin: auto; }
+        .topbar h1 { margin: 0; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+        .stats { font-size: 13px; opacity: .95; }
+        .bar { max-width: 820px; margin: 6px auto 0; height: 6px; background: rgba(255,255,255,.35); border-radius: 3px; overflow: hidden; }
+        .bar > i { display: block; height: 100%; width: 0; background: #fff; transition: width .3s; }
+        .tbtn { background: #fff; color: #1565c0; border: none; border-radius: 4px; padding: 5px 12px; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .tbtn:hover { background: #e3f0fb; }
+ 
+        main { max-width: 820px; margin: auto; padding: 14px; }
+        details.settings { background: #fff; border: 1px solid #b3d4fc; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; }
+        details.settings summary { cursor: pointer; font-weight: bold; color: #1565c0; }
+        .setrow { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 6px; font-size: 14px; }
+        .setrow label { cursor: pointer; }
+        .setbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .sbtn { background: #1e88e5; color: #fff; border: none; border-radius: 4px; padding: 7px 14px; cursor: pointer; font-weight: bold; }
+        .sbtn:hover { background: #1565c0; }
+        .sbtn.warn { background: #ef6c00; }
+        .sbtn.warn:hover { background: #e65100; }
+        #note { font-size: 12px; color: #8a5a00; margin-top: 6px; min-height: 1em; }
+ 
+        h3.parttitle { color: #1565c0; border-bottom: 2px solid #b3d4fc; padding-bottom: 5px; margin: 26px 0 12px; text-transform: uppercase; font-size: 17px; }
+ 
+        .question { background: #eef6fc; border: 2px solid #b3d4fc; border-radius: 6px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+        .question:not(.shown) { display: none; }
+        .question.s-correct { border-color: #28a745; }
+        .question.s-wrong { border-color: #dc3545; }
+        .question.s-partial { border-color: #ff9800; }
+        .hide-done .question.done-hide { display: none; }
+        .qtext { margin-bottom: 12px; word-wrap: break-word; }
+        mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+ 
+        #moreWrap { text-align: center; margin: 6px 0 26px; }
+        #moreBtn { background: #fff; color: #1565c0; border: 2px dashed #1e88e5; border-radius: 6px; padding: 10px 22px; font-weight: bold; cursor: pointer; }
+        #moreBtn:hover { background: #e3f0fb; }
+ 
+        .opt { display: flex; gap: 8px; align-items: flex-start; background: #fff; border: 1px solid #b3d4fc; border-radius: 4px; padding: 9px 11px; margin: 7px 0; cursor: pointer; transition: .2s; }
+        .opt:hover:not(.locked) { background: #e3f0fb; border-color: #1e88e5; }
+        .opt:focus-visible, .tfb button:focus-visible { outline: 3px solid #ff9800; outline-offset: 1px; }
+        .opt.locked { cursor: default; }
+        .opt.locked:not(.correct):not(.wrong) { opacity: .55; }
+        .opt.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .lab { font-weight: bold; min-width: 1.7em; }
+        .ob { flex: 1; min-width: 0; overflow-x: auto; }
+ 
+        .tfrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid #b3d4fc; border-radius: 4px; padding: 8px 10px; margin: 7px 0; }
+        .tfrow.r-ok { border-color: #28a745; }
+        .tfrow.r-bad { border-color: #dc3545; }
+        .tfc { flex: 1 1 60%; min-width: 0; overflow-x: auto; }
+        .tfb { display: flex; gap: 8px; }
+        .tfb button { padding: 6px 16px; font-weight: bold; border: 2px solid #b3d4fc; background: #fff; border-radius: 5px; cursor: pointer; }
+        .tfb button:hover:not(:disabled) { background: #e3f0fb; }
+        .tfb button:disabled { cursor: default; }
+        .tfb button.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .tfb button.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+ 
+        .shortrow { display: flex; gap: 8px; flex-wrap: wrap; }
+        .sans { width: 190px; max-width: 100%; padding: 9px 12px; font-size: 18px; font-weight: bold; border: 2px solid #1e88e5; border-radius: 5px; color: #1565c0; }
+        .sans.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .sans.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .chk { background: #ffc107; border: none; border-radius: 5px; padding: 0 18px; font-weight: bold; cursor: pointer; min-height: 42px; }
+        .chk:disabled { background: #ccc; cursor: default; }
+        .true-ans { margin-top: 10px; color: #28a745; font-weight: bold; }
+ 
+        .fb { margin-top: 8px; font-weight: bold; min-height: 1.2em; }
+        .f-correct { color: #28a745; } .f-wrong { color: #dc3545; } .f-partial { color: #ef6c00; }
+        .qtools { margin-top: 6px; }
+        .sol-btn { background: #17a2b8; color: #fff; border: none; border-radius: 4px; padding: 6px 14px; cursor: pointer; font-weight: bold; }
+        .sol-btn:hover { background: #138496; }
+        .solution-box { display: none; margin-top: 12px; padding: 14px; background: #e8f4fc; border-left: 5px solid #0288d1; border-radius: 4px; overflow-x: auto; }
+ 
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px; }
+        .modal.open { display: flex; }
+        .mbox { background: #fff; border-radius: 10px; width: 100%; max-width: 440px; padding: 22px 22px 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-height: 92vh; overflow-y: auto; }
+        .mbox h2 { margin: 0 0 4px; color: #1565c0; }
+        .bigscore { font-size: 40px; font-weight: bold; color: #e53935; line-height: 1.2; }
+        .pct { font-size: 18px; color: #555; margin-bottom: 6px; }
+        #sumMsg { margin: 4px 0 10px; color: #333; }
+        .plist { list-style: none; padding: 0; margin: 10px 0 14px; text-align: left; }
+        .plist li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed #cfe0f1; padding: 6px 0; font-size: 14px; }
+        .mbtns { display: flex; flex-direction: column; gap: 8px; }
+ 
+        /* --- SVG / ẢNH + KHUNG ZOOM DÙNG CHUNG (khung tự co giãn, không đặt chiều cao cố định) --- */
+        :root {
+            --zoom-accent: #1e88e5; --zoom-accent-hover: #1565c0;
+            --zoom-border: #b3d4fc; --zoom-bar-bg: #eef6fc; --zoom-max-h: none;
+        }
+        svg { max-width: 100%; height: auto; display: block; margin: 10px auto; overflow: visible; }
+        svg text { font-family: Arial, sans-serif; }
+        img { max-width: 100%; height: auto; }
+        .zoom-container { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; }
+        .zoom-viewport {
+            flex: 1 1 auto; min-width: 0;
+            overflow: auto; -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--zoom-border); border-radius: 4px; background: #fff;
+            box-sizing: border-box; padding: 4px;
+        }
+        /* chỉ giới hạn chiều cao và giữ cuộn bên trong khi ảnh đang được phóng to */
+        .zoom-viewport.can-pan { cursor: grab; max-height: var(--zoom-max-h); overscroll-behavior: contain; }
+        .zoom-viewport.dragging { cursor: grabbing; user-select: none; }
+        .zoom-toolbar { display: flex; flex-direction: column; gap: 5px; background: var(--zoom-bar-bg); padding: 5px; border-radius: 4px; border: 1px solid var(--zoom-border); flex-shrink: 0; }
+        .zoom-btn { background: var(--zoom-accent); color: #fff; border: none; padding: 6px 10px; font-size: 14px; border-radius: 4px; cursor: pointer; transition: background .2s, opacity .2s; white-space: nowrap; }
+        .zoom-btn:hover:not(:disabled) { background: var(--zoom-accent-hover); }
+        .zoom-btn:disabled { background: #ccc; cursor: not-allowed; opacity: .6; }
+        .zoom-media { display: block; margin: 0 auto; max-width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+        .zoom-media.zoomed { width: var(--zw) !important; max-width: none !important; height: auto !important; }
+        /* --- BẢNG DÀI: bọc trong khung cuộn ngang, không làm tràn lề --- */
+        .table-scroll { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 10px 0; }
+        .table-scroll > table { margin: 0; max-width: 100%; border-collapse: collapse; }
+        .table-scroll th, .table-scroll td { overflow-wrap: break-word; }
+        /* .table-responsive do TeX2HTML tạo ra: trước đây chỉ mẫu làm bài có CSS này nên bảng rộng bị tràn ở trình chiếu / luyện tập */
+        .table-responsive { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 15px 0; }
+        /* --- BẢNG RỘNG TRÊN ĐIỆN THOẠI: gợi ý vuốt ngang, cột đầu cố định, xem toàn màn hình --- */
+        .tbl-box { position: relative; margin: 12px 0; max-width: 100%; min-width: 0; }
+        .tbl-box > .tbl-wrap { position: relative; }
+        .tbl-box .table-responsive, .tbl-box .table-scroll { margin: 0; }
+        .tbl-hint { display: none; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 12.5px; color: #5f7b94; }
+        .tbl-box.has-scroll > .tbl-hint { display: flex; }
+        .tbl-open { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--zoom-border); background: var(--zoom-bar-bg); color: var(--zoom-accent-hover); cursor: pointer; white-space: nowrap; }
+        .tbl-fade { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 30px; pointer-events: none; background: linear-gradient(to right, rgba(255,255,255,0), rgba(120,140,160,.28)); }
+        .tbl-box.has-scroll:not(.at-end) .tbl-fade { display: block; }
+        .tbl-box.has-scroll table.sticky-first tr > :first-child { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 2px 0 4px -2px rgba(0,0,0,.35); }
+        @media (max-width: 600px) {
+            .tbl-box td, .tbl-box th { font-size: 14px; padding: 4px 7px !important; }
+        }
+        #tblOverlay { position: fixed; inset: 0; z-index: 99999; background: #fff; display: none; flex-direction: column; }
+        #tblOverlay.open { display: flex; }
+        .tbl-ov-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--zoom-bar-bg); border-bottom: 1px solid var(--zoom-border); }
+        .tbl-ov-bar .ttl { flex: 1; min-width: 0; font-size: 13px; font-weight: bold; color: #333; }
+        .tbl-ov-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px; touch-action: pan-x pan-y; }
+        .tbl-ov-body table { margin: 0; width: auto; max-width: none; border-collapse: collapse; font-size: calc(15px * var(--tbl-s, 1)); }
+        .tbl-ov-body td, .tbl-ov-body th { font-size: inherit !important; padding: 5px 9px; }
+
+        
+        /* ===== Bổ sung của bộ chuyển đổi TeX2HTML (PyQt6) ===== */
+        .tp { margin: 6px 0; }
+        .center { text-align: center; }
+        /* Huy hiệu mức độ khó (suy ra từ ID câu hỏi, HTML bài giảng) */
+        .lvl { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 12px; border: 1px solid; font-size: 12px; font-weight: bold; line-height: 1.6; white-space: nowrap; vertical-align: middle; cursor: help; }
+        .lvl .dots { letter-spacing: 1px; margin-right: 4px; }
+        .lvl.lv1 { background: #e6f4ea; border-color: #34a853; color: #1b6b32; }
+        .lvl.lv2 { background: #e3f0fb; border-color: #4a90d9; color: #0d47a1; }
+        .lvl.lv3 { background: #fff3e0; border-color: #fb8c00; color: #8a4b00; }
+        .lvl.lv4 { background: #fdeaea; border-color: #e53935; color: #a31515; }
+        .figure svg, .figure img { max-width: 100%; height: auto; }
+        .fig-error { color: #b00020; border: 1px dashed #b00020; padding: 6px 10px; text-align: center; margin: 8px 0; font-size: 14px; }
+        .fbox { border: 1px solid currentColor; padding: 0 4px; }
+        blockquote { margin: 8px 20px; }
+        img { max-width: 100%; height: auto; }
+        ul, ol { margin: 6px 0; padding-left: 24px; }
+        ul.desc, li.cl { list-style: none; }
+        li.cl .lbl { font-weight: bold; margin-right: .4em; }
+        ol[class^="paren-"] { list-style: none; counter-reset: pc; padding-left: 2.2em; }
+        ol[class^="paren-"] > li { counter-increment: pc; position: relative; margin: 4px 0; }
+        ol[class^="paren-"] > li::before { position: absolute; left: -2.2em; width: 2em; text-align: right; font-weight: bold; }
+        ol.paren-a > li::before { content: counter(pc, lower-alpha) ")"; }
+        ol.paren-A > li::before { content: counter(pc, upper-alpha) ")"; }
+        ol.paren-i > li::before { content: counter(pc, lower-roman) ")"; }
+        ol.paren-I > li::before { content: counter(pc, upper-roman) ")"; }
+        ol.paren-1 > li::before { content: counter(pc, decimal) ")"; }
+        table.tex-table { border-collapse: collapse; margin: 8px auto; }
+        table.tex-table td { padding: 4px 10px; }
+        table.tex-table.bordered td { border: 1px solid #555; }
+        .tex-fa { margin: 0 .25em; font-style: normal; }
+        .nbox { border: 1px solid #b3d4fc; border-left: 4px solid #1e88e5; border-radius: 6px; margin: 8px 0; background: #f7fbff; text-align: left; }
+        .nbox-h { font-weight: bold; padding: 4px 10px; background: #e8f4fc; border-radius: 6px 6px 0 0; }
+        .nbox-b { padding: 2px 10px 6px; }
+        .nbox-sub { font-weight: normal; font-style: italic; }
+        .nbox.n-k-def { border-left-color: #1e88e5; }
+        .nbox.n-k-thm { border-left-color: #8e44ad; }
+        .nbox.n-k-note { border-left-color: #43a047; }
+        .nbox.n-k-warn { border-left-color: #e53935; }
+        .nbox.n-k-key { border-left-color: #fb8c00; }
+        .nbox.n-k-sum { border-left-color: #00838f; }
+        .nbox.n-k-try, .nbox.n-k-ask { border-left-color: #6d4c41; }
+
+
+ 
+        /* ---- THANH ĐIỀU HƯỚNG CỐ ĐỊNH Ở CUỐI TRANG (kèm footer) ---- */
+        body { padding-bottom: 64px; }
+        .question { scroll-margin-top: 84px; }
+        .question.flash { animation: flash 1.6s ease; }
+        @keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,152,0,0); } 30% { box-shadow: 0 0 0 6px rgba(255,152,0,.7); } }
+        .navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 2px solid #b3d4fc; box-shadow: 0 -2px 8px rgba(0,0,0,.08); padding: 6px 12px; }
+        .navin { max-width: 820px; margin: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nbtn { background: #1e88e5; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap; }
+        .nbtn:hover { background: #1565c0; }
+        .jump { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #1565c0; font-weight: bold; white-space: nowrap; }
+        .jump input { width: 62px; padding: 5px 6px; border: 2px solid #1e88e5; border-radius: 4px; font-size: 14px; text-align: center; }
+        .nav-credit { margin-left: auto; font-size: 12px; color: #5f7b94; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40%; }
+        .nav-credit:empty { display: none; }
+        #tocModal .mbox { max-width: 540px; }
+        .tocleg { display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; margin: 8px 0 10px; font-size: 12px; }
+        .tocleg span { padding: 1px 9px; border: 2px solid; border-radius: 12px; }
+        .tocgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 7px; margin-bottom: 14px; }
+        .tocitem { min-height: 40px; border: 2px solid; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
+        .tocitem:hover { filter: brightness(.94); }
+        .t-none { background: #e2eefb; border-color: #1e88e5; color: #0d47a1; }
+        .t-correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .t-wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .t-partial { background: #fff3cd; border-color: #ff9800; color: #7a4b00; }
+        @media (max-width: 600px) {
+            main { padding: 10px; } .question { padding: 10px; } .tfc { flex-basis: 100%; }
+            body { padding-bottom: 92px; }
+            .navin { justify-content: center; }
+            .nav-credit { flex-basis: 100%; max-width: 100%; margin-left: 0; text-align: center; font-size: 11px; }
+        }
+    </style>
+ 
+    <script>
+        window.MathJax = {
+          tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']], processEscapes: true, macros: {"wideparen": ["\\overset{\\frown}{#1}", 1], "overarc": ["\\overset{\\frown}{#1}", 1], "colorInterval": "white", "skipInterval": "0.4cm", "Interval": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw[color=\\colorInterval] decorate[decoration={ticks,amplitude=3pt,segment length=1mm}] {(a)--(b)};\n", 4], "IntervalR": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,-3pt) -- (3pt,3pt);\n }}] {(a)--(b)};\n", 4], "IntervalL": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw decorate[decoration={\n\t\tmarkings,\n\t\tmark=between positions 0 and 1 step 1mm\n with\n {\n\t\t\\draw[color=\\colorInterval] (-3pt,3pt) -- (3pt,-3pt);\n }\n\t\t}\n\t\t] {(a)--(b)};\n", 4], "IntervalLF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\fill[pattern=north west lines,pattern color=\\colorInterval](#2,-3pt)rectangle(#4,3pt);\n", 4], "IntervalRF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\fill[pattern=north east lines,pattern color=\\colorInterval](#2,-3pt)rectangle(#4,3pt);\n", 4], "pre": "0", "next": "2", "IntervalLR": ["\n\\def\\pre{#1}\n\\def\\next{#2}\n", 2], "IntervalG": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw[color=\\colorInterval] decorate[decoration={ticks,amplitude=3pt,segment length=1mm}] {(a)--(b)};\n", 4], "IntervalGL": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,3pt) -- (3pt,-3pt);\n }}] {(a)--(b)};\n", 4], "IntervalGR": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,-3pt) -- (3pt,3pt);\n }}] {(a)--(b)};\n", 4], "IntervalGLF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\fill[pattern=north west lines,pattern color=\\colorInterval](\\pre,-3pt)rectangle(\\next,3pt);\n", 4], "IntervalGRF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\fill[pattern=north east lines,pattern color=\\colorInterval](\\pre,-3pt)rectangle(\\next,3pt);\n", 4], "tikzsetnextfilename": ["", 1], "arraystretch": "2", "sotracnghiem": "54", "sodungsai": "10", "sotrln": "11", "sotuluan": "19"} },
+          startup: { typeset: false },
+          options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+</head>
+<body>
+    <div class="topbar">
+        <div class="row">
+            <h1>Toán 11 · CÔNG THỨC LƯỢNG GIÁC</h1>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="stats" id="stStats"></span>
+                <button type="button" class="tbtn" id="btnResult">Kết quả</button>
+            </div>
+        </div>
+        <div class="bar"><i id="barFill"></i></div>
+    </div>
+ 
+    <main>
+        <details class="settings">
+            <summary>⚙ Tuỳ chọn luyện tập</summary>
+            <div class="setrow">
+                <label><input type="checkbox" id="optSQ"> Trộn thứ tự câu hỏi</label>
+                <label><input type="checkbox" id="optSC"> Trộn thứ tự phương án (phần 1)</label>
+                <label><input type="checkbox" id="optHide"> Ẩn các câu đã làm đúng</label>
+            </div>
+            <div class="setbtns">
+                <button type="button" class="sbtn" id="btnRetry">Làm lại câu chưa đúng</button>
+                <button type="button" class="sbtn warn" id="btnRestart">Làm lại từ đầu</button>
+            </div>
+            <div id="note"></div>
+        </details>
+ 
+        <section class="part" data-part="1" data-off="0" data-cont="1"><h3 class="parttitle">PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn</h3><div class="qlist"><div class="question" id="q_P1_1" data-id="P1_1" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">1</span>:</b> Khẳng định nào sau đây <b>sai</b>?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\cos \left({a-b}\right)=\sin a\sin b+\cos a\cos b$.</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\cos \left({a+b}\right)=\sin a\sin b-\cos a\cos b$.</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sin \left({a-b}\right)=\sin a\cos b-\cos a\sin b$.</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\sin \left({a+b}\right)=\sin a\cos b+\cos a\sin b$.</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_2" data-id="P1_2" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">2</span>:</b> Công thức nào sau đây là đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\cos 2a=\cos a-\sin a$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\cos 2a=2 \cos a$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\cos 2a=\cos^2 a+\sin^2 a$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\cos 2a=\cos^2 a-\sin^2 a$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_3" data-id="P1_3" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">3</span>:</b> Mệnh đề nào sau đây <b>sai</b>?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\cos 2a=1-2\sin^2 a$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\cos 2a=2\cos^2 a-1$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\cos 2a=\cos^2 a-\sin^2 a$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\cos 2a=\cos^2 a+\sin^2 a$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_4" data-id="P1_4" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">4</span>:</b> Cho $\sin \alpha \cdot \cos \beta=\dfrac{1}{2}$ và $\cos \alpha \cdot \sin \beta=\dfrac{1}{3}$. Tính $\sin (\alpha+\beta)$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\sin (\alpha+\beta)=\dfrac{5}
+ 		{6}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\sin (\alpha+\beta)=\dfrac{2}
+ 		{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sin (\alpha+\beta)=\dfrac{1}{6}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\sin (\alpha+\beta)=-\dfrac{1}{6}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_5" data-id="P1_5" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">5</span>:</b> Trong các khẳng định sau, khẳng định nào đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\sin a-\sin b=2\cos\dfrac{a+b}
+ 		{2}\sin\dfrac{a-b}
+ 		{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\sin a-\sin b=2\sin\dfrac{a+b}{2}\sin\dfrac{a-b}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sin a-\sin b=2\sin\dfrac{a+b}{2}\cos\dfrac{a-b}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\sin a-\sin b=2\cos\dfrac{a+b}{2}\cos\dfrac{a-b}{2}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_6" data-id="P1_6" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">6</span>:</b> $2\sin \left(\dfrac{a+b}{2}\right)\cos\left(\dfrac{b-a}{2}\right)$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\cos a+\cos b$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\sin b-\sin a$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sin a+\sin b$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\sin a-\sin b$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_7" data-id="P1_7" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">7</span>:</b> Với mọi góc lượng giác $a$ và $b$, khẳng định nào sau đây là <b>sai</b>?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\cos a+\cos b=2\cos \dfrac{a+b}
+ 		{2}\cdot\cos \dfrac{a-b}
+ 		{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\cos a-\cos b=2\sin \dfrac{a+b}{2}\cdot\sin \dfrac{a-b}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sin a+\sin b=2\sin \dfrac{a+b}{2}\cdot\cos \dfrac{a-b}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\sin a-\sin b=2\cos \dfrac{a+b}{2}\cdot\sin \dfrac{a-b}{2}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_8" data-id="P1_8" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">8</span>:</b> Trong các công thức sau, công thức nào <b>đúng</b>?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\tan(a-b)=\dfrac{\tan a+\tan b}
+ 		{1-\tan a \tan b}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\tan(a+b)=\tan a+\tan b$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\tan(a+b)=\dfrac{\tan a+\tan b}
+ 		{1-\tan a \tan b}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\tan(a-b)=\tan a-\tan b$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_9" data-id="P1_9" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">9</span>:</b> Nếu $\cos \alpha =\dfrac{1}{4}$ thì $\cos 2\alpha$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{7}
+ 		{8}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$-\dfrac{7}
+ 		{8}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{15}{16}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$-\dfrac{15}{16}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_10" data-id="P1_10" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">10</span>:</b> Cho $\cos{x}=\dfrac{4}{5}$, $x\in \left(-\dfrac{\pi}{2};0 \right)$. Giá trị của $\sin{2x}$ là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$-\dfrac{24}
+ 		{25}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{24}
+ 		{25}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{1}{5}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$-\dfrac{1}{5}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_11" data-id="P1_11" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">11</span>:</b> Cho $\sin \alpha=\dfrac{2}{3}$. Tính $\cos 2\alpha$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$-\dfrac{1}
+ 		{9}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{1}
+ 		{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$-\dfrac{1}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\dfrac{1}{9}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_12" data-id="P1_12" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">12</span>:</b> Rút gọn $M=\cos (a+b)\cos (a-b)-\sin (a+b)\sin (a-b)$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$M=\sin 4a$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$M=\cos 4a$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$M=1-2\sin^2a$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$M=1-2\cos^2a$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_13" data-id="P1_13" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">13</span>:</b> Cho $\sin a=\dfrac{5}{13}$, $\cos a=\dfrac{12}{13}$; $\sin b=\dfrac{4}{5}$ và $\cos b =\dfrac{3}{5}$. Khẳng định nào sau đây đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\cos (a+b)=\dfrac{56}
+ 		{65}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\cos (a+b)=\dfrac{16}
+ 		{65}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\cos (a+b)=-\dfrac{33}{65}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\cos (a+b)=\dfrac{63}{65}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_14" data-id="P1_14" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">14</span>:</b> Khẳng định nào đúng trong các khẳng định sau?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\sin a+\cos a=\sqrt{2}\sin \left({a-\dfrac{\pi}{4}}\right)$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\sin a+\cos a=\sqrt{2}\sin \left({a+\dfrac{\pi}{4}}\right)$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sin a+\cos a=-\sqrt{2}\sin \left({a-\dfrac{\pi}{4}}\right)$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\sin a+\cos a=-\sqrt{2}\sin \left({a+\dfrac{\pi}{4}}\right)$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_15" data-id="P1_15" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">15</span>:</b> Nếu biết $\sin \alpha =\dfrac{5}{13}\left(\dfrac{\pi }{2}&lt;\alpha &lt;\pi \right),\cos \beta =\dfrac{3}{5}\left(0&lt;\beta &lt;\dfrac{\pi }{2}\right)$ thì giá trị đúng của $\cos (\alpha -\beta)$&nbsp;là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{16}{65}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$-\dfrac{16}{65}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{18}{65}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$-\dfrac{18}{65}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_16" data-id="P1_16" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">16</span>:</b> Giá trị của biểu thức $\tan 20^\circ+\tan 40^\circ+\sqrt 3\tan 20^\circ\cdot \tan40^\circ $ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$-\dfrac{\sqrt 3}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{\sqrt 3}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$-\sqrt 3 $</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\sqrt 3 $</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_17" data-id="P1_17" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">17</span>:</b> Biểu thức $\sin \left(a+\dfrac{\pi}{6}\right)$ được viết lại</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\sin \left(a+\dfrac{\pi}{6}\right)=\sin a+\dfrac{1}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\sin \left(a+\dfrac{\pi}{6}\right)=\dfrac{1}{2}\sin a-\dfrac{\sqrt{3}}{2}\cos a$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sin \left(a+\dfrac{\pi}{6}\right)=\dfrac{\sqrt{3}}{2}\sin a-\dfrac{1}{2}\cos a$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\sin \left(a+\dfrac{\pi}{6}\right)=\dfrac{\sqrt{3}}{2}\sin a+\dfrac{1}{2}\cos a$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_18" data-id="P1_18" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">18</span>:</b> Giá trị của biểu thức $\dfrac{\cos \dfrac{\pi}{10} \cos \dfrac{\pi}{15}-\sin \dfrac{\pi}{15} \sin \dfrac{\pi}{10}}{\cos \dfrac{\pi}{5} \cos \dfrac{2 \pi}{15}-\sin \dfrac{2 \pi}{15} \sin \dfrac{\pi}{5}}$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$ \sqrt{3} $</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$ 1 $</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$ -1 $</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$ \dfrac{1}{2} $</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_19" data-id="P1_19" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">19</span>:</b> Giá trị của biểu thức $\cos \dfrac{37\pi}{12}$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$-\dfrac{\sqrt{6}+\sqrt{2}}{4}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{\sqrt{2}-\sqrt{6}}{4}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{\sqrt{6}+\sqrt{2}}{4}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\dfrac{\sqrt{6}-\sqrt{2}}{4}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_20" data-id="P1_20" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">20</span>:</b> Cho các góc $\alpha $, $\beta $ thỏa mãn $\dfrac{\pi}{2}&lt;\alpha $, $\beta &lt;\pi $, $\sin \alpha =\dfrac{1}{3}$, $\cos \beta =-\dfrac{2}{3}$. Tính $\sin \left(\alpha +\beta \right)$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\sin \left(\alpha +\beta \right)=-\dfrac{2+2\sqrt{10}}{9}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\sin \left(\alpha +\beta \right)=\dfrac{2\sqrt{10}-2}{9}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sin \left(\alpha +\beta \right)=\dfrac{\sqrt{5}-4\sqrt{2}}{9}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\sin \left(\alpha +\beta \right)=\dfrac{\sqrt{5}+4\sqrt{2}}{9}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_21" data-id="P1_21" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">21</span>:</b> Cho $x$, $y$ là các góc nhọn và dương thỏa $\cot x=\dfrac{3}{4},\cot y=\dfrac{1}{7}$. Tổng $ x+y$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{\pi }{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\pi $</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{\pi }{4}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\dfrac{3\pi }{4}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_22" data-id="P1_22" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">22</span>:</b> Cho các góc lượng giác $a,b$ và <div class="center"><div class="tp">$T=\cos (a+b)\cos (a-b)-\sin (a+b)\sin (a-b)$.</div></div> Mệnh đề sau đây đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$T=\sin 2b$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$T=\cos 2a$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$T=\sin 2a$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$T=\cos 2b$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_23" data-id="P1_23" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">23</span>:</b> Biết $\sin \alpha +\cos \alpha =m$. Tính $P=\cos \left(\alpha -\dfrac{\pi}{4}\right)$ theo $m$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=2m$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=\dfrac{m}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=\dfrac{m}{\sqrt{2}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=m\sqrt{2}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_24" data-id="P1_24" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">24</span>:</b> Biểu thức $2\sin \left(\dfrac{\pi}{4}+\alpha \right)\sin \left(\dfrac{\pi}{4}-\alpha \right)$ đồng nhất với biểu thức nào dưới đây ?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\sin 2\alpha$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\cos 2\alpha$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sin \alpha$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\cos \alpha$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_25" data-id="P1_25" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">25</span>:</b> Gọi $M=\cos \left(a+b\right)\cdot\cos \left(a-b\right)+\sin \left(a+b\right)\cdot\sin \left(a-b\right)$ thì</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$M=\sin4b$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$M=1-2\sin^2b$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$M=1+2\sin^2b$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$M=\cos 4b$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_26" data-id="P1_26" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">26</span>:</b> Cho góc $\alpha $ thỏa mãn $\dfrac{\pi}{2}&lt;\alpha &lt;\pi $ và $\sin \alpha =\dfrac{4}{5}$.<br> Tính $P=\sin 2\left({\alpha+\pi}\right).$</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=-\dfrac{{24}}{{25}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=\dfrac{{24}}{{25}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=-\dfrac{{12}}{{25}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=\dfrac{{12}}{{25}}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_27" data-id="P1_27" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">27</span>:</b> Biết $\sin \alpha=-\dfrac{3}{5}$ và $\pi &lt;\alpha &lt;\dfrac{{3\pi}}{2}$. Tính $P=\sin \left({\alpha+\dfrac{\pi}{6}}\right).$</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=-\dfrac{3}{5}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=\dfrac{3}{5}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=\dfrac{{-4-3\sqrt{3}}}{{10}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=\dfrac{{4-3\sqrt{3}}}{{10}}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_28" data-id="P1_28" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">28</span>:</b> Cho góc $\alpha $ thỏa mãn $\cos \alpha =\dfrac{3}{4}$ và $\dfrac{{3\pi}}{2}&lt;\alpha &lt;2\pi $.<br> Tính $P=\cos \left({\dfrac{\pi}{3}-\alpha}\right).$</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=\dfrac{{3+\sqrt{{21}}}}{8}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=\dfrac{{3-\sqrt{{21}}}}{8}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=\dfrac{{3\sqrt{3}+\sqrt{7}}}{8}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=\dfrac{{3\sqrt{3}-\sqrt{7}}}{8}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_29" data-id="P1_29" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">29</span>:</b> Cho góc $\alpha $ thỏa mãn $\cos \alpha =\dfrac{5}{{13}}$ và $\dfrac{{3\pi}}{2}&lt;\alpha &lt;2\pi $.<br> Tính $P=\tan 2\alpha $.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=-\dfrac{{120}}{{119}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=-\dfrac{{119}}{{120}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=\dfrac{{120}}{{119}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=\dfrac{{119}}{{120}}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_30" data-id="P1_30" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">30</span>:</b> Cho góc $\alpha $ thỏa mãn $0&lt;\alpha &lt;\dfrac{\pi}{2}$ và $\sin \alpha =\dfrac{2}{3}$.<br> Tính $P=\dfrac{{1+\sin 2\alpha+\cos 2\alpha}}{{\sin \alpha+\cos \alpha}}$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=-\dfrac{{2\sqrt{5}}}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=\dfrac{3}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=-\dfrac{3}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=\dfrac{{2\sqrt{5}}}{3}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_31" data-id="P1_31" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">31</span>:</b> Cho góc $\alpha $ thỏa mãn $\sin \alpha =\dfrac{4}{5}.$ Tính $P=\cos 4\alpha.$</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=\dfrac{{527}}{{625}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=-\dfrac{{527}}{{625}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=\dfrac{{524}}{{625}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=-\dfrac{{524}}{{625}}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_32" data-id="P1_32" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">32</span>:</b> Cho góc $\alpha $ thỏa mãn $\cot \alpha =15.$ Tính $P=\sin 2\alpha.$</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=\dfrac{{11}}{{113}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=\dfrac{{13}}{{113}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=\dfrac{{15}}{{113}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=\dfrac{{17}}{{113}}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_33" data-id="P1_33" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">33</span>:</b> Cho góc $\alpha $ thỏa mãn $\tan \alpha =-\dfrac{4}{3}$ và $\alpha \in \left({\dfrac{{3\pi}}{2};2\pi}\right]$.<br> Tính $P=\sin \dfrac{\alpha}{2}+\cos \dfrac{\alpha}{2}$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=\sqrt{5}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=-\sqrt{5}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=-\dfrac{{\sqrt{5}}}{5}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=\dfrac{{\sqrt{5}}}{5}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_34" data-id="P1_34" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">34</span>:</b> Cho góc $\alpha $ thỏa mãn $\tan \alpha =-2$. Tính $P=\dfrac{{\sin 2\alpha}}{{\cos 4\alpha+1}}$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=\dfrac{{10}}{9}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=\dfrac{9}{{10}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=-\dfrac{{10}}{9}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=-\dfrac{9}{{10}}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_35" data-id="P1_35" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">35</span>:</b> Cho góc $\alpha $ thỏa mãn $\sin 2\alpha =-\dfrac{4}{5}$ và $\dfrac{{3\pi}}{4}&lt;\alpha &lt;\pi $.<br> Tính $P=\sin \alpha-\cos \alpha $.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=\dfrac{3}{{\sqrt{5}}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=-\dfrac{3}{{\sqrt{5}}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=\dfrac{{\sqrt{5}}}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=-\dfrac{{\sqrt{5}}}{3}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_36" data-id="P1_36" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">36</span>:</b> Cho góc $\alpha $ thỏa mãn $\cos 2\alpha =-\dfrac{2}{3}$.<br> Tính $P=\left({1+3{\sin}^2\alpha}\right)\left({1-4{\cos}^2\alpha}\right)$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=12$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P=\dfrac{{21}}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=6$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=\dfrac{7}{6}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_37" data-id="P1_37" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">37</span>:</b> Biết $\sin a=\dfrac{5}{{13}};\cos b=\dfrac{3}{5};\dfrac{\pi}{2}&lt;a&lt;\pi;0&lt;b&lt;\dfrac{\pi}{2}$.<br> Hãy tính $\sin \left({a+b}\right).$</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{{56}}{{65}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{{63}}{{65}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$-\dfrac{{33}}{{65}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$0$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_38" data-id="P1_38" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">38</span>:</b> Cho hai góc nhọn $a;b$ thoả $\cos a=\dfrac{1}{3};\cos b=\dfrac{1}{4}.$ Tính giá trị của biểu thức $P=\cos \left({a+b}\right)\cdot\cos \left({a-b}\right).$</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$-\dfrac{{113}}{{144}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$-\dfrac{{115}}{{144}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$-\dfrac{{117}}{{144}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$-\dfrac{{119}}{{144}}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_39" data-id="P1_39" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">39</span>:</b> Cho $0&lt;\alpha, \beta &lt;\dfrac{\pi}{2}$ và thỏa mãn $\tan \alpha =\dfrac{1}{7}$, $\tan \beta =\dfrac{3}{4}$. Góc $\alpha+\beta $ có giá trị bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{\pi}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{\pi}{4}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{\pi}{6}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\dfrac{\pi}{2}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_40" data-id="P1_40" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">40</span>:</b> Cho $0&lt;x, y&lt;\dfrac{\pi}{2}$ thỏa mãn $\cot x=\dfrac{3}{4}$, $\cot y=\dfrac{1}{7}.$ Tổng $x+y$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{\pi}{4}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{{3\pi}}{4}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{\pi}{3}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\pi$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_41" data-id="P1_41" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">41</span>:</b> Cho $\sin \alpha=\dfrac{3}{4}$. Khi đó, $\cos 2\alpha$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{1}{8}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\dfrac{\sqrt{7}}{4}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$-\dfrac{\sqrt{7}}{4}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$-\dfrac{1}{8}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_42" data-id="P1_42" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">42</span>:</b> Cho $\sin \alpha =\dfrac{1}{2}$. Giá trị của $P=\cos 2\alpha+\sin \alpha$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$1$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$2$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{1}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$0$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_43" data-id="P1_43" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">43</span>:</b> Tính giá trị của biểu thức $P=\left(1-2\cos 2\alpha\right)\left(2+3\cos 2\alpha\right)$ biết $\sin\alpha=\dfrac{2}{3}$ .</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P=\dfrac{49}{27}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$ P=\dfrac{50}{27}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$ P=\dfrac{48}{27}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$ P=\dfrac{47}{27}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_44" data-id="P1_44" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">44</span>:</b> Rút gọn biểu thức $P= \dfrac{1- \sin^2x}{\sin 2x} ~(\sin 2x \ne 0)$ ta được</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$P= \dfrac{1}{2} \tan x$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$P= \dfrac{1}{2} \cot x$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$P=2 \cot x$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$P=2 \tan x$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_45" data-id="P1_45" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">45</span>:</b> Nếu $\tan \alpha $ và $\tan \beta $ là hai nghiệm của phương trình <div class="center"><div class="tp">$x^2+px+q=0 \,\left({q\ne 1}\right)$ thì $\tan \left({\alpha+\beta}\right)$ bằng</div></div></div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{p}{{q-1}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$-\dfrac{p}{{q-1}}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{{2p}}{{1-q}}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$-\dfrac{{2p}}{{1-q}}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_46" data-id="P1_46" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">46</span>:</b> Với mọi $\alpha $ thì $\sin \left(\dfrac{3\pi}{2}+\alpha \right)$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$-\sin \alpha $</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$-\cos \alpha $</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\cos \alpha $</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\sin \alpha $</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_47" data-id="P1_47" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">47</span>:</b> Biết $\sin \alpha+\cos \alpha=m$. Tính $ P=\cos \left(\alpha-\dfrac{\pi}{4}\right)$ theo $m$</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$ \dfrac{m}{\sqrt{2}} $</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$ m\sqrt{2} $</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{m}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$ 2m $</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_48" data-id="P1_48" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">48</span>:</b> Cho $M=3\sin x+4\cos x$. Chọn khẳng định <b>đúng</b>.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$M\le 5$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$M &gt; 5$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$M\ge 5$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$-5\le M\le 5$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_49" data-id="P1_49" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">49</span>:</b> Kết quả rút gọn của biểu thức $ \left(\dfrac{\sin{\alpha}+\tan{\alpha}}{\cos{\alpha}+1} \right)^2+1 $ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$ 2 $</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$ 1+\tan{\alpha} $</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$ \dfrac{1}{{{\cos}^2}{\alpha}} $</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\dfrac{1}{{{\sin}^2}{\alpha}}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_50" data-id="P1_50" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">50</span>:</b> Cho $\sin \alpha =\dfrac{5}{13}$ và $0&lt;\alpha &lt;\dfrac{\pi}{2}$, khi đó giá trị của $\cos \left(\alpha -\dfrac{\pi}{4}\right)$ là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{\sqrt{2}}{34}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$-\dfrac{\sqrt{2}}{26}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{17\sqrt{2}}{26}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$-\dfrac{7\sqrt{2}}{26}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_51" data-id="P1_51" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">51</span>:</b> Cho $ \cos \alpha = \dfrac{3}{5}$ $\left(- \dfrac{\pi}{2} &lt; \alpha &lt; 0 \right) $. Tính giá trị của $ \sin \left(\dfrac{\pi}{6} - \alpha \right) $.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$ \dfrac{3 - 4\sqrt{3}}{10} $</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$ \dfrac{4 + 3\sqrt{3}}{10} $</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$ \dfrac{3 + 4\sqrt{3}}{10} $</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$ \dfrac{4 - 3\sqrt{3}}{10} $</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_52" data-id="P1_52" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">52</span>:</b> Cho $\sin \alpha =\dfrac{1}{\sqrt{3}}$ với $0&lt;\alpha&lt;\dfrac{\pi}{2}$. Giá trị của $\cos \left(\alpha+\dfrac{\pi}{3}\right)$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{2-\sqrt{6}}{2\sqrt{6}}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\sqrt{6}-\dfrac{1}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\sqrt{6}-3$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\dfrac{1}{\sqrt{6}}-\dfrac{1}{2}$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_53" data-id="P1_53" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">53</span>:</b> Cho hai dao động điều hòa cùng phương có phương trình lần lượt là $\mathrm{x}_1=5 \cos (100 \pi \mathrm{t}+\pi)(\mathrm{cm})$ và $\mathrm{x}_2=5 \cos (100 \pi \mathrm{t}-\pi / 2)(\mathrm{cm})$. Phương trình dao động tổng hợp của hai dao động trên là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$x=5 \sqrt{2} \cos \left(100 \pi t+\dfrac{3\pi}{4}\right)\, (\mathrm{cm})$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$x=5 \sqrt{2} \cos \left(100 \pi t-\dfrac{3\pi}{4}\right)\,(\mathrm{cm})$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$x=10 \cos \left(100 \pi t-\dfrac{3\pi}{4}\right)\,(\mathrm{cm})$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$x=10 \cos \left(100 \pi t+\dfrac{3\pi}{4}\right)\,(\mathrm{cm})$</div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P1_54" data-id="P1_54" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno">54</span>:</b> Một vật thực hiện đồng thời hai dao động điều hòa cùng phương, cùng tần số theo các phương trình: $x_1=2 \cos \left(5 \pi t+\dfrac{\pi}{2}\right)(\mathrm{cm})$ ; $x_2=2 \cos (5 \pi t)(\mathrm{cm})$. Biên độ của dao động tổng hợp của hai dao động trên là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$2$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$4$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$2\sqrt{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\sqrt{2}$</div></div></div><div class="fb"></div><div class="qtools"></div></div></div></section>
+<section class="part" data-part="2" data-off="54" data-cont="1"><h3 class="parttitle">PHẦN 2. Câu trắc nghiệm đúng sai</h3><div class="qlist"><div class="question" id="q_P2_55" data-id="P2_55" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">55</span>:</b> Cho biết $\cos x=-\dfrac{12}{13}$ và $\pi&lt;x&lt;\dfrac{3 \pi}{2}$</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Sai"><div class="tfc"><b>a.</b> $\sin x&gt;0$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> $\cot x=\dfrac{12}{5}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> $\tan 2 x=\dfrac{119}{120}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> $\sin \left(\dfrac{\pi}{3}-x\right)=\dfrac{5-12 \sqrt{3}}{26}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P2_56" data-id="P2_56" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">56</span>:</b> Cho $\cos a=\dfrac{3}{4}$, $ \sin a&gt;0 $, $\sin b=\dfrac{3}{5}$, $ \cos b&lt;0$. Xét tính đúng - sai của các phát biểu sau.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> Giá trị của $\tan a=\dfrac{\sqrt{7}}{3}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> Giá trị của $\cot b=-\dfrac{2}{3}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> Giá trị của $\cos 2 a+\cos 2 b$ thuộc khoảng $\left(\dfrac{1}{2} ; 1\right)$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Sai"><div class="tfc"><b>d.</b> Giá trị của $\cos (a+b)$ thuộc khoảng $\left(-\dfrac{1}{2} ;-\dfrac{1}{3}\right)$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P2_57" data-id="P2_57" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">57</span>:</b> Cho $\tan a=\dfrac{1}{2}$, $0&lt;a&lt;\dfrac{\pi}{2}$, $ \tan b=\dfrac{1}{3}$, $ 0&lt;b&lt;\dfrac{\pi}{2}$. Xét tính đúng - sai của các phát biểu&nbsp;sau.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> $\cot a=2$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> $\tan (a+b)=1$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> $\tan (a-b)=7$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> $\sin (a-2 b)=-\dfrac{2 \sqrt{5}}{25}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P2_58" data-id="P2_58" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">58</span>:</b> Biết $\sin a=\dfrac{8}{17}$, $\tan b=\dfrac{5}{12}$ và $a$, $b$ là các góc nhọn. Khi đó.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> $\tan a=\dfrac{8}{15}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> $\sin (a-b)=\dfrac{21}{221}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> $\cos (a+b)=\dfrac{14}{22}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Sai"><div class="tfc"><b>d.</b> $\tan 2(a+b)=\dfrac{171}{140}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P2_59" data-id="P2_59" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">59</span>:</b> Cho $0&lt;\alpha&lt;\dfrac{\pi}{2}$ và $\sin\alpha=\dfrac{1}{3}$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Sai"><div class="tfc"><b>a.</b> $\tan\alpha=2\sqrt{2}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> $\sin 2\alpha=\dfrac{2}{3}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> $\cos 2\alpha=\sin\alpha$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> $\cos \dfrac{\alpha}{2}\approx 0{,}986$ (làm tròn tới chữ số thập phân thứ ba)</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P2_60" data-id="P2_60" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">60</span>:</b> Với mọi số thực $x$, $y$ ta có</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> $\sin(x-y)=\sin x \cos y-\cos x \sin y$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> $1+\cos 2x=2\sin^2x$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Đúng"><div class="tfc"><b>c.</b> $\cos(2x)=(\cos x-\sin x)(\cos x+\sin x)$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> $\dfrac{\sin 2x+4\cos x}{\sin x+2}=2\cos x$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P2_61" data-id="P2_61" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">61</span>:</b> Xét tính đúng - sai của các mệnh đề sau.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Sai"><div class="tfc"><b>a.</b> $\sin ^2 x=\dfrac{1+\sin 2 x}{2}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> Nếu $\cos \alpha=\dfrac{1}{3}$ thì $\cos 2 \alpha=-\dfrac{7}{9}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Đúng"><div class="tfc"><b>c.</b> Nếu $\sin x=\dfrac{3}{4}$ với $x \in\left(0 ; \dfrac{\pi}{2}\right)$ thì $\sin 2 x=\dfrac{3 \sqrt{7}}{8}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Cho $\cos \alpha=\dfrac{2}{3}$ với $\alpha \in\left(-\dfrac{\pi}{2} ; 0\right)$ biết $\tan \left(\alpha+\dfrac{\pi}{4}\right)=a+b \sqrt{c} $, ($a$, $b$, $c \in \mathbb{Z}$, $c \geq 0$). Khi đó $a+b+c=0$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P2_62" data-id="P2_62" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">62</span>:</b> Xét tính đúng - sai của các đẳng thức sau.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Sai"><div class="tfc"><b>a.</b> $\sin \left(x-\dfrac{\pi}{6}\right)=\dfrac{\sqrt{3}}{2} \sin x+\dfrac{1}{2} \cos x$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> $4 \sin x \cdot \sin 2 x \cdot \sin 3 x=\sin 4 x+\sin 2 x-\sin 6 x$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> $1+\sin 2 x+\cos 2 x=2 \sqrt{2} \sin x \cdot \cos \left(x-\dfrac{\pi}{4}\right)$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Sai"><div class="tfc"><b>d.</b> $\sin ^2 x+2 \sin (a-x) \cdot \sin x \cdot \cos a+\sin ^2(a-x)=\cos ^2 a$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P2_63" data-id="P2_63" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">63</span>:</b> Cho hai biểu thức $A=\cos (n \alpha)$ và $B=\sin (n \beta)$ với $n \in \mathbb{N}^\ast$. Xét tính đúng - sai của các phát biểu sau.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Sai"><div class="tfc"><b>a.</b> Với $n=2$ ta có $A=1-2 \cos ^2 \alpha$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> Với $n=3$ ta có $B=4 \sin \beta-3 \sin ^3 \beta$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Đúng"><div class="tfc"><b>c.</b> Với $n \in \mathbb{N}^\ast$ ta có $A^2=\dfrac{1+\cos (2 n \alpha)}{2}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Với $n \in \mathbb{N}^\ast$ ta có $A B=\dfrac{1}{2}\left[-\sin n(\alpha-\beta)+\sin n(\beta+\alpha)\right]$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P2_64" data-id="P2_64" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno">64</span>:</b> Trong vật lý, phương trình tổng quát của một vật giao động điều hòa được cho bởi công thức $x(t)=A\cos (\omega t+\varphi)$ trong đó $t$ là thời điểm (tính bằng giây), $x(t)$ là li độ của vật tại thời điểm $t$, $A$ là biên độ dao động $(A&gt;0)$.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Sai"><div class="tfc"><b>a.</b> Nếu một vật giao động theo phương trình $x(t)=5\cos\left(100\pi t+\dfrac{\pi}{4}\right)$ thì li độ của vật ở thời điểm ban đầu là $5\sqrt{2}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> Một vật giao động điều hòa theo phương trình $x(t)=10\sin\left(50\pi t\right)\cos\left(50\pi t\right)$ thì biên độ của giao động là $5$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> Cho hai dao động điều hòa cùng phương có phương trình lần lượt là $x_1=5\cos\left(100\pi t+\pi\right)$ (cm) và $x_2=5\cos\left(100\pi t-\dfrac{\pi}{2}\right)$ (cm). Khi đó phương trình dao động tổng hợp của hai dao động trên là $x=5\sqrt{2}\cos\left(100\pi t+\dfrac{\pi}{4}\right)$ (cm)</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Một sợi cáp $R$ được gắn vào một cột thẳng đứng ở vị trí cách mặt đất $14$m. Một sợi cáp $S$ khác cũng được gắn vào cột đó ở vị trí cách mặt đất $12$m. Biết rằng hai sợi cáp trên cùng được gắn với mặt đất tại một vị trí cách chân cột $15$ m (Hình vẽ bên dưới). Gọi $\alpha $ là góc giữa hai sợi cáp trên khi đó $\tan\alpha=\dfrac{10}{131}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"></div></div></div></section>
+<section class="part" data-part="3" data-off="64" data-cont="1"><h3 class="parttitle">PHẦN 3. Câu trắc nghiệm trả lời ngắn</h3><div class="qlist"><div class="question" id="q_P3_65" data-id="P3_65" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">65</span>:</b> Cho góc $\alpha$ thỏa mãn $\cos \alpha = -\dfrac{1}{2}$. Giá trị của $\cos 2\alpha$ bằng bao nhiêu? (kết quả làm tròn đến chữ số thập phân thứ nhất).</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_66" data-id="P3_66" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">66</span>:</b> Cho hai góc nhọn $a$ và $b$. Biết $\cos a=\dfrac{1}{3}$; $\cos b=\dfrac{1}{4}$. Tính giá trị của biểu thức <div class="center"><div class="tp">$P=\cos (a+b)\cos (a-b)$</div></div> (<i>kết quả làm tròn đến một chữ số thập phân</i>).</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_67" data-id="P3_67" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">67</span>:</b> Biểu thức $ A=\cos20^{\circ} +\cos40^{\circ} + \cos60^{\circ}+\cdots+\cos160^{\circ}+\cos180^{\circ}$ có giá trị bằng</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_68" data-id="P3_68" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">68</span>:</b> Tính $M=\cos a+\cos \left(a+120^\circ\right)+\cos \left(a-120^\circ\right)$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_69" data-id="P3_69" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">69</span>:</b> Rút gọn biểu thức $\sin (a-17^\circ)\cdot \cos (a+13^\circ)-\sin (a+13^\circ)\cdot \cos (a-17^\circ)$, ta được số thực $A$. Giá trị của $A$ bằng bao nhiêu?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_70" data-id="P3_70" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">70</span>:</b> Cho hai góc nhọn $a$ và $b$. Biết $\cos a=\dfrac{1}{3}$, $\cos b=\dfrac{1}{4}$. Giá trị $\cos\left(a+b\right)\cdot\cos\left(a-b\right)$ có dạng $-\dfrac{a}{b}$ với $(a, b) =1$. Khi đó $a + b$</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_71" data-id="P3_71" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">71</span>:</b> Nếu $\sin x+\cos x=\dfrac{1}{2}$ thì $\sin 2 x$ bằng bao nhiêu?</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_72" data-id="P3_72" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">72</span>:</b> Biết $\sin^4x=a+b\cos 2x+c \cdot \cos 4x$, với $a,b,c \in \mathbb{Q}$. Tính tổng $S=a+b+c$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_73" data-id="P3_73" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">73</span>:</b> Cho tam giác $ABC$ có độ dài ba cạnh $BC=a$, $AC=b$, $AB=c$ thỏa mãn $a+c=4b$. Tính giá trị biểu thức $P=\tan\dfrac{A}{2}\cdot\tan\dfrac{C}{2}$.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_74" data-id="P3_74" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">74</span>:</b> Từ một vị trí $A$, người ta buộc hai sợi cáp $AB$ và $AC$ đến một cái trụ cao $15$&thinsp;m, được dựng vuông góc với mặt đất, chân trụ ở vị trí $D$. Biết $CD=9$&thinsp;m và $AD=12$&thinsp;m. Tìm góc nhọn $\alpha=\widehat{BAC}$ tạo bởi hai sợi dây cáp đó, đồng thời tính gần đúng $\alpha$ (làm tròn kết quả đến hàng phần chục của độ). <div class="center"><div class="tp">goltwaiqtklhvgy <div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="301.439pt" height="187.942pt" viewBox="0 0 301.439 187.942" version="1.2"><defs><g><symbol overflow="visible" id="f1_glyph0-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f1_glyph0-1"><path style="stroke:none;" d="M 2.031 -1.328 C 1.609 -0.625 1.203 -0.375 0.625 -0.344 C 0.5 -0.328 0.406 -0.328 0.406 -0.125 C 0.406 -0.047 0.469 0 0.547 0 C 0.766 0 1.297 -0.031 1.516 -0.031 C 1.859 -0.031 2.25 0 2.578 0 C 2.656 0 2.797 0 2.797 -0.234 C 2.797 -0.328 2.703 -0.344 2.625 -0.344 C 2.359 -0.375 2.125 -0.469 2.125 -0.75 C 2.125 -0.922 2.203 -1.047 2.359 -1.312 L 3.266 -2.812 L 6.297 -2.812 C 6.312 -2.703 6.312 -2.609 6.328 -2.5 C 6.359 -2.203 6.5 -0.953 6.5 -0.734 C 6.5 -0.375 5.891 -0.344 5.703 -0.344 C 5.578 -0.344 5.438 -0.344 5.438 -0.125 C 5.438 0 5.547 0 5.625 0 C 5.828 0 6.062 -0.031 6.266 -0.031 L 6.953 -0.031 C 7.672 -0.031 8.203 0 8.219 0 C 8.297 0 8.422 0 8.422 -0.234 C 8.422 -0.344 8.328 -0.344 8.141 -0.344 C 7.484 -0.344 7.469 -0.453 7.438 -0.812 L 6.703 -8.266 C 6.688 -8.5 6.641 -8.531 6.5 -8.531 C 6.391 -8.531 6.312 -8.5 6.203 -8.328 Z M 3.469 -3.156 L 5.859 -7.172 L 6.266 -3.156 Z M 3.469 -3.156 " /></symbol><symbol overflow="visible" id="f1_glyph0-2"><path style="stroke:none;" d="M 4.375 -7.344 C 4.484 -7.781 4.531 -7.812 4.984 -7.812 L 6.547 -7.812 C 7.891 -7.812 7.891 -6.656 7.891 -6.547 C 7.891 -5.594 6.922 -4.359 5.344 -4.359 L 3.625 -4.359 Z M 6.391 -4.266 C 7.688 -4.5 8.875 -5.406 8.875 -6.5 C 8.875 -7.438 8.047 -8.156 6.703 -8.156 L 2.859 -8.156 C 2.641 -8.156 2.531 -8.156 2.531 -7.922 C 2.531 -7.812 2.641 -7.812 2.812 -7.812 C 3.547 -7.812 3.547 -7.719 3.547 -7.578 C 3.547 -7.562 3.547 -7.484 3.5 -7.312 L 1.891 -0.891 C 1.781 -0.469 1.75 -0.344 0.922 -0.344 C 0.688 -0.344 0.578 -0.344 0.578 -0.125 C 0.578 0 0.641 0 0.891 0 L 4.984 0 C 6.797 0 8.219 -1.391 8.219 -2.594 C 8.219 -3.562 7.359 -4.172 6.391 -4.266 Z M 4.688 -0.344 L 3.078 -0.344 C 2.906 -0.344 2.891 -0.344 2.812 -0.359 C 2.688 -0.375 2.672 -0.391 2.672 -0.484 C 2.672 -0.578 2.703 -0.641 2.719 -0.75 L 3.562 -4.125 L 5.797 -4.125 C 7.203 -4.125 7.203 -2.812 7.203 -2.703 C 7.203 -1.562 6.172 -0.344 4.688 -0.344 Z M 4.688 -0.344 " /></symbol><symbol overflow="visible" id="f1_glyph0-3"><path style="stroke:none;" d="M 8.922 -8.297 C 8.922 -8.406 8.828 -8.406 8.812 -8.406 C 8.781 -8.406 8.734 -8.406 8.641 -8.281 L 7.812 -7.281 C 7.406 -8 6.75 -8.406 5.844 -8.406 C 3.266 -8.406 0.594 -5.797 0.594 -2.984 C 0.594 -0.984 2 0.25 3.734 0.25 C 4.688 0.25 5.531 -0.156 6.219 -0.734 C 7.266 -1.609 7.562 -2.766 7.562 -2.859 C 7.562 -2.969 7.469 -2.969 7.438 -2.969 C 7.328 -2.969 7.312 -2.906 7.297 -2.859 C 6.75 -0.984 5.141 -0.094 3.938 -0.094 C 2.672 -0.094 1.578 -0.906 1.578 -2.609 C 1.578 -2.984 1.688 -5.062 3.047 -6.625 C 3.703 -7.391 4.828 -8.062 5.953 -8.062 C 7.266 -8.062 7.859 -6.969 7.859 -5.75 C 7.859 -5.438 7.812 -5.188 7.812 -5.141 C 7.812 -5.031 7.938 -5.031 7.969 -5.031 C 8.109 -5.031 8.125 -5.031 8.172 -5.25 Z M 8.922 -8.297 " /></symbol><symbol overflow="visible" id="f1_glyph0-4"><path style="stroke:none;" d="M 1.875 -0.891 C 1.766 -0.469 1.75 -0.344 0.906 -0.344 C 0.688 -0.344 0.562 -0.344 0.562 -0.125 C 0.562 0 0.625 0 0.875 0 L 4.656 0 C 7.062 0 9.422 -2.5 9.422 -5.156 C 9.422 -6.875 8.391 -8.156 6.688 -8.156 L 2.859 -8.156 C 2.625 -8.156 2.516 -8.156 2.516 -7.922 C 2.516 -7.812 2.625 -7.812 2.812 -7.812 C 3.531 -7.812 3.531 -7.719 3.531 -7.578 C 3.531 -7.562 3.531 -7.484 3.484 -7.312 Z M 4.391 -7.344 C 4.5 -7.781 4.547 -7.812 5.016 -7.812 L 6.328 -7.812 C 7.453 -7.812 8.469 -7.203 8.469 -5.547 C 8.469 -4.953 8.234 -2.875 7.078 -1.562 C 6.75 -1.172 5.844 -0.344 4.469 -0.344 L 3.109 -0.344 C 2.938 -0.344 2.906 -0.344 2.844 -0.359 C 2.703 -0.375 2.703 -0.391 2.703 -0.484 C 2.703 -0.578 2.719 -0.641 2.75 -0.75 Z M 4.391 -7.344 " /></symbol></g><clipPath id="f1_clip1"><path d="M 9.648 174 L 11 174 L 11 184.258 L 9.648 184.258 Z M 9.648 174 " /></clipPath><clipPath id="f1_clip2"><path d="M 12 174 L 28 174 L 28 184.258 L 12 184.258 Z M 12 174 " /></clipPath><clipPath id="f1_clip3"><path d="M 28 174 L 45 174 L 45 184.258 L 28 184.258 Z M 28 174 " /></clipPath><clipPath id="f1_clip4"><path d="M 45 174 L 62 174 L 62 184.258 L 45 184.258 Z M 45 174 " /></clipPath><clipPath id="f1_clip5"><path d="M 62 174 L 79 174 L 79 184.258 L 62 184.258 Z M 62 174 " /></clipPath><clipPath id="f1_clip6"><path d="M 79 174 L 96 174 L 96 184.258 L 79 184.258 Z M 79 174 " /></clipPath><clipPath id="f1_clip7"><path d="M 96 174 L 112 174 L 112 184.258 L 96 184.258 Z M 96 174 " /></clipPath><clipPath id="f1_clip8"><path d="M 113 174 L 129 174 L 129 184.258 L 113 184.258 Z M 113 174 " /></clipPath><clipPath id="f1_clip9"><path d="M 130 174 L 146 174 L 146 184.258 L 130 184.258 Z M 130 174 " /></clipPath><clipPath id="f1_clip10"><path d="M 147 174 L 163 174 L 163 184.258 L 147 184.258 Z M 147 174 " /></clipPath><clipPath id="f1_clip11"><path d="M 164 174 L 180 174 L 180 184.258 L 164 184.258 Z M 164 174 " /></clipPath><clipPath id="f1_clip12"><path d="M 181 174 L 197 174 L 197 184.258 L 181 184.258 Z M 181 174 " /></clipPath><clipPath id="f1_clip13"><path d="M 198 174 L 214 174 L 214 184.258 L 198 184.258 Z M 198 174 " /></clipPath><clipPath id="f1_clip14"><path d="M 215 174 L 231 174 L 231 184.258 L 215 184.258 Z M 215 174 " /></clipPath><clipPath id="f1_clip15"><path d="M 232 174 L 248 174 L 248 184.258 L 232 184.258 Z M 232 174 " /></clipPath><clipPath id="f1_clip16"><path d="M 249 174 L 265 174 L 265 184.258 L 249 184.258 Z M 249 174 " /></clipPath><clipPath id="f1_clip17"><path d="M 266 174 L 282 174 L 282 184.258 L 266 184.258 Z M 266 174 " /></clipPath><clipPath id="f1_clip18"><path d="M 283 174 L 297.402 174 L 297.402 184.258 L 283 184.258 Z M 283 174 " /></clipPath><clipPath id="f1_clip19"><path d="M 9.648 163 L 19 163 L 19 178 L 9.648 178 Z M 9.648 163 " /></clipPath><clipPath id="f1_clip20"><path d="M 292 163 L 297.402 163 L 297.402 178 L 292 178 Z M 292 163 " /></clipPath><clipPath id="f1_clip21"><path d="M 9.648 154.832 L 11 154.832 L 11 167 L 9.648 167 Z M 9.648 154.832 " /></clipPath><clipPath id="f1_clip22"><path d="M 12 154.832 L 28 154.832 L 28 167 L 12 167 Z M 12 154.832 " /></clipPath><clipPath id="f1_clip23"><path d="M 28 154.832 L 45 154.832 L 45 167 L 28 167 Z M 28 154.832 " /></clipPath><clipPath id="f1_clip24"><path d="M 45 154.832 L 62 154.832 L 62 167 L 45 167 Z M 45 154.832 " /></clipPath><clipPath id="f1_clip25"><path d="M 62 154.832 L 79 154.832 L 79 167 L 62 167 Z M 62 154.832 " /></clipPath><clipPath id="f1_clip26"><path d="M 79 154.832 L 96 154.832 L 96 167 L 79 167 Z M 79 154.832 " /></clipPath><clipPath id="f1_clip27"><path d="M 96 154.832 L 112 154.832 L 112 167 L 96 167 Z M 96 154.832 " /></clipPath><clipPath id="f1_clip28"><path d="M 113 154.832 L 129 154.832 L 129 167 L 113 167 Z M 113 154.832 " /></clipPath><clipPath id="f1_clip29"><path d="M 130 154.832 L 146 154.832 L 146 167 L 130 167 Z M 130 154.832 " /></clipPath><clipPath id="f1_clip30"><path d="M 147 154.832 L 163 154.832 L 163 167 L 147 167 Z M 147 154.832 " /></clipPath><clipPath id="f1_clip31"><path d="M 164 154.832 L 180 154.832 L 180 167 L 164 167 Z M 164 154.832 " /></clipPath><clipPath id="f1_clip32"><path d="M 181 154.832 L 197 154.832 L 197 167 L 181 167 Z M 181 154.832 " /></clipPath><clipPath id="f1_clip33"><path d="M 198 154.832 L 214 154.832 L 214 167 L 198 167 Z M 198 154.832 " /></clipPath><clipPath id="f1_clip34"><path d="M 215 154.832 L 231 154.832 L 231 167 L 215 167 Z M 215 154.832 " /></clipPath><clipPath id="f1_clip35"><path d="M 232 154.832 L 248 154.832 L 248 167 L 232 167 Z M 232 154.832 " /></clipPath><clipPath id="f1_clip36"><path d="M 249 154.832 L 265 154.832 L 265 167 L 249 167 Z M 249 154.832 " /></clipPath><clipPath id="f1_clip37"><path d="M 266 154.832 L 282 154.832 L 282 167 L 266 167 Z M 266 154.832 " /></clipPath><clipPath id="f1_clip38"><path d="M 283 154.832 L 297.402 154.832 L 297.402 167 L 283 167 Z M 283 154.832 " /></clipPath><clipPath id="f1_clip39"><path d="M 9.648 154.832 L 19 154.832 L 19 157 L 9.648 157 Z M 9.648 154.832 " /></clipPath><clipPath id="f1_clip40"><path d="M 20 154.832 L 36 154.832 L 36 157 L 20 157 Z M 20 154.832 " /></clipPath><clipPath id="f1_clip41"><path d="M 37 154.832 L 53 154.832 L 53 157 L 37 157 Z M 37 154.832 " /></clipPath><clipPath id="f1_clip42"><path d="M 54 154.832 L 70 154.832 L 70 157 L 54 157 Z M 54 154.832 " /></clipPath><clipPath id="f1_clip43"><path d="M 71 154.832 L 87 154.832 L 87 157 L 71 157 Z M 71 154.832 " /></clipPath><clipPath id="f1_clip44"><path d="M 88 154.832 L 104 154.832 L 104 157 L 88 157 Z M 88 154.832 " /></clipPath><clipPath id="f1_clip45"><path d="M 105 154.832 L 121 154.832 L 121 157 L 105 157 Z M 105 154.832 " /></clipPath><clipPath id="f1_clip46"><path d="M 122 154.832 L 138 154.832 L 138 157 L 122 157 Z M 122 154.832 " /></clipPath><clipPath id="f1_clip47"><path d="M 139 154.832 L 155 154.832 L 155 157 L 139 157 Z M 139 154.832 " /></clipPath><clipPath id="f1_clip48"><path d="M 156 154.832 L 172 154.832 L 172 157 L 156 157 Z M 156 154.832 " /></clipPath><clipPath id="f1_clip49"><path d="M 173 154.832 L 189 154.832 L 189 157 L 173 157 Z M 173 154.832 " /></clipPath><clipPath id="f1_clip50"><path d="M 190 154.832 L 206 154.832 L 206 157 L 190 157 Z M 190 154.832 " /></clipPath><clipPath id="f1_clip51"><path d="M 207 154.832 L 223 154.832 L 223 157 L 207 157 Z M 207 154.832 " /></clipPath><clipPath id="f1_clip52"><path d="M 224 154.832 L 240 154.832 L 240 157 L 224 157 Z M 224 154.832 " /></clipPath><clipPath id="f1_clip53"><path d="M 241 154.832 L 257 154.832 L 257 157 L 241 157 Z M 241 154.832 " /></clipPath><clipPath id="f1_clip54"><path d="M 258 154.832 L 274 154.832 L 274 157 L 258 157 Z M 258 154.832 " /></clipPath><clipPath id="f1_clip55"><path d="M 275 154.832 L 291 154.832 L 291 157 L 275 157 Z M 275 154.832 " /></clipPath><clipPath id="f1_clip56"><path d="M 292 154.832 L 297.402 154.832 L 297.402 157 L 292 157 Z M 292 154.832 " /></clipPath></defs><g id="f1_surface1"><path style="fill-rule:nonzero;fill:rgb(75%,50%,25%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -0.002 0 C 9.919 13.748 9.919 40.677 -0.002 54.425 C -8.2 62.244 -23.342 66.577 -25.514 68.032 C -22.677 68.032 -9.41 61.289 -1.418 58.961 L -15.589 74.834 L 3.403 55.56 C 3.403 62.362 -1.391 70.017 3.403 78.239 C 3.403 71.433 3.184 68.936 5.387 62.362 C 9.637 68.255 17.104 77.104 19.558 78.239 C 5.387 58.597 0.527 52.226 9.637 43.542 L 20.411 60.55 L 20.411 71.887 L 23.245 62.362 L 37.419 73.703 C 35.247 72.243 -2.268 27.496 17.574 0 Z M -0.002 0 " transform="matrix(0.998142,0,0,-0.998142,45.01722,155.964625)" /><path style="fill-rule:nonzero;fill:rgb(0%,100%,0%);fill-opacity:0.8;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -25.514 72.427 C -27.032 71.151 -27.494 71.433 -29.482 71.433 C -31.001 72.709 -33.45 73.417 -33.45 75.402 C -34.969 76.677 -38.409 78.38 -38.409 80.364 C -39.931 81.64 -40.393 84.332 -40.393 86.316 C -41.915 87.592 -41.387 93.858 -39.403 93.858 C -40.921 95.13 -40.197 101.395 -38.209 101.395 C -38.209 103.379 -28.171 108.029 -26.304 107.348 C -24.786 108.623 -22.219 108.029 -20.352 107.348 C -18.833 108.623 -15.393 106.291 -14.399 104.573 C -12.881 105.845 -9.441 103.512 -8.447 101.794 C -6.929 100.519 -7.109 99.779 -7.457 97.826 C -5.59 97.145 -5.128 96.801 -5.473 94.848 C -3.95 93.572 -5.128 92.832 -5.473 90.88 C -3.95 89.604 -5.128 86.88 -5.473 84.927 C -4.792 83.064 -6.463 80.959 -8.447 80.959 C -7.77 79.092 -10.431 74.012 -12.415 74.012 C -12.075 73.081 -15.393 74.012 -16.384 74.012 C -15.707 72.149 -23.526 72.427 -25.514 72.427 Z M -25.514 72.427 " transform="matrix(0.998142,0,0,-0.998142,45.01722,155.964625)" /><path style="fill-rule:nonzero;fill:rgb(0%,100%,0%);fill-opacity:0.8;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 34.015 78.094 C 32.496 76.818 32.031 77.104 30.046 77.104 C 28.528 78.38 26.078 79.088 26.078 81.072 C 24.56 82.348 21.12 84.047 21.12 86.031 C 19.597 87.306 19.136 89.999 19.136 91.987 C 17.613 93.259 18.141 99.525 20.126 99.525 C 18.607 100.8 19.331 107.066 21.315 107.066 C 21.315 109.05 31.357 113.695 33.224 113.018 C 34.743 114.294 37.31 113.695 39.177 113.018 C 40.695 114.294 44.135 111.958 45.129 110.24 C 46.648 111.516 50.088 109.179 51.082 107.461 C 52.6 106.185 52.416 105.45 52.072 103.493 C 53.938 102.816 54.4 102.471 54.056 100.519 C 55.578 99.243 54.4 98.503 54.056 96.55 C 55.578 95.274 54.4 92.551 54.056 90.598 C 54.737 88.731 53.066 86.629 51.082 86.629 C 51.759 84.763 49.097 79.683 47.113 79.683 C 47.45 78.752 44.135 79.683 43.145 79.683 C 43.822 77.82 35.999 78.098 34.015 78.098 Z M 34.015 78.094 " transform="matrix(0.998142,0,0,-0.998142,45.01722,155.964625)" /><path style="fill-rule:nonzero;fill:rgb(0%,100%,0%);fill-opacity:0.8;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 14.173 78.094 C 12.655 76.818 12.189 77.104 10.205 77.104 C 8.686 78.38 6.237 79.088 6.237 81.072 C 4.718 82.348 1.274 84.047 1.274 86.031 C -0.244 87.306 -0.71 89.999 -0.71 91.987 C -2.228 93.259 -1.7 99.525 0.284 99.525 C -1.238 100.8 -0.51 107.066 1.474 107.066 C 1.474 109.05 11.516 113.695 13.379 113.018 C 14.901 114.294 17.468 113.695 19.331 113.018 C 20.854 114.294 24.294 111.958 25.284 110.24 C 26.806 111.516 30.246 109.179 31.24 107.461 C 32.758 106.185 32.575 105.45 32.23 103.493 C 34.093 102.816 34.559 102.471 34.214 100.519 C 35.733 99.243 34.559 98.503 34.214 96.55 C 35.733 95.274 34.559 92.551 34.214 90.598 C 34.891 88.731 33.224 86.629 31.24 86.629 C 31.917 84.763 29.256 79.683 27.268 79.683 C 27.608 78.752 24.294 79.683 23.299 79.683 C 23.98 77.82 16.157 78.098 14.173 78.098 Z M 14.173 78.094 " transform="matrix(0.998142,0,0,-0.998142,45.01722,155.964625)" /><path style="fill-rule:nonzero;fill:rgb(0%,100%,0%);fill-opacity:0.8;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -0.002 92.128 C -2.17 90.304 -2.835 90.711 -5.668 90.711 C -7.84 92.531 -11.339 93.545 -11.339 96.378 C -13.511 98.202 -18.426 100.632 -18.426 103.465 C -20.598 105.289 -21.26 109.136 -21.26 111.969 C -23.432 113.793 -22.677 122.743 -19.843 122.743 C -22.015 124.563 -20.978 133.513 -18.141 133.513 C -18.141 136.347 -3.798 142.988 -1.133 142.018 C 1.039 143.837 4.706 142.988 7.371 142.018 C 9.54 143.837 14.455 140.503 15.876 138.049 C 18.044 139.869 22.959 136.535 24.38 134.081 C 26.548 132.257 26.289 131.204 25.796 128.41 C 28.458 127.444 29.123 126.95 28.63 124.16 C 30.802 122.336 29.123 121.28 28.63 118.489 C 30.802 116.666 29.123 112.776 28.63 109.985 C 29.6 107.32 27.213 104.315 24.38 104.315 C 25.346 101.653 21.542 94.394 18.709 94.394 C 19.194 93.063 14.459 94.394 13.038 94.394 C 14.009 91.733 2.836 92.128 -0.002 92.128 Z M -0.002 92.128 " transform="matrix(0.998142,0,0,-0.998142,45.01722,155.964625)" /><path style="fill-rule:nonzero;fill:rgb(75%,50%,25%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 178.584 1.135 L 178.584 145.137 L 187.088 145.137 L 187.088 1.135 Z M 178.584 1.135 " transform="matrix(0.998142,0,0,-0.998142,45.01722,155.964625)" /><path style="fill:none;stroke-width:0.99628;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 81.953 -156.255 L 223.685 -11.118 M 81.953 -156.255 L 223.685 -70.079" transform="matrix(0.998142,0,0,-0.998142,0,0)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-1" x="68.65" y="151.574" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-2" x="234.732" y="15.177" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-3" x="234.732" y="74.028" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-4" x="234.435" y="155.514" /></g><path style="fill-rule:nonzero;fill:rgb(50%,50%,50%);fill-opacity:1;stroke-width:0.99628;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M -35.435 1.135 L -35.435 -28.346 L 252.855 -28.346 L 252.855 1.135 Z M -35.435 1.135 " transform="matrix(0.998142,0,0,-0.998142,45.01722,155.964625)" /><g clip-path="url(#f1_clip1)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 9.944 -184.828 L 9.944 -178.026 L 2.579 -174.625 L -4.782 -178.026 L -4.782 -184.828 L 2.579 -188.229 Z M 9.944 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip2)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 26.952 -184.828 L 26.952 -178.026 L 19.587 -174.625 L 12.226 -178.026 L 12.226 -184.828 L 19.587 -188.229 Z M 26.952 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip3)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 43.961 -184.828 L 43.961 -178.026 L 36.595 -174.625 L 29.234 -178.026 L 29.234 -184.828 L 36.595 -188.229 Z M 43.961 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip4)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 60.969 -184.828 L 60.969 -178.026 L 53.603 -174.625 L 46.242 -178.026 L 46.242 -184.828 L 53.603 -188.229 Z M 60.969 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip5)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 77.977 -184.828 L 77.977 -178.026 L 70.612 -174.625 L 63.25 -178.026 L 63.25 -184.828 L 70.612 -188.229 Z M 77.977 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip6)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 94.985 -184.828 L 94.985 -178.026 L 87.62 -174.625 L 80.258 -178.026 L 80.258 -184.828 L 87.62 -188.229 Z M 94.985 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip7)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 111.993 -184.828 L 111.993 -178.026 L 104.628 -174.625 L 97.267 -178.026 L 97.267 -184.828 L 104.628 -188.229 Z M 111.993 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip8)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 129.001 -184.828 L 129.001 -178.026 L 121.64 -174.625 L 114.275 -178.026 L 114.275 -184.828 L 121.64 -188.229 Z M 129.001 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip9)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 146.01 -184.828 L 146.01 -178.026 L 138.648 -174.625 L 131.283 -178.026 L 131.283 -184.828 L 138.648 -188.229 Z M 146.01 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip10)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 163.018 -184.828 L 163.018 -178.026 L 155.656 -174.625 L 148.291 -178.026 L 148.291 -184.828 L 155.656 -188.229 Z M 163.018 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip11)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 180.026 -184.828 L 180.026 -178.026 L 172.665 -174.625 L 165.299 -178.026 L 165.299 -184.828 L 172.665 -188.229 Z M 180.026 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip12)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 197.034 -184.828 L 197.034 -178.026 L 189.673 -174.625 L 182.307 -178.026 L 182.307 -184.828 L 189.673 -188.229 Z M 197.034 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip13)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 214.042 -184.828 L 214.042 -178.026 L 206.681 -174.625 L 199.316 -178.026 L 199.316 -184.828 L 206.681 -188.229 Z M 214.042 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip14)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 231.05 -184.828 L 231.05 -178.026 L 223.689 -174.625 L 216.324 -178.026 L 216.324 -184.828 L 223.689 -188.229 Z M 231.05 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip15)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 248.058 -184.828 L 248.058 -178.026 L 240.697 -174.625 L 233.332 -178.026 L 233.332 -184.828 L 240.697 -188.229 Z M 248.058 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip16)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 265.071 -184.828 L 265.071 -178.026 L 257.705 -174.625 L 250.34 -178.026 L 250.34 -184.828 L 257.705 -188.229 Z M 265.071 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip17)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 282.079 -184.828 L 282.079 -178.026 L 274.713 -174.625 L 267.348 -178.026 L 267.348 -184.828 L 274.713 -188.229 Z M 282.079 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip18)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 299.087 -184.828 L 299.087 -178.026 L 291.722 -174.625 L 284.356 -178.026 L 284.356 -184.828 L 291.722 -188.229 Z M 299.087 -184.828" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip19)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 18.448 -174.171 L 18.448 -167.366 L 11.083 -163.965 L 3.722 -167.366 L 3.722 -174.171 L 11.083 -177.572 Z M 18.448 -174.171" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 35.457 -174.171 L 35.457 -167.366 L 28.091 -163.965 L 20.73 -167.366 L 20.73 -174.171 L 28.091 -177.572 Z M 35.457 -174.171 M 52.465 -174.171 L 52.465 -167.366 L 45.099 -163.965 L 37.738 -167.366 L 37.738 -174.171 L 45.099 -177.572 Z M 52.465 -174.171 M 69.473 -174.171 L 69.473 -167.366 L 62.108 -163.965 L 54.746 -167.366 L 54.746 -174.171 L 62.108 -177.572 Z M 69.473 -174.171 M 86.481 -174.171 L 86.481 -167.366 L 79.116 -163.965 L 71.754 -167.366 L 71.754 -174.171 L 79.116 -177.572 Z M 86.481 -174.171 M 103.489 -174.171 L 103.489 -167.366 L 96.124 -163.965 L 88.763 -167.366 L 88.763 -174.171 L 96.124 -177.572 Z M 103.489 -174.171 M 120.497 -174.171 L 120.497 -167.366 L 113.136 -163.965 L 105.771 -167.366 L 105.771 -174.171 L 113.136 -177.572 Z M 120.497 -174.171 M 137.505 -174.171 L 137.505 -167.366 L 130.144 -163.965 L 122.779 -167.366 L 122.779 -174.171 L 130.144 -177.572 Z M 137.505 -174.171 M 154.514 -174.171 L 154.514 -167.366 L 147.152 -163.965 L 139.787 -167.366 L 139.787 -174.171 L 147.152 -177.572 Z M 154.514 -174.171 M 171.522 -174.171 L 171.522 -167.366 L 164.16 -163.965 L 156.795 -167.366 L 156.795 -174.171 L 164.16 -177.572 Z M 171.522 -174.171 M 188.53 -174.171 L 188.53 -167.366 L 181.169 -163.965 L 173.803 -167.366 L 173.803 -174.171 L 181.169 -177.572 Z M 188.53 -174.171 M 205.538 -174.171 L 205.538 -167.366 L 198.177 -163.965 L 190.812 -167.366 L 190.812 -174.171 L 198.177 -177.572 Z M 205.538 -174.171 M 222.546 -174.171 L 222.546 -167.366 L 215.185 -163.965 L 207.82 -167.366 L 207.82 -174.171 L 215.185 -177.572 Z M 222.546 -174.171 M 239.554 -174.171 L 239.554 -167.366 L 232.193 -163.965 L 224.828 -167.366 L 224.828 -174.171 L 232.193 -177.572 Z M 239.554 -174.171 M 256.566 -174.171 L 256.566 -167.366 L 249.201 -163.965 L 241.836 -167.366 L 241.836 -174.171 L 249.201 -177.572 Z M 256.566 -174.171 M 273.575 -174.171 L 273.575 -167.366 L 266.209 -163.965 L 258.844 -167.366 L 258.844 -174.171 L 266.209 -177.572 Z M 273.575 -174.171 M 290.583 -174.171 L 290.583 -167.366 L 283.218 -163.965 L 275.852 -167.366 L 275.852 -174.171 L 283.218 -177.572 Z M 290.583 -174.171" transform="matrix(0.998142,0,0,-0.998142,0,0)" /><g clip-path="url(#f1_clip20)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 307.591 -174.171 L 307.591 -167.366 L 300.226 -163.965 L 292.86 -167.366 L 292.86 -174.171 L 300.226 -177.572 Z M 307.591 -174.171" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip21)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 9.944 -163.511 L 9.944 -156.709 L 2.579 -153.308 L -4.782 -156.709 L -4.782 -163.511 L 2.579 -166.912 Z M 9.944 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip22)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 26.952 -163.511 L 26.952 -156.709 L 19.587 -153.308 L 12.226 -156.709 L 12.226 -163.511 L 19.587 -166.912 Z M 26.952 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip23)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 43.961 -163.511 L 43.961 -156.709 L 36.595 -153.308 L 29.234 -156.709 L 29.234 -163.511 L 36.595 -166.912 Z M 43.961 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip24)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 60.969 -163.511 L 60.969 -156.709 L 53.603 -153.308 L 46.242 -156.709 L 46.242 -163.511 L 53.603 -166.912 Z M 60.969 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip25)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 77.977 -163.511 L 77.977 -156.709 L 70.612 -153.308 L 63.25 -156.709 L 63.25 -163.511 L 70.612 -166.912 Z M 77.977 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip26)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 94.985 -163.511 L 94.985 -156.709 L 87.62 -153.308 L 80.258 -156.709 L 80.258 -163.511 L 87.62 -166.912 Z M 94.985 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip27)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 111.993 -163.511 L 111.993 -156.709 L 104.628 -153.308 L 97.267 -156.709 L 97.267 -163.511 L 104.628 -166.912 Z M 111.993 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip28)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 129.001 -163.511 L 129.001 -156.709 L 121.64 -153.308 L 114.275 -156.709 L 114.275 -163.511 L 121.64 -166.912 Z M 129.001 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip29)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 146.01 -163.511 L 146.01 -156.709 L 138.648 -153.308 L 131.283 -156.709 L 131.283 -163.511 L 138.648 -166.912 Z M 146.01 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip30)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 163.018 -163.511 L 163.018 -156.709 L 155.656 -153.308 L 148.291 -156.709 L 148.291 -163.511 L 155.656 -166.912 Z M 163.018 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip31)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 180.026 -163.511 L 180.026 -156.709 L 172.665 -153.308 L 165.299 -156.709 L 165.299 -163.511 L 172.665 -166.912 Z M 180.026 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip32)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 197.034 -163.511 L 197.034 -156.709 L 189.673 -153.308 L 182.307 -156.709 L 182.307 -163.511 L 189.673 -166.912 Z M 197.034 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip33)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 214.042 -163.511 L 214.042 -156.709 L 206.681 -153.308 L 199.316 -156.709 L 199.316 -163.511 L 206.681 -166.912 Z M 214.042 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip34)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 231.05 -163.511 L 231.05 -156.709 L 223.689 -153.308 L 216.324 -156.709 L 216.324 -163.511 L 223.689 -166.912 Z M 231.05 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip35)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 248.058 -163.511 L 248.058 -156.709 L 240.697 -153.308 L 233.332 -156.709 L 233.332 -163.511 L 240.697 -166.912 Z M 248.058 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip36)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 265.071 -163.511 L 265.071 -156.709 L 257.705 -153.308 L 250.34 -156.709 L 250.34 -163.511 L 257.705 -166.912 Z M 265.071 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip37)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 282.079 -163.511 L 282.079 -156.709 L 274.713 -153.308 L 267.348 -156.709 L 267.348 -163.511 L 274.713 -166.912 Z M 282.079 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip38)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 299.087 -163.511 L 299.087 -156.709 L 291.722 -153.308 L 284.356 -156.709 L 284.356 -163.511 L 291.722 -166.912 Z M 299.087 -163.511" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip39)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 18.448 -152.854 L 18.448 -146.049 L 11.083 -142.648 L 3.722 -146.049 L 3.722 -152.854 L 11.083 -156.255 Z M 18.448 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip40)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 35.457 -152.854 L 35.457 -146.049 L 28.091 -142.648 L 20.73 -146.049 L 20.73 -152.854 L 28.091 -156.255 Z M 35.457 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip41)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 52.465 -152.854 L 52.465 -146.049 L 45.099 -142.648 L 37.738 -146.049 L 37.738 -152.854 L 45.099 -156.255 Z M 52.465 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip42)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 69.473 -152.854 L 69.473 -146.049 L 62.108 -142.648 L 54.746 -146.049 L 54.746 -152.854 L 62.108 -156.255 Z M 69.473 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip43)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 86.481 -152.854 L 86.481 -146.049 L 79.116 -142.648 L 71.754 -146.049 L 71.754 -152.854 L 79.116 -156.255 Z M 86.481 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip44)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 103.489 -152.854 L 103.489 -146.049 L 96.124 -142.648 L 88.763 -146.049 L 88.763 -152.854 L 96.124 -156.255 Z M 103.489 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip45)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 120.497 -152.854 L 120.497 -146.049 L 113.136 -142.648 L 105.771 -146.049 L 105.771 -152.854 L 113.136 -156.255 Z M 120.497 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip46)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 137.505 -152.854 L 137.505 -146.049 L 130.144 -142.648 L 122.779 -146.049 L 122.779 -152.854 L 130.144 -156.255 Z M 137.505 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip47)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 154.514 -152.854 L 154.514 -146.049 L 147.152 -142.648 L 139.787 -146.049 L 139.787 -152.854 L 147.152 -156.255 Z M 154.514 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip48)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 171.522 -152.854 L 171.522 -146.049 L 164.16 -142.648 L 156.795 -146.049 L 156.795 -152.854 L 164.16 -156.255 Z M 171.522 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip49)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 188.53 -152.854 L 188.53 -146.049 L 181.169 -142.648 L 173.803 -146.049 L 173.803 -152.854 L 181.169 -156.255 Z M 188.53 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip50)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 205.538 -152.854 L 205.538 -146.049 L 198.177 -142.648 L 190.812 -146.049 L 190.812 -152.854 L 198.177 -156.255 Z M 205.538 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip51)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 222.546 -152.854 L 222.546 -146.049 L 215.185 -142.648 L 207.82 -146.049 L 207.82 -152.854 L 215.185 -156.255 Z M 222.546 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip52)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 239.554 -152.854 L 239.554 -146.049 L 232.193 -142.648 L 224.828 -146.049 L 224.828 -152.854 L 232.193 -156.255 Z M 239.554 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip53)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 256.566 -152.854 L 256.566 -146.049 L 249.201 -142.648 L 241.836 -146.049 L 241.836 -152.854 L 249.201 -156.255 Z M 256.566 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip54)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 273.575 -152.854 L 273.575 -146.049 L 266.209 -142.648 L 258.844 -146.049 L 258.844 -152.854 L 266.209 -156.255 Z M 273.575 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip55)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 290.583 -152.854 L 290.583 -146.049 L 283.218 -142.648 L 275.852 -146.049 L 275.852 -152.854 L 283.218 -156.255 Z M 290.583 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g><g clip-path="url(#f1_clip56)"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 307.591 -152.854 L 307.591 -146.049 L 300.226 -142.648 L 292.86 -146.049 L 292.86 -152.854 L 300.226 -156.255 Z M 307.591 -152.854" transform="matrix(0.998142,0,0,-0.998142,0,0)" /></g></g></svg></div></div></div></div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div>
+<div class="question" id="q_P3_75" data-id="P3_75" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno">75</span>:</b> Trong vật lý, phương trình tổng quát của một vật dao động điều hòa cho bởi công thức $x(t)=A\cos\left(\omega t+\varphi\right)$, trong đó $t$ là thời điểm (tính bằng giây), $x(t)$ là li độ của vật tại thời điểm $t$, $A$ là biên độ dao động ($A&gt;0$) và $\varphi\in[-\pi ;\pi]$ là pha ban đầu của dao động. Xét hai dao động điều hòa có phương trình $x_1(t)=2\cos\left(\dfrac{\pi}{3}t+\dfrac{\pi}{6}\right)$ (cm), $x_2(t)=2\cos\left(\dfrac{\pi}{3}t-\dfrac{\pi}{3}\right)$ (cm). Tìm pha ban đầu của dao động tổng hợp này. Kết quả làm tròn đến chữ số thập phân thứ nhất.</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"></div></div></div></section>
+        <div id="moreWrap" hidden><button type="button" id="moreBtn"></button></div>
+ 
+    </main>
+ 
+    <!-- THANH ĐIỀU HƯỚNG Ở CUỐI TRANG: lên đầu, nhảy đến câu, mục lục, footer -->
+    <nav class="navbar" aria-label="Điều hướng">
+        <div class="navin">
+            <button type="button" class="nbtn" id="navTop" title="Lên đầu trang">⬆ Đầu trang</button>
+            <div class="jump">
+                <label for="navNum">Câu</label>
+                <input type="number" id="navNum" min="1" inputmode="numeric" placeholder="số">
+                <span id="navTotal"></span>
+                <button type="button" class="nbtn" id="navGo">Đi</button>
+            </div>
+            <button type="button" class="nbtn" id="navToc" title="Mục lục câu hỏi">☰ Mục lục</button>
+            <span class="nav-credit">Liên hệ Trần Lê Nam - 0947306694</span>
+        </div>
+    </nav>
+ 
+    <div class="modal" id="tocModal" role="dialog" aria-modal="true">
+        <div class="mbox">
+            <h2>Mục lục câu hỏi</h2>
+            <div class="tocleg">
+                <span class="t-correct">Đúng</span><span class="t-wrong">Sai</span><span class="t-partial">Một phần</span><span class="t-none">Chưa làm</span>
+            </div>
+            <div class="tocgrid" id="tocGrid"></div>
+            <div class="mbtns"><button type="button" class="sbtn" id="tocClose" style="background:#6c757d;">Đóng</button></div>
+        </div>
+    </div>
+ 
+    <div class="modal" id="summary" role="dialog" aria-modal="true">
+        <div class="mbox">
+            <h2>Kết quả luyện tập</h2>
+            <div id="sumBody"></div>
+            <div id="sumMsg"></div>
+            <div class="mbtns">
+                <button type="button" class="sbtn" id="sumRetry">Làm lại câu chưa đúng</button>
+                <button type="button" class="sbtn warn" id="sumRestart">Làm lại từ đầu</button>
+                <button type="button" class="sbtn" id="sumClose" style="background:#6c757d;">Đóng</button>
+            </div>
+        </div>
+    </div>
+ 
+    <script>
+        const MEDIA_SCOPE = '.question.shown';
+        // =====================================================================
+        // XỬ LÝ SVG / ẢNH (dùng chung cho quiz và trình chiếu)
+        // Mỗi template khai báo trước: const MEDIA_SCOPE = '.vung-chua-hinh, ...';
+        // =====================================================================
+        const MEDIA_SVG_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' svg').join(', ');
+        const MEDIA_ALL_SEL = MEDIA_SCOPE.split(',').map(s => s.trim()).flatMap(s => [s + ' svg', s + ' img']).join(', ');
+
+        // Chỉ nhận số thuần hoặc "px"; "10cm", "50%", "auto"... trả về NaN để không đọc sai đơn vị
+        function svgNum(v) {
+            if (v == null) return NaN;
+            const m = String(v).trim().match(/^([0-9]*\.?[0-9]+)(px)?$/i);
+            return m ? parseFloat(m[1]) : NaN;
+        }
+
+        // Đổi id trong từng SVG thành duy nhất để các hình không dùng nhầm clipPath/marker/gradient của nhau
+        let __svgSeq = 0;
+        function uniquifySvgIds(svg) {
+            if (svg.dataset.idsDone) return;
+            svg.dataset.idsDone = '1';
+            const withId = svg.querySelectorAll('[id]');
+            if (!withId.length) return;
+            const prefix = 'svg' + (++__svgSeq) + '_';
+            const map = {};
+            withId.forEach(n => { map[n.id] = prefix + n.id; });
+            const ids = Object.keys(map);
+            const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const urlRe = /url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g;
+            const fixUrls = str => str.replace(urlRe, (m, q, id) => map[id] ? `url(${q}#${map[id]}${q})` : m);
+
+            svg.querySelectorAll('*').forEach(n => {
+                if (n.tagName.toLowerCase() === 'style') {
+                    let css = fixUrls(n.textContent);
+                    css = css.replace(new RegExp('#(' + ids.map(esc).join('|') + ')(?![\\w-])', 'g'), '#' + prefix + '$1');
+                    n.textContent = css;
+                    return;
+                }
+                Array.from(n.attributes).forEach(a => {
+                    if (a.name === 'id' || a.value.indexOf('#') < 0) return;
+                    if ((a.name === 'href' || a.name === 'xlink:href') && a.value.charAt(0) === '#') {
+                        const id = a.value.slice(1);
+                        if (map[id]) n.setAttribute(a.name, '#' + map[id]);
+                    } else {
+                        const nv = fixUrls(a.value);
+                        if (nv !== a.value) n.setAttribute(a.name, nv);
+                    }
+                });
+            });
+            withId.forEach(n => { n.id = map[n.id]; });
+        }
+
+        // Chuẩn hóa SVG: id duy nhất + thêm viewBox nếu thiếu để SVG co giãn đúng
+        function normalizeSvgs() {
+            document.querySelectorAll(MEDIA_SVG_SEL).forEach(svg => {
+                if (svg.closest('mjx-container')) return;
+                uniquifySvgIds(svg);
+                if (svg.dataset.normalized) return;
+                const w = svgNum(svg.getAttribute('width'));
+                const h = svgNum(svg.getAttribute('height'));
+
+                if (!svg.hasAttribute('viewBox')) {
+                    if (w > 0 && h > 0) {
+                        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                    } else {
+                        try {   // đang bị ẩn thì getBBox lỗi -> sẽ thử lại khi phần chứa nó hiện ra
+                            const b = svg.getBBox();
+                            if (b.width && b.height)
+                                svg.setAttribute('viewBox', `${b.x - 2} ${b.y - 2} ${b.width + 4} ${b.height + 4}`);
+                        } catch (e) { return; }
+                    }
+                }
+                if (svg.hasAttribute('viewBox')) {
+                    if (w > 0) { svg.style.width = '100%'; svg.style.maxWidth = w + 'px'; }  // kích thước gốc làm trần
+                    svg.removeAttribute('height');
+                    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    svg.dataset.normalized = '1';
+                }
+            });
+        }
+
+        // Zoom: phóng to bằng cách tăng chiều rộng thật, khung tự cao theo, cuộn bằng thanh cuộn gốc
+        const __zoomRefresh = new Set();
+        let __zoomResizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(__zoomResizeTimer);
+            __zoomResizeTimer = setTimeout(() => __zoomRefresh.forEach(fn => fn()), 150);
+        });
+
+        function setupImageZoom() {
+            document.querySelectorAll(MEDIA_ALL_SEL).forEach(el => {
+                if (el.closest('.zoom-container') || el.closest('mjx-container') || el.classList.contains('no-zoom')) return;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'zoom-container';
+                const viewport = document.createElement('div');
+                viewport.className = 'zoom-viewport';
+                el.parentNode.insertBefore(wrapper, el);
+                viewport.appendChild(el);
+                wrapper.appendChild(viewport);
+                el.classList.add('zoom-media');
+
+                let scale = 1;
+                const STEP = 0.25, MIN = 1, MAX = 4;
+
+                const toolbar = document.createElement('div');
+                toolbar.className = 'zoom-toolbar';
+                const mk = (txt, title) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'zoom-btn'; b.innerHTML = txt; b.title = title;
+                    b.setAttribute('aria-label', title);
+                    return b;
+                };
+                const btnIn = mk('➕', 'Phóng to'), btnOut = mk('➖', 'Thu nhỏ'), btnReset = mk('↺', 'Mặc định');
+
+                function apply(newScale) {
+                    const cx = viewport.scrollWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth : 0.5;
+                    const cy = viewport.scrollHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight : 0.5;
+
+                    scale = Math.min(MAX, Math.max(MIN, Math.round(newScale * 100) / 100));
+
+                    el.classList.remove('zoomed');
+                    el.style.removeProperty('--zw');
+                    const base = el.getBoundingClientRect().width;   // chiều rộng vừa khung hiện tại
+                    if (scale > 1 && base > 0) {
+                        el.style.setProperty('--zw', (base * scale) + 'px');
+                        el.classList.add('zoomed');
+                        viewport.scrollLeft = cx * viewport.scrollWidth - viewport.clientWidth / 2;
+                        viewport.scrollTop = cy * viewport.scrollHeight - viewport.clientHeight / 2;
+                    }
+                    viewport.classList.toggle('can-pan', el.classList.contains('zoomed'));
+                    btnIn.disabled = scale >= MAX;
+                    btnOut.disabled = scale <= MIN;
+                }
+
+                btnIn.onclick = () => apply(scale + STEP);
+                btnOut.onclick = () => apply(scale - STEP);
+                btnReset.onclick = () => apply(1);
+                __zoomRefresh.add(() => { if (scale > 1) apply(scale); });
+
+                // Ctrl + lăn chuột để zoom, nhấp đúp để phóng to/reset
+                viewport.addEventListener('wheel', e => {
+                    if (!e.ctrlKey) return;
+                    e.preventDefault();
+                    apply(scale + (e.deltaY < 0 ? STEP : -STEP));
+                }, { passive: false });
+                viewport.addEventListener('dblclick', () => apply(scale > 1 ? 1 : 2));
+
+                // Kéo thả bằng chuột (cảm ứng dùng cuộn gốc của trình duyệt)
+                let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
+                viewport.addEventListener('pointerdown', e => {
+                    if (e.pointerType !== 'mouse' || !el.classList.contains('zoomed')) return;
+                    dragging = true; sx = e.clientX; sy = e.clientY; sl = viewport.scrollLeft; st = viewport.scrollTop;
+                    viewport.setPointerCapture(e.pointerId);
+                    viewport.classList.add('dragging');
+                });
+                viewport.addEventListener('pointermove', e => {
+                    if (!dragging) return;
+                    viewport.scrollLeft = sl - (e.clientX - sx);
+                    viewport.scrollTop = st - (e.clientY - sy);
+                });
+                const stop = () => { dragging = false; viewport.classList.remove('dragging'); };
+                viewport.addEventListener('pointerup', stop);
+                viewport.addEventListener('pointercancel', stop);
+
+                toolbar.append(btnIn, btnOut, btnReset);
+                wrapper.appendChild(toolbar);
+                apply(1);
+            });
+        }
+
+        // Bọc từng <table> trong khung cuộn ngang (bỏ qua bảng của MathJax hoặc bảng đã được bọc)
+        const MEDIA_TABLE_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' table').join(', ');
+        function wrapTables() {
+            document.querySelectorAll(MEDIA_TABLE_SEL).forEach(t => {
+                if (t.closest('mjx-container, .table-scroll, .table-responsive, #tblOverlay')) return;
+                if (!t.parentNode) return;
+                const w = document.createElement('div');
+                w.className = 'table-scroll';
+                t.parentNode.insertBefore(w, t);
+                w.appendChild(t);
+            });
+        }
+
+        // ---- Bảng rộng: gợi ý vuốt ngang, cột đầu cố định, nút xem toàn màn hình ----
+        const __tblRefresh = [];
+        window.addEventListener('resize', () => __tblRefresh.forEach(fn => fn()));
+        function tblState(box, sc) {
+            const over = sc.scrollWidth > sc.clientWidth + 2;
+            box.classList.toggle('has-scroll', over);
+            box.classList.toggle('at-end', !over || sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+        }
+        function enhanceTables() {
+            document.querySelectorAll('.table-responsive, .table-scroll').forEach(sc => {
+                if (sc.dataset.tblDone || sc.closest('#tblOverlay')) return;
+                const table = sc.querySelector('table');
+                if (!table || !sc.parentNode) return;
+                sc.dataset.tblDone = '1';
+                const box = document.createElement('div'); box.className = 'tbl-box';
+                const hint = document.createElement('div'); hint.className = 'tbl-hint';
+                const msg = document.createElement('span'); msg.textContent = '\u2194 Vuốt ngang để xem thêm';
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tbl-open'; btn.textContent = '\u26F6 Xem toàn màn hình';
+                btn.addEventListener('click', e => { e.stopPropagation(); openTableOverlay(table); });
+                hint.append(msg, btn);
+                const wrap = document.createElement('div'); wrap.className = 'tbl-wrap';
+                const fade = document.createElement('div'); fade.className = 'tbl-fade';
+                sc.parentNode.insertBefore(box, sc);
+                box.append(hint, wrap);
+                wrap.append(sc, fade);
+                const first = table.rows[0];
+                if (first && first.cells.length >= 4 && first.cells[0].colSpan === 1 && first.cells[0].rowSpan === 1) table.classList.add('sticky-first');
+                const upd = () => tblState(box, sc);
+                sc.addEventListener('scroll', upd, { passive: true });
+                if (window.ResizeObserver) new ResizeObserver(upd).observe(table);
+                __tblRefresh.push(upd);
+                upd();
+            });
+        }
+        let tblOv = null, tblScale = 1;
+        function closeTableOverlay() {
+            if (!tblOv) return;
+            tblOv.classList.remove('open');
+            document.documentElement.style.overflow = '';
+        }
+        function openTableOverlay(table) {
+            if (!tblOv) {
+                tblOv = document.createElement('div'); tblOv.id = 'tblOverlay';
+                tblOv.innerHTML = '<div class="tbl-ov-bar"><span class="ttl">Kéo để xem; A+ / A\u2212 đổi cỡ chữ</span>'
+                    + '<button type="button" class="zoom-btn" data-a="-">A\u2212</button><button type="button" class="zoom-btn" data-a="+">A+</button>'
+                    + '<button type="button" class="zoom-btn" data-a="x">\u2715 Đóng</button></div><div class="tbl-ov-body"></div>';
+                document.body.appendChild(tblOv);
+                tblOv.addEventListener('click', e => {
+                    const b = e.target.closest('button[data-a]');
+                    if (!b) return;
+                    if (b.dataset.a === 'x') { closeTableOverlay(); return; }
+                    tblScale = Math.min(2.6, Math.max(0.6, tblScale + (b.dataset.a === '+' ? 0.2 : -0.2)));
+                    tblOv.style.setProperty('--tbl-s', tblScale);
+                });
+                window.addEventListener('keydown', e => {                 // đang xem bảng: không để phím chuyển câu / slide
+                    if (!tblOv.classList.contains('open')) return;
+                    e.stopImmediatePropagation();
+                    if (e.key === 'Escape') closeTableOverlay();
+                }, true);
+            }
+            const body = tblOv.querySelector('.tbl-ov-body');
+            body.innerHTML = '';
+            const c = table.cloneNode(true);
+            c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+            c.classList.remove('sticky-first');
+            body.appendChild(c);
+            tblScale = 1;
+            tblOv.style.setProperty('--tbl-s', 1);
+            tblOv.classList.add('open');
+            document.documentElement.style.overflow = 'hidden';
+            body.scrollTo(0, 0);
+        }
+
+        function initMedia() { wrapTables(); enhanceTables(); normalizeSvgs(); setupImageZoom(); }
+
+        window.addEventListener('load', () => setTimeout(initMedia, 300));
+
+ 
+        // =====================================================================
+        // LUYỆN TẬP
+        // =====================================================================
+        const KEY = {"P1_1": {"k": "mc", "a": "B"}, "P1_2": {"k": "mc", "a": "D"}, "P1_3": {"k": "mc", "a": "D"}, "P1_4": {"k": "mc", "a": "A"}, "P1_5": {"k": "mc", "a": "A"}, "P1_6": {"k": "mc", "a": "C"}, "P1_7": {"k": "mc", "a": "B"}, "P1_8": {"k": "mc", "a": "C"}, "P1_9": {"k": "mc", "a": "B"}, "P1_10": {"k": "mc", "a": "A"}, "P1_11": {"k": "mc", "a": "D"}, "P1_12": {"k": "mc", "a": "C"}, "P1_13": {"k": "mc", "a": "B"}, "P1_14": {"k": "mc", "a": "B"}, "P1_15": {"k": "mc", "a": "B"}, "P1_16": {"k": "mc", "a": "D"}, "P1_17": {"k": "mc", "a": "D"}, "P1_18": {"k": "mc", "a": "A"}, "P1_19": {"k": "mc", "a": "A"}, "P1_20": {"k": "mc", "a": "A"}, "P1_21": {"k": "mc", "a": "D"}, "P1_22": {"k": "mc", "a": "B"}, "P1_23": {"k": "mc", "a": "C"}, "P1_24": {"k": "mc", "a": "B"}, "P1_25": {"k": "mc", "a": "B"}, "P1_26": {"k": "mc", "a": "A"}, "P1_27": {"k": "mc", "a": "C"}, "P1_28": {"k": "mc", "a": "B"}, "P1_29": {"k": "mc", "a": "C"}, "P1_30": {"k": "mc", "a": "D"}, "P1_31": {"k": "mc", "a": "B"}, "P1_32": {"k": "mc", "a": "C"}, "P1_33": {"k": "mc", "a": "C"}, "P1_34": {"k": "mc", "a": "C"}, "P1_35": {"k": "mc", "a": "A"}, "P1_36": {"k": "mc", "a": "D"}, "P1_37": {"k": "mc", "a": "C"}, "P1_38": {"k": "mc", "a": "D"}, "P1_39": {"k": "mc", "a": "B"}, "P1_40": {"k": "mc", "a": "B"}, "P1_41": {"k": "mc", "a": "D"}, "P1_42": {"k": "mc", "a": "A"}, "P1_43": {"k": "mc", "a": "A"}, "P1_44": {"k": "mc", "a": "B"}, "P1_45": {"k": "mc", "a": "A"}, "P1_46": {"k": "mc", "a": "B"}, "P1_47": {"k": "mc", "a": "A"}, "P1_48": {"k": "mc", "a": "D"}, "P1_49": {"k": "mc", "a": "C"}, "P1_50": {"k": "mc", "a": "C"}, "P1_51": {"k": "mc", "a": "A"}, "P1_52": {"k": "mc", "a": "D"}, "P1_53": {"k": "mc", "a": "B"}, "P1_54": {"k": "mc", "a": "C"}, "P2_55": {"k": "tf"}, "P2_56": {"k": "tf"}, "P2_57": {"k": "tf"}, "P2_58": {"k": "tf"}, "P2_59": {"k": "tf"}, "P2_60": {"k": "tf"}, "P2_61": {"k": "tf"}, "P2_62": {"k": "tf"}, "P2_63": {"k": "tf"}, "P2_64": {"k": "tf"}, "P3_65": {"k": "short", "a": "-0,5"}, "P3_66": {"k": "short", "a": "-0,8"}, "P3_67": {"k": "short", "a": "-1"}, "P3_68": {"k": "short", "a": "0"}, "P3_69": {"k": "short", "a": "-0.5"}, "P3_70": {"k": "short", "a": "263"}, "P3_71": {"k": "short", "a": "-0.75"}, "P3_72": {"k": "short", "a": "0"}, "P3_73": {"k": "short", "a": "0,6"}, "P3_74": {"k": "short", "a": "14,5"}, "P3_75": {"k": "short", "a": "-0,3"}};                 // { id: {k:'mc', a:'B'} | {k:'tf'} | {k:'short', a:'-4'} }
+        const MAX_SCORE = 10, HE_SO = 10 / 29;     // quy về thang 10
+        const TF_PTS = [0, 0.1, 0.25, 0.5, 1];    // thang điểm đúng/sai theo số ý đúng
+ 
+        const $ = (s, r) => (r || document).querySelector(s);
+        const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+        const fmt = x => (Math.round(x * 100) / 100).toString().replace('.', ',');
+        function hashStr(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+ 
+        // ---- trạng thái được lưu ----
+        const STORE_KEY = 'practice:v1:' + location.pathname + '|' + hashStr(document.title + JSON.stringify(KEY));
+        if (/[?&]reset=1(&|$)/.test(location.search)) { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+        let state = {};
+        try { state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { state = {}; }
+        state.ans = state.ans || {};              // id -> đáp án đã chọn
+        state.copts = state.copts || {};          // id -> thứ tự phương án (chữ cái gốc)
+        state.set = Object.assign({ sq: false, sc: false, hide: false }, state.set || {});
+        function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+ 
+        // ---- dữ liệu DOM ----
+        const questions = $$('.question');
+        const byId = {};
+        questions.forEach(q => { byId[q.dataset.id] = q; });
+        const ORIG_Q = questions.map(q => q.dataset.id);
+        const ORIG_CH = {};
+        questions.forEach(q => { if (q.dataset.kind === 'mc') ORIG_CH[q.dataset.id] = $$('.opt', q).map(o => o.dataset.k); });
+        const res = {};                           // id -> {status, pts, max}
+        let summaryShown = false;
+ 
+        // =====================================================================
+        // TẢI THEO KHỐI (mỗi đợt BLOCK câu)
+        // =====================================================================
+        const BLOCK = 5;
+        let shownCount = 0;                       // số câu (theo thứ tự đang hiển thị) đã hiện
+        let io = null;
+        let pendingJump = null;                   // câu đang được nhảy tới (giữ vị trí khi các khối phía trên dàn chữ xong)
+        function keepJump() { if (pendingJump) scrollToQuestion(pendingJump, false); }
+ 
+        // Dàn chữ toán + xử lý hình cho một số phần tử; xếp hàng để không chạy chồng nhau
+        function typesetNodes(nodes) {
+            const run = () => {
+                if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+                    MathJax.startup.promise = MathJax.startup.promise
+                        .then(() => MathJax.typesetPromise(nodes))
+                        .then(() => { initMedia(); rearm(); keepJump(); })
+                        .catch(err => console.warn(err));
+                } else setTimeout(run, 150);      // MathJax chưa tải xong
+            };
+            run();
+        }
+        function typesetQuestions(els) {
+            const nodes = [];
+            els.forEach(q => { const a = $('.qtext', q), b = $('.opts', q); if (a) nodes.push(a); if (b) nodes.push(b); });
+            typesetNodes(nodes);
+        }
+        function rearm() {                        // mốc cuối vẫn trong tầm nhìn thì tự tải tiếp
+            const s = $('#moreWrap');
+            if (io && s && !s.hidden) { io.unobserve(s); io.observe(s); }
+        }
+ 
+        function visibleQuestion(q) { return !(state.set.hide && q.classList.contains('done-hide')); }
+        function markDone() { questions.forEach(q => { if (q.classList.contains('s-correct')) q.classList.add('done-hide'); }); }
+        function syncParts() { $$('.part').forEach(p => { p.hidden = !p.querySelector('.question.shown'); }); }
+        function updateMore() {
+            const left = Math.max(questions.length - shownCount, 0);
+            $('#moreWrap').hidden = left <= 0;
+            $('#moreBtn').textContent = 'Tải thêm ' + Math.min(BLOCK, left) + ' câu (còn ' + left + ')';
+        }
+ 
+        // Hiện thêm n câu. exact=true: đếm cả câu đang bị ẩn do "Ẩn câu đã đúng"
+        function revealMore(n, exact) {
+            const all = $$('.question');
+            if (shownCount >= all.length) return;
+            const els = [];
+            let added = 0;
+            while (shownCount < all.length && added < n) {
+                const q = all[shownCount++];
+                q.classList.add('shown');
+                els.push(q);
+                if (exact || visibleQuestion(q)) added++;
+            }
+            state.shown = shownCount;
+            save();
+            syncParts();
+            updateMore();
+            typesetQuestions(els);
+        }
+        function resetShown() { questions.forEach(q => q.classList.remove('shown')); shownCount = 0; }
+        function fillBlock() {                    // luôn có đủ câu chưa ẩn để làm
+            const vis = $$('.question.shown').filter(visibleQuestion).length;
+            if (vis < BLOCK) revealMore(BLOCK - vis);
+        }
+ 
+        // ---- bố cục: thứ tự câu, thứ tự phương án, số câu ----
+        function currentOrder() { return $$('.question').map(q => q.dataset.id); }
+        function applyOrder(order) { order.forEach(id => { const q = byId[id]; if (q) q.parentNode.appendChild(q); }); }
+        function renumber() { $$('.question').forEach((q, i) => { const n = $('.qno', q); if (n) n.textContent = i + 1; }); }
+        function layoutChoices(q, letters) {
+            const box = $('.opts', q);
+            letters.forEach((L, i) => {
+                const o = $('.opt[data-k="' + L + '"]', box);
+                if (o) { box.appendChild(o); $('.lab', o).textContent = 'ABCDEFGH'[i] + '.'; }
+            });
+            state.copts[q.dataset.id] = letters;
+        }
+        function arrangeChoices(q) {
+            const base = ORIG_CH[q.dataset.id].slice();
+            layoutChoices(q, state.set.sc ? shuffle(base) : base);
+        }
+        function applyLayout(fresh) {
+            if (fresh) {
+                applyOrder(ORIG_Q);
+                if (state.set.sq) $$('.qlist').forEach(box => shuffle(Array.from(box.children)).forEach(q => box.appendChild(q)));
+                state.order = currentOrder();
+                state.copts = {};
+                questions.forEach(q => { if (q.dataset.kind === 'mc') arrangeChoices(q); });
+            }
+            renumber();
+            save();
+            if (fresh) { resetShown(); revealMore(BLOCK, true); }
+        }
+ 
+        // ---- thống kê ----
+        function updateStats() {
+            const ids = Object.keys(res);
+            let score = 0, ok = 0;
+            ids.forEach(id => { score += res[id].pts; if (res[id].status === 'correct') ok++; });
+            const total = questions.length;
+            $('#stStats').textContent = 'Đã làm ' + ids.length + '/' + total + ' · Đúng ' + ok + ' · ' + fmt(score) + '/' + fmt(MAX_SCORE) + ' điểm';
+            $('#barFill').style.width = (total ? ids.length / total * 100 : 0) + '%';
+        }
+ 
+        function finish(q, status, pts, max, silent) {
+            pts *= HE_SO; max *= HE_SO;
+            const id = q.dataset.id;
+            res[id] = { status: status, pts: pts, max: max };
+            q.classList.remove('s-correct', 's-wrong', 's-partial');
+            q.classList.add('s-' + status);
+            const fb = $('.fb', q);
+            fb.textContent = status === 'correct' ? '✔ Chính xác' : (status === 'partial' ? '½ Đúng một phần' : '✘ Chưa đúng');
+            fb.className = 'fb f-' + status;
+            const sb = $('.sol-btn', q);
+            if (sb) sb.hidden = false;
+            updateStats();
+            if (!silent) maybeShowSummary();
+        }
+ 
+        // ---- trả lời: trắc nghiệm ----
+        function answerMC(q, val, silent) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id, correct = KEY[id].a;
+            q.dataset.done = '1';
+            $$('.opt', q).forEach(o => {
+                o.classList.add('locked');
+                if (o.dataset.k === correct) o.classList.add('correct');
+                else if (o.dataset.k === val) o.classList.add('wrong');
+            });
+            if (!silent) { state.ans[id] = val; save(); }
+            const ok = (val === correct);
+            finish(q, ok ? 'correct' : 'wrong', ok ? 0.25 : 0, 0.25, silent);
+        }
+ 
+        // ---- trả lời: đúng/sai từng ý ----
+        function pickTF(q, row, val, silent) {
+            if (row.dataset.val) return;
+            row.dataset.val = val;
+            const ok = (val === row.dataset.ans);
+            $$('.tfb button', row).forEach(b => {
+                b.disabled = true;
+                if (b.dataset.v === row.dataset.ans) b.classList.add('correct');
+                else if (b.dataset.v === val) b.classList.add('wrong');
+            });
+            row.classList.add(ok ? 'r-ok' : 'r-bad');
+            const rows = $$('.tfrow', q);
+            const map = {};
+            rows.forEach(r => { if (r.dataset.val) map[r.dataset.k] = r.dataset.val; });
+            if (!silent) { state.ans[q.dataset.id] = map; save(); }
+            if (Object.keys(map).length === rows.length) {
+                const c = rows.filter(r => r.dataset.val === r.dataset.ans).length;
+                const pts = rows.length === 4 ? TF_PTS[c] : (c / rows.length);
+                q.dataset.done = '1';
+                finish(q, c === rows.length ? 'correct' : (c === 0 ? 'wrong' : 'partial'), pts, 1, silent);
+            }
+        }
+ 
+        // ---- trả lời: trả lời ngắn ----
+        function norm(s) { return s.replace(/\u2212/g, '-').replace(/,/g, '.').replace(/\s+/g, ''); }
+        function sameAns(a, b) {
+            a = norm(a); b = norm(b);
+            if (a === '' || b === '') return false;
+            if (a === b) return true;
+            const x = Number(a), y = Number(b);
+            return isFinite(x) && isFinite(y) && Math.abs(x - y) < 1e-9;
+        }
+        function checkShort(q, silent, text) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id, inp = $('.sans', q);
+            if (text !== undefined) inp.value = text;
+            if (norm(inp.value) === '') { if (!silent) inp.focus(); return; }
+            q.dataset.done = '1';
+            inp.readOnly = true;
+            $('.chk', q).disabled = true;
+            const ok = sameAns(inp.value, KEY[id].a);
+            inp.classList.add(ok ? 'correct' : 'wrong');
+            const ta = $('.true-ans', q);
+            ta.textContent = 'Đáp án đúng: ' + KEY[id].a;
+            ta.hidden = false;
+            if (!silent) { state.ans[id] = inp.value; save(); }
+            finish(q, ok ? 'correct' : 'wrong', ok ? 0.5 : 0, 0.5, silent);
+        }
+ 
+        // ---- lời giải (chỉ dàn chữ ở lần mở đầu tiên) ----
+        function toggleSol(q, btn) {
+            const s = $('.solution-box', q);
+            if (!s) return;
+            const open = s.style.display === 'block';
+            s.style.display = open ? 'none' : 'block';
+            btn.textContent = open ? 'Xem lời giải' : 'Ẩn lời giải';
+            if (!open) {
+                initMedia();
+                if (!s.dataset.ts) { s.dataset.ts = '1'; typesetNodes([s]); }
+            }
+        }
+ 
+        // ---- làm lại ----
+        function resetQuestion(q) {
+            const id = q.dataset.id;
+            delete q.dataset.done; delete res[id]; delete state.ans[id];
+            q.classList.remove('s-correct', 's-wrong', 's-partial', 'done-hide');
+            $$('.opt', q).forEach(o => o.classList.remove('locked', 'correct', 'wrong'));
+            $$('.tfrow', q).forEach(r => {
+                delete r.dataset.val;
+                r.classList.remove('r-ok', 'r-bad');
+                $$('.tfb button', r).forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+            });
+            const inp = $('.sans', q);
+            if (inp) { inp.value = ''; inp.readOnly = false; inp.classList.remove('correct', 'wrong'); $('.chk', q).disabled = false; }
+            const ta = $('.true-ans', q); if (ta) ta.hidden = true;
+            const fb = $('.fb', q); fb.textContent = ''; fb.className = 'fb';
+            const sb = $('.sol-btn', q); if (sb) { sb.hidden = true; sb.textContent = 'Xem lời giải'; }
+            const s = $('.solution-box', q); if (s) s.style.display = 'none';
+        }
+ 
+        function retryWrong() {
+            questions.forEach(q => {
+                const id = q.dataset.id, r = res[id];
+                if (r && r.status === 'correct') return;
+                if (q.dataset.done || state.ans[id]) {
+                    resetQuestion(q);
+                    if (q.dataset.kind === 'mc') arrangeChoices(q);
+                }
+            });
+            state.set.hide = true;
+            $('#optHide').checked = true;
+            document.body.classList.add('hide-done');
+            markDone();                           // chỉ ẩn các câu đã đúng TẠI THỜI ĐIỂM này
+            summaryShown = false;
+            save(); updateStats(); closeSummary();
+            fillBlock();
+            setTimeout(() => {
+                const f = $$('.question.shown').find(visibleQuestion);
+                if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
+ 
+        function restart(ask) {
+            if (ask && Object.keys(res).length && !confirm('Xoá toàn bộ kết quả và làm lại từ đầu?')) return;
+            questions.forEach(resetQuestion);
+            state.ans = {};
+            applyLayout(true);
+            $('#note').textContent = '';
+            summaryShown = false;
+            closeSummary(); updateStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+ 
+        // ---- bảng kết quả ----
+        function buildSummary() {
+            let score = 0;
+            const byPart = {};
+            questions.forEach(q => {
+                const p = q.dataset.part;
+                const b = byPart[p] = byPart[p] || { n: 0, ok: 0, part: 0, done: 0 };
+                b.n++;
+                const r = res[q.dataset.id];
+                if (r) { b.done++; score += r.pts; if (r.status === 'correct') b.ok++; else if (r.status === 'partial') b.part++; }
+            });
+            const pct = MAX_SCORE > 0 ? score / MAX_SCORE * 100 : 0;
+            const names = { 1: 'Phần 1 · Trắc nghiệm', 2: 'Phần 2 · Đúng/Sai', 3: 'Phần 3 · Trả lời ngắn' };
+            let html = '<div class="bigscore">' + fmt(score) + ' / ' + fmt(MAX_SCORE) + '</div><div class="pct">' + Math.round(pct) + '%</div><ul class="plist">';
+            Object.keys(byPart).sort().forEach(p => {
+                const b = byPart[p];
+                html += '<li><span>' + names[p] + '</span><b>' + b.ok + '/' + b.n + ' đúng' +
+                        (b.part ? ' · ' + b.part + ' một phần' : '') + (b.done < b.n ? ' · ' + (b.n - b.done) + ' chưa làm' : '') + '</b></li>';
+            });
+            html += '</ul>';
+            $('#sumBody').innerHTML = html;
+            $('#sumMsg').textContent = pct >= 80 ? 'Rất tốt!' : (pct >= 50 ? 'Khá ổn, hãy ôn lại các câu chưa đúng.' : 'Hãy xem lại các câu chưa đúng và thử lại.');
+            const notOk = questions.filter(q => { const r = res[q.dataset.id]; return !r || r.status !== 'correct'; }).length;
+            $('#sumRetry').hidden = (notOk === 0);
+        }
+        function openSummary() { buildSummary(); $('#summary').classList.add('open'); }
+        function closeSummary() { $('#summary').classList.remove('open'); }
+        function maybeShowSummary() {
+            if (!summaryShown && Object.keys(res).length === questions.length) { summaryShown = true; openSummary(); }
+        }
+ 
+        // ---- sự kiện ----
+        document.addEventListener('click', e => {
+            if (e.target.closest('.zoom-toolbar')) return;           // nút phóng to/thu nhỏ ảnh không tính là chọn đáp án
+            const opt = e.target.closest('.opt');
+            if (opt) { answerMC(opt.closest('.question'), opt.dataset.k); return; }
+            const tb = e.target.closest('.tfb button');
+            if (tb) { const row = tb.closest('.tfrow'); pickTF(row.closest('.question'), row, tb.dataset.v); return; }
+            const cb = e.target.closest('.chk');
+            if (cb) { checkShort(cb.closest('.question')); return; }
+            const sb = e.target.closest('.sol-btn');
+            if (sb) { toggleSol(sb.closest('.question'), sb); }
+        });
+        document.addEventListener('keydown', e => {
+            const t = e.target;
+            if (e.key === 'Enter' && t.classList && t.classList.contains('sans')) { e.preventDefault(); checkShort(t.closest('.question')); }
+            else if ((e.key === 'Enter' || e.key === ' ') && t.classList && t.classList.contains('opt')) { e.preventDefault(); answerMC(t.closest('.question'), t.dataset.k); }
+            else if (e.key === 'Escape') { closeSummary(); closeToc(); }
+        });
+        $('#btnResult').onclick = openSummary;
+        $('#btnRetry').onclick = retryWrong;
+        $('#btnRestart').onclick = () => restart(true);
+        $('#sumRetry').onclick = retryWrong;
+        $('#sumRestart').onclick = () => restart(false);
+        $('#sumClose').onclick = closeSummary;
+        $('#summary').addEventListener('click', e => { if (e.target.id === 'summary') closeSummary(); });
+        $('#moreBtn').onclick = () => revealMore(BLOCK);
+ 
+        function onLayoutSetting() {
+            save();
+            if (Object.keys(state.ans).length === 0) { applyLayout(true); $('#note').textContent = ''; }
+            else $('#note').textContent = 'Tuỳ chọn trộn sẽ áp dụng khi bấm “Làm lại từ đầu”.';
+        }
+        $('#optSQ').checked = state.set.sq;
+        $('#optSC').checked = state.set.sc;
+        $('#optHide').checked = state.set.hide;
+        $('#optSQ').onchange = e => { state.set.sq = e.target.checked; onLayoutSetting(); };
+        $('#optSC').onchange = e => { state.set.sc = e.target.checked; onLayoutSetting(); };
+        $('#optHide').onchange = e => {
+            state.set.hide = e.target.checked;
+            document.body.classList.toggle('hide-done', state.set.hide);
+            if (state.set.hide) markDone(); else questions.forEach(q => q.classList.remove('done-hide'));
+            save(); fillBlock();
+        };
+        document.body.classList.toggle('hide-done', state.set.hide);
+ 
+        // =====================================================================
+        // THANH ĐIỀU HƯỚNG: lên đầu, nhảy đến câu, mục lục
+        // =====================================================================
+        function scrollToQuestion(q, smooth) { q.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }); }
+ 
+        function jumpTo(n) {
+            const all = $$('.question');
+            if (!all.length) return;
+            n = Math.min(Math.max(parseInt(n, 10) || 1, 1), all.length);
+            const q = all[n - 1];
+            if (n > shownCount) revealMore(n - shownCount, true);                    // câu chưa được tải -> tải tới câu đó
+            if (q.classList.contains('done-hide')) q.classList.remove('done-hide');  // câu đang bị ẩn do "Ẩn câu đã đúng" -> cho hiện
+            pendingJump = q;
+            setTimeout(() => { if (pendingJump === q) pendingJump = null; }, 5000);
+            scrollToQuestion(q, false);
+            q.classList.remove('flash'); void q.offsetWidth; q.classList.add('flash');
+            setTimeout(() => q.classList.remove('flash'), 1800);
+            $('#navNum').value = n;
+        }
+        // người dùng tự cuộn thì thôi giữ vị trí
+        ['wheel', 'touchstart', 'mousedown'].forEach(ev => window.addEventListener(ev, () => { pendingJump = null; }, { passive: true }));
+        window.addEventListener('keydown', e => { if (e.key !== 'Enter') pendingJump = null; });
+ 
+        function openToc() {
+            const grid = $('#tocGrid');
+            grid.textContent = '';
+            $$('.question').forEach((q, i) => {
+                const r = res[q.dataset.id];
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'tocitem ' + (r ? 't-' + r.status : 't-none');
+                b.textContent = i + 1;
+                b.title = 'Câu ' + (i + 1) + (r ? (r.status === 'correct' ? ' · đúng' : (r.status === 'partial' ? ' · một phần' : ' · sai')) : ' · chưa làm');
+                b.onclick = () => { closeToc(); jumpTo(i + 1); };
+                grid.appendChild(b);
+            });
+            $('#tocModal').classList.add('open');
+        }
+        function closeToc() { $('#tocModal').classList.remove('open'); }
+ 
+        $('#navTotal').textContent = '/ ' + questions.length;
+        $('#navNum').max = questions.length;
+        $('#navTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        $('#navGo').onclick = () => { const v = $('#navNum').value; if (v !== '') jumpTo(v); else $('#navNum').focus(); };
+        $('#navNum').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#navGo').click(); } });
+        $('#navToc').onclick = openToc;
+        $('#tocClose').onclick = closeToc;
+        $('#tocModal').addEventListener('click', e => { if (e.target.id === 'tocModal') closeToc(); });
+ 
+        // tự tải khối tiếp theo khi cuộn gần cuối
+        if ('IntersectionObserver' in window) {
+            io = new IntersectionObserver(entries => {
+                if (entries.some(e => e.isIntersecting)) revealMore(BLOCK);
+            }, { rootMargin: '300px 0px' });
+            io.observe($('#moreWrap'));
+        }
+ 
+        // ---- khởi tạo: khôi phục thứ tự, đáp án đã lưu, rồi hiện khối đầu ----
+        if (state.order && state.order.length === questions.length) applyOrder(state.order);
+        questions.forEach(q => {
+            if (q.dataset.kind !== 'mc') return;
+            const l = state.copts[q.dataset.id];
+            if (l && l.length === ORIG_CH[q.dataset.id].length) layoutChoices(q, l); else arrangeChoices(q);
+        });
+        state.order = currentOrder();
+        renumber();
+        Object.keys(state.ans).forEach(id => {
+            const q = byId[id];
+            if (!q) return;
+            const a = state.ans[id], kind = q.dataset.kind;
+            if (kind === 'mc') answerMC(q, a, true);
+            else if (kind === 'tf') Object.keys(a).forEach(k => { const row = $('.tfrow[data-k="' + k + '"]', q); if (row) pickTF(q, row, a[k], true); });
+            else if (kind === 'short') checkShort(q, true, a);
+        });
+        summaryShown = (questions.length > 0 && Object.keys(res).length === questions.length);   // mở lại trang không bật lại hộp kết quả
+        if (state.set.hide) markDone();
+        (function () {
+            // số câu cần hiện ngay: ít nhất 1 khối, đủ bao gồm câu đã làm và số câu đã hiện lần trước
+            const all = $$('.question');
+            let need = Math.max(BLOCK, state.shown || 0);
+            all.forEach((q, i) => { if (state.ans[q.dataset.id]) need = Math.max(need, i + 1); });
+            need = Math.min(all.length, Math.ceil(need / BLOCK) * BLOCK);
+            revealMore(need, true);
+        })();
+        updateStats();
+        save();
+    </script>
+<script>
+(function () {
+    var timer = 0, TAG = { '1': 'TN', '2': 'ĐS', '3': 'TLN', '4': 'TL' };
+    function setText(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+    function renumber() {
+        var secs = document.querySelectorAll('section.part[data-off]');
+        var all = document.querySelectorAll('.question');
+        var shown = {}, tag = {}, per = false;
+        Array.prototype.forEach.call(secs, function (sec) {
+            var off = parseInt(sec.getAttribute('data-off'), 10) || 0;
+            if (sec.getAttribute('data-cont') === '0') per = true;
+            var qs = sec.querySelectorAll('.question');
+            Array.prototype.forEach.call(qs, function (q, i) {
+                var want = String(off + i + 1);
+                setText(q.querySelector('.qno'), want);
+                shown[q.getAttribute('data-id')] = want;
+                tag[q.getAttribute('data-id')] = TAG[sec.getAttribute('data-part')] || '';
+            });
+        });
+        // lưới mục lục (được dựng lại mỗi lần mở): nhãn theo số đã hiển thị
+        var btns = document.querySelectorAll('#tocGrid .tocitem');
+        Array.prototype.forEach.call(btns, function (b, i) {
+            var q = all[i]; if (!q) return;
+            var id = q.getAttribute('data-id'), n = shown[id]; if (!n) return;
+            setText(b, per ? tag[id] + n : n);
+            var t = b.getAttribute('title') || '';
+            var nt = t.replace(/^Câu \d+( \([^)]*\))?/, 'Câu ' + n + (per ? ' (' + tag[id] + ')' : ''));
+            if (nt !== t) b.setAttribute('title', nt);
+        });
+        var lb = document.querySelector('label[for="navNum"]');
+        if (lb && per) { setText(lb, 'Thứ tự'); lb.title = 'Nhảy tới câu thứ n trong toàn bộ đề'; }
+    }
+    function later() { clearTimeout(timer); timer = setTimeout(renumber, 30); }
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
+    document.addEventListener('click', later, true);
+    window.addEventListener('load', later);
+    [100, 500, 1500, 3000].forEach(function (ms) { setTimeout(renumber, ms); });
+    renumber();
+})();
+</script>
+</body>
+</html>
