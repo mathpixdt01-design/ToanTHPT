@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="xuat-de" content="khong-loi-giai">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ÔN TẬP CHƯƠNG 7</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 15px; line-height: 1.6; padding-top: 70px; overflow-x: hidden; background: #f7fbff; }
+        .header-bar { position: fixed; top: 0; left: 0; width: 100%; background: #1e88e5; color: white; padding: 10px 15px; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; box-shadow: 0 2px 6px rgba(30,136,229,0.2); }
+        .header-bar h2 { margin: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65%; }
+        #timer { font-size: 16px; font-weight: bold; background: #e53935; padding: 5px 10px; border-radius: 4px; white-space: nowrap; }
+        
+        .zalo-warning { background: #eef6fc; color: #1565c0; padding: 10px; border: 1px solid #b3d4fc; border-radius: 4px; margin-bottom: 15px; font-weight: bold; text-align: justify; font-size: 14px; }
+        
+        h3 { color: #1565c0; border-bottom: 2px solid #b3d4fc; padding-bottom: 5px; margin-top: 30px; text-transform: uppercase; font-size: 18px; }
+        .info-group { margin-bottom: 15px; }
+        .info-group input { width: 100%; padding: 12px; box-sizing: border-box; border: 1px solid #b3d4fc; border-radius: 4px; font-size: 16px; background: #fff; }
+        .info-group input:focus { border-color: #1e88e5; outline: none; box-shadow: 0 0 0 3px rgba(30,136,229,0.12); }
+        
+        .question { background: #eef6fc; padding: 15px; margin-bottom: 20px; border-radius: 5px; border: 1px solid #b3d4fc; box-sizing: border-box; width: 100%; overflow-x: auto; }
+        .question-text { margin-bottom: 15px; word-wrap: break-word; } 
+        
+        mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+        
+        .options label { display: block; padding: 10px; margin: 8px 0; background: #ffffff; border: 1px solid #b3d4fc; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        .options label:hover { background: #e3f0fb; border-color: #1e88e5; }
+        
+        .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 15px 0; }
+        .tf-table { width: 100%; border-collapse: collapse; background: #fff; min-width: 320px; }
+        .tf-table td { padding: 10px; border: 1px solid #b3d4fc; }
+        .tf-radio-group { display: flex; gap: 10px; justify-content: center; }
+        .tf-radio-group label { cursor: pointer; font-weight: bold; padding: 5px; border-radius: 3px; transition: 0.3s; }
+        
+        .short-ans-group { display: flex; gap: 8px; margin-top: 5px; flex-wrap: wrap; }
+        .short-ans-box { width: 50px; height: 55px; font-size: 24px; text-align: center; border: 2px solid #1e88e5; border-radius: 5px; box-sizing: border-box; font-weight: bold; color: #1565c0; background: #fff; transition: 0.3s; }
+        .short-ans-box:focus { border-color: #0d47a1; outline: none; box-shadow: 0 0 6px rgba(30,136,229,0.3); }
+        
+        .essay-input { width: 100%; padding: 12px; font-size: 16px; border: 2px solid #b3d4fc; border-radius: 4px; box-sizing: border-box; height: 150px; resize: vertical; background: #fff; }
+        .essay-input:focus { border-color: #1e88e5; outline: none; }
+        
+        .solution-box { display: none; margin-top: 15px; padding: 15px; background: #e8f4fc; border-left: 5px solid #0288d1; border-radius: 4px; overflow-x: auto; }
+        
+        button.submit-btn { width: 100%; padding: 15px; background: #1e88e5; color: white; border: none; border-radius: 4px; font-size: 18px; cursor: pointer; margin-top: 15px; font-weight: bold; margin-bottom: 5px; }
+        button.submit-btn:hover { background: #1565c0; }
+        #result { display: none; margin-top: 20px; padding: 15px; border-radius: 4px; text-align: center; font-weight: bold; font-size: 18px; background: #eef6fc; color: #0d47a1; border: 1px solid #b3d4fc; margin-bottom: 20px;}
+        
+        #passwordPrompt { display: none; margin-top: 20px; padding: 20px; background: #eef6fc; border: 1px solid #b3d4fc; border-radius: 5px; text-align: center; margin-bottom: 40px; }
+        #passwordPrompt h4 { color: #1565c0; margin-top: 0; margin-bottom: 10px; }
+        #passwordPrompt input { padding: 10px; width: 60%; max-width: 250px; border: 1px solid #b3d4fc; border-radius: 4px; font-size: 16px; }
+        #passwordPrompt button { width: auto; padding: 10px 20px; background: #1e88e5; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; margin-top: 10px; margin-left: 10px; }
+        
+        /* --- SVG / ẢNH + KHUNG ZOOM DÙNG CHUNG (khung tự co giãn, không đặt chiều cao cố định) --- */
+        :root {
+            --zoom-accent: #1e88e5; --zoom-accent-hover: #1565c0;
+            --zoom-border: #b3d4fc; --zoom-bar-bg: #eef6fc; --zoom-max-h: none;
+        }
+        svg { max-width: 100%; height: auto; display: block; margin: 10px auto; overflow: visible; }
+        svg text { font-family: Arial, sans-serif; }
+        img { max-width: 100%; height: auto; }
+        .zoom-container { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; }
+        .zoom-viewport {
+            flex: 1 1 auto; min-width: 0;
+            overflow: auto; -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--zoom-border); border-radius: 4px; background: #fff;
+            box-sizing: border-box; padding: 4px;
+        }
+        /* chỉ giới hạn chiều cao và giữ cuộn bên trong khi ảnh đang được phóng to */
+        .zoom-viewport.can-pan { cursor: grab; max-height: var(--zoom-max-h); overscroll-behavior: contain; }
+        .zoom-viewport.dragging { cursor: grabbing; user-select: none; }
+        .zoom-toolbar { display: flex; flex-direction: column; gap: 5px; background: var(--zoom-bar-bg); padding: 5px; border-radius: 4px; border: 1px solid var(--zoom-border); flex-shrink: 0; }
+        .zoom-btn { background: var(--zoom-accent); color: #fff; border: none; padding: 6px 10px; font-size: 14px; border-radius: 4px; cursor: pointer; transition: background .2s, opacity .2s; white-space: nowrap; }
+        .zoom-btn:hover:not(:disabled) { background: var(--zoom-accent-hover); }
+        .zoom-btn:disabled { background: #ccc; cursor: not-allowed; opacity: .6; }
+        .zoom-media { display: block; margin: 0 auto; max-width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+        .zoom-media.zoomed { width: var(--zw) !important; max-width: none !important; height: auto !important; }
+        /* --- BẢNG DÀI: bọc trong khung cuộn ngang, không làm tràn lề --- */
+        .table-scroll { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 10px 0; }
+        .table-scroll > table { margin: 0; max-width: 100%; border-collapse: collapse; }
+        .table-scroll th, .table-scroll td { overflow-wrap: break-word; }
+        /* .table-responsive do TeX2HTML tạo ra: trước đây chỉ mẫu làm bài có CSS này nên bảng rộng bị tràn ở trình chiếu / luyện tập */
+        .table-responsive { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 15px 0; }
+        /* --- BẢNG RỘNG TRÊN ĐIỆN THOẠI: gợi ý vuốt ngang, cột đầu cố định, xem toàn màn hình --- */
+        .tbl-box { position: relative; margin: 12px 0; max-width: 100%; min-width: 0; }
+        .tbl-box > .tbl-wrap { position: relative; }
+        .tbl-box .table-responsive, .tbl-box .table-scroll { margin: 0; }
+        .tbl-hint { display: none; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 12.5px; color: #5f7b94; }
+        .tbl-box.has-scroll > .tbl-hint { display: flex; }
+        .tbl-open { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--zoom-border); background: var(--zoom-bar-bg); color: var(--zoom-accent-hover); cursor: pointer; white-space: nowrap; }
+        .tbl-fade { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 30px; pointer-events: none; background: linear-gradient(to right, rgba(255,255,255,0), rgba(120,140,160,.28)); }
+        .tbl-box.has-scroll:not(.at-end) .tbl-fade { display: block; }
+        .tbl-box.has-scroll table.sticky-first tr > :first-child { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 2px 0 4px -2px rgba(0,0,0,.35); }
+        @media (max-width: 600px) {
+            .tbl-box td, .tbl-box th { font-size: 14px; padding: 4px 7px !important; }
+        }
+        #tblOverlay { position: fixed; inset: 0; z-index: 99999; background: #fff; display: none; flex-direction: column; }
+        #tblOverlay.open { display: flex; }
+        .tbl-ov-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--zoom-bar-bg); border-bottom: 1px solid var(--zoom-border); }
+        .tbl-ov-bar .ttl { flex: 1; min-width: 0; font-size: 13px; font-weight: bold; color: #333; }
+        .tbl-ov-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px; touch-action: pan-x pan-y; }
+        .tbl-ov-body table { margin: 0; width: auto; max-width: none; border-collapse: collapse; font-size: calc(15px * var(--tbl-s, 1)); }
+        .tbl-ov-body td, .tbl-ov-body th { font-size: inherit !important; padding: 5px 9px; }
+
+        
+        /* ===== Bổ sung của bộ chuyển đổi TeX2HTML (PyQt6) ===== */
+        .tp { margin: 6px 0; }
+        .center { text-align: center; }
+        /* Huy hiệu mức độ khó (suy ra từ ID câu hỏi, HTML bài giảng) */
+        .lvl { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 12px; border: 1px solid; font-size: 12px; font-weight: bold; line-height: 1.6; white-space: nowrap; vertical-align: middle; cursor: help; }
+        .lvl .dots { letter-spacing: 1px; margin-right: 4px; }
+        .lvl.lv1 { background: #e6f4ea; border-color: #34a853; color: #1b6b32; }
+        .lvl.lv2 { background: #e3f0fb; border-color: #4a90d9; color: #0d47a1; }
+        .lvl.lv3 { background: #fff3e0; border-color: #fb8c00; color: #8a4b00; }
+        .lvl.lv4 { background: #fdeaea; border-color: #e53935; color: #a31515; }
+        .figure svg, .figure img { max-width: 100%; height: auto; }
+        .fig-error { color: #b00020; border: 1px dashed #b00020; padding: 6px 10px; text-align: center; margin: 8px 0; font-size: 14px; }
+        .fbox { border: 1px solid currentColor; padding: 0 4px; }
+        blockquote { margin: 8px 20px; }
+        img { max-width: 100%; height: auto; }
+        ul, ol { margin: 6px 0; padding-left: 24px; }
+        ul.desc, li.cl { list-style: none; }
+        li.cl .lbl { font-weight: bold; margin-right: .4em; }
+        ol[class^="paren-"] { list-style: none; counter-reset: pc; padding-left: 2.2em; }
+        ol[class^="paren-"] > li { counter-increment: pc; position: relative; margin: 4px 0; }
+        ol[class^="paren-"] > li::before { position: absolute; left: -2.2em; width: 2em; text-align: right; font-weight: bold; }
+        ol.paren-a > li::before { content: counter(pc, lower-alpha) ")"; }
+        ol.paren-A > li::before { content: counter(pc, upper-alpha) ")"; }
+        ol.paren-i > li::before { content: counter(pc, lower-roman) ")"; }
+        ol.paren-I > li::before { content: counter(pc, upper-roman) ")"; }
+        ol.paren-1 > li::before { content: counter(pc, decimal) ")"; }
+        table.tex-table { border-collapse: collapse; margin: 8px auto; }
+        table.tex-table td { padding: 4px 10px; }
+        table.tex-table.bordered td { border: 1px solid #555; }
+        .tex-fa { margin: 0 .25em; font-style: normal; }
+        .nbox { border: 1px solid #b3d4fc; border-left: 4px solid #1e88e5; border-radius: 6px; margin: 8px 0; background: #f7fbff; text-align: left; }
+        .nbox-h { font-weight: bold; padding: 4px 10px; background: #e8f4fc; border-radius: 6px 6px 0 0; }
+        .nbox-b { padding: 2px 10px 6px; }
+        .nbox-sub { font-weight: normal; font-style: italic; }
+        .nbox.n-k-def { border-left-color: #1e88e5; }
+        .nbox.n-k-thm { border-left-color: #8e44ad; }
+        .nbox.n-k-note { border-left-color: #43a047; }
+        .nbox.n-k-warn { border-left-color: #e53935; }
+        .nbox.n-k-key { border-left-color: #fb8c00; }
+        .nbox.n-k-sum { border-left-color: #00838f; }
+        .nbox.n-k-try, .nbox.n-k-ask { border-left-color: #6d4c41; }
+
+
+
+        .author-footer { margin: 30px 0 10px; padding-top: 10px; border-top: 1px solid #b3d4fc; text-align: center; color: #5f7b94; font-size: 13px; }
+        .author-footer:empty { display: none; }
+    </style>
+    
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$','$'], ['\\(','\\)']],
+            displayMath: [['$$','$$'], ['\\[','\\]']],
+            processEscapes: true,
+            macros: {"wideparen": ["\\overset{\\frown}{#1}", 1], "overarc": ["\\overset{\\frown}{#1}", 1], "colorInterval": "white", "skipInterval": "0.4cm", "Interval": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw[color=\\colorInterval] decorate[decoration={ticks,amplitude=3pt,segment length=1mm}] {(a)--(b)};\n", 4], "IntervalR": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,-3pt) -- (3pt,3pt);\n }}] {(a)--(b)};\n", 4], "IntervalL": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\draw decorate[decoration={\n\t\tmarkings,\n\t\tmark=between positions 0 and 1 step 1mm\n with\n {\n\t\t\\draw[color=\\colorInterval] (-3pt,3pt) -- (3pt,-3pt);\n }\n\t\t}\n\t\t] {(a)--(b)};\n", 4], "IntervalLF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\fill[pattern=north west lines,pattern color=\\colorInterval](#2,-3pt)rectangle(#4,3pt);\n", 4], "IntervalRF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (#2,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (#4,0); \n \\fill[pattern=north east lines,pattern color=\\colorInterval](#2,-3pt)rectangle(#4,3pt);\n", 4], "pre": "0", "next": "2", "IntervalLR": ["\n\\def\\pre{#1}\n\\def\\next{#2}\n", 2], "IntervalG": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw[color=\\colorInterval] decorate[decoration={ticks,amplitude=3pt,segment length=1mm}] {(a)--(b)};\n", 4], "IntervalGL": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,3pt) -- (3pt,-3pt);\n }}] {(a)--(b)};\n", 4], "IntervalGR": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\draw decorate[decoration={markings,mark=between positions 0 and 1 step 1mm\n with\n {\n\\draw[color=\\colorInterval] (-3pt,-3pt) -- (3pt,3pt);\n }}] {(a)--(b)};\n", 4], "IntervalGLF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\fill[pattern=north west lines,pattern color=\\colorInterval](\\pre,-3pt)rectangle(\\next,3pt);\n", 4], "IntervalGRF": ["\\coordinate [label={center:$#1$},label=below:$\\rule{0pt}{\\skipInterval}#2$] (a) at (\\pre,0); \n \\coordinate [label={center:$#3$},label=below:$\\rule{0pt}{\\skipInterval}#4$] (b) at (\\next,0); \n \\fill[pattern=north east lines,pattern color=\\colorInterval](\\pre,-3pt)rectangle(\\next,3pt);\n", 4], "tikzsetnextfilename": ["", 1], "sotracnghiem": "90", "sotuluan": "16"}
+          },
+          options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+.lz-lock { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(0,0,0,.5); }
+.lz-lock.open { display: flex; }
+.lz-lock-box { background: #fff; color: #1c2b3a; width: 100%; max-width: 360px; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); font-family: Arial, sans-serif; }
+.lz-lock-box h4 { margin: 0 0 6px; color: #1565c0; font-size: 18px; }
+.lz-lock-box p { margin: 0 0 12px; font-size: 14px; color: #555; }
+.lz-lock-box input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px; border: 2px solid #1e88e5; border-radius: 6px; }
+.lz-lock-box input.bad { border-color: #dc3545; animation: lzshake .3s; }
+.lz-lock-err { min-height: 1.3em; margin: 6px 0 2px; font-size: 13px; color: #dc3545; font-weight: bold; }
+.lz-lock-err.wait { color: #555; font-weight: normal; }
+.lz-lock-btns { display: flex; gap: 8px; margin-top: 8px; }
+.lz-lock-btns button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; color: #fff; background: #1e88e5; }
+.lz-lock-btns button.cancel { background: #6c757d; }
+.lz-lock-btns button:disabled { opacity: .6; cursor: default; }
+.sol-locked { color: #6c757d; font-style: italic; }
+@keyframes lzshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+</style>
+</head>
+<body>
+    <div class="header-bar">
+        <h2>ÔN TẬP CHƯƠNG 7</h2>
+        <div id="timer">Đang tải...</div>
+    </div>
+    
+    <div class="zalo-warning" id="zaloWarning">
+        ⚠️ CHÚ Ý: Nếu em đang mở bài này trực tiếp trên Zalo/Messenger, hãy bấm vào biểu tượng "Dấu 3 chấm" ở góc phải màn hình và chọn "Mở bằng trình duyệt" (Chrome/Safari) để không bị lỗi kết nối.
+    </div>
+
+    <div class="info-group">
+        <label>Họ và tên học sinh:</label>
+        <input type="text" id="studentName" placeholder="Nhập họ và tên..." required>
+    </div>
+    <div class="info-group">
+        <label>Lớp:</label>
+        <input type="text" id="studentClass" placeholder="Nhập lớp..." required>
+    </div>
+
+    <hr>
+    <form id="quizForm" onsubmit="return false;">
+        <h3>PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn</h3>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 1:</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(-2;4)$, $B(5;5)$, $C(6;-2)$. Đường tròn ngoại tiếp tam giác $ABC$ có phương trình là</div></div><div class="options"><label><input type="radio" name="P1_Cau_1" value="A"> <b>A.</b> $x^2+y^2-4x-2y+20=0$</label><label><input type="radio" name="P1_Cau_1" value="B"> <b>B.</b> $x^2+y^2-2x-y+20=0$</label><label><input type="radio" name="P1_Cau_1" value="C"> <b>C.</b> $x^2+y^2-4x-2y-20=0$</label><label><input type="radio" name="P1_Cau_1" value="D"> <b>D.</b> $(x-2)^2+(y-1)^2=20$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 2:</b> Trong mặt phẳng $Oxy$, cho elip $(E)\colon \dfrac{x^2}{25} + \dfrac{y^2}{9} = 1$. Điểm nào sau đây là một đỉnh của $(E)$?</div></div><div class="options"><label><input type="radio" name="P1_Cau_2" value="A"> <b>A.</b> $A_3 (-5;0)$</label><label><input type="radio" name="P1_Cau_2" value="B"> <b>B.</b> $A_1 (25;9)$</label><label><input type="radio" name="P1_Cau_2" value="C"> <b>C.</b> $A_2 (5;3)$</label><label><input type="radio" name="P1_Cau_2" value="D"> <b>D.</b> $A_4 (3;0)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 3:</b> Trong mặt phẳng $Oxy$, cho elip $(E)\colon \dfrac{x^2}{64} + \dfrac{y^2}{36} = 1$. Độ dài trục nhỏ của $(E)$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_3" value="A"> <b>A.</b> $36$</label><label><input type="radio" name="P1_Cau_3" value="B"> <b>B.</b> $18$</label><label><input type="radio" name="P1_Cau_3" value="C"> <b>C.</b> $12$</label><label><input type="radio" name="P1_Cau_3" value="D"> <b>D.</b> $8$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 4:</b> Trong mặt phẳng $Oxy$, cho elip $(E)\colon 4x^2+9y^2=25$. Độ dài trục lớn của $(E)$ bằng</div></div><div class="options"><label><input type="radio" name="P1_Cau_4" value="A"> <b>A.</b> $\dfrac{5}{2}$</label><label><input type="radio" name="P1_Cau_4" value="B"> <b>B.</b> $5$</label><label><input type="radio" name="P1_Cau_4" value="C"> <b>C.</b> $9$</label><label><input type="radio" name="P1_Cau_4" value="D"> <b>D.</b> $4$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 5:</b> Trong mặt phẳng $Oxy$, cho elip $(E)\colon \dfrac{x^2}{25} + \dfrac{y^2}{9} = 1$. Các tiêu điểm của $(E)$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_5" value="A"> <b>A.</b> $F_1 (-5;0)$ và $F_2 (5;0)$</label><label><input type="radio" name="P1_Cau_5" value="B"> <b>B.</b> $F_1 (-4;0)$ và $F_2 (4;0)$</label><label><input type="radio" name="P1_Cau_5" value="C"> <b>C.</b> $F_1 (-3;0)$ và $F_2 (3;0)$</label><label><input type="radio" name="P1_Cau_5" value="D"> <b>D.</b> $F_1 (-8;0)$ và $F_2 (8;0)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 6:</b> Trong mặt phẳng $Oxy$, cho elip $(E)\colon 5x^2+9y^2=45$. Tiêu cự của $(E)$ bằng</div></div><div class="options"><label><input type="radio" name="P1_Cau_6" value="A"> <b>A.</b> $-2$</label><label><input type="radio" name="P1_Cau_6" value="B"> <b>B.</b> $2$</label><label><input type="radio" name="P1_Cau_6" value="C"> <b>C.</b> $4$</label><label><input type="radio" name="P1_Cau_6" value="D"> <b>D.</b> $-4$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 7:</b> Trong mặt phẳng $Oxy$, cho elip $(E)\colon \dfrac{x^2}{100} + \dfrac{y^2}{36} = 1$. Gọi $2a$, $2c$ lần lượt là độ dài trục lớn và tiêu cự của $(E)$. Tỉ số $\dfrac{c}{a}$ bằng</div></div><div class="options"><label><input type="radio" name="P1_Cau_7" value="A"> <b>A.</b> $\dfrac{3}{5}$</label><label><input type="radio" name="P1_Cau_7" value="B"> <b>B.</b> $\dfrac{5}{3}$</label><label><input type="radio" name="P1_Cau_7" value="C"> <b>C.</b> $\dfrac{5}{4}$</label><label><input type="radio" name="P1_Cau_7" value="D"> <b>D.</b> $\dfrac{4}{5}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 8:</b> Trong mặt phẳng $Oxy$ cho elip $(E)$. Viết phương trình chính tắc của $(E)$ biết $(E)$ có độ dài trục lớn bằng $6,$ độ dài trục bé bằng $4.$</div></div><div class="options"><label><input type="radio" name="P1_Cau_8" value="A"> <b>A.</b> $9x^2+4y^2=36$</label><label><input type="radio" name="P1_Cau_8" value="B"> <b>B.</b> $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$</label><label><input type="radio" name="P1_Cau_8" value="C"> <b>C.</b> $\dfrac{x^2}{4}+\dfrac{y^2}{9}=1$</label><label><input type="radio" name="P1_Cau_8" value="D"> <b>D.</b> $\dfrac{x^2}{9}-\dfrac{y^2}{4}=1$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 9:</b> Trong mặt phẳng $Oxy$, viết phương trình chính tắc của elip $(E)$ biết $(E)$ có độ dài trục bé bằng 6 và tiêu cự bằng 8.</div></div><div class="options"><label><input type="radio" name="P1_Cau_9" value="A"> <b>A.</b> $(E):\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$</label><label><input type="radio" name="P1_Cau_9" value="B"> <b>B.</b> $(E):\dfrac{x^2}{8}+\dfrac{y^2}{6}=1$</label><label><input type="radio" name="P1_Cau_9" value="C"> <b>C.</b> $(E):\dfrac{x^2}{4}+\dfrac{y^2}{3}=1$</label><label><input type="radio" name="P1_Cau_9" value="D"> <b>D.</b> $(E):\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 10:</b> Trong mặt phẳng $Oxy$, viết phương trình chính tắc của elip $(E)$ biết $(E)$ có tiêu điểm $F_1(-2;0)$ và qua $A_1(-3;0)$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_10" value="A"> <b>A.</b> $(E):\dfrac{x^2}{4}+\dfrac{y^2}{9}=1$</label><label><input type="radio" name="P1_Cau_10" value="B"> <b>B.</b> $(E):\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$</label><label><input type="radio" name="P1_Cau_10" value="C"> <b>C.</b> $(E):\dfrac{x^2}{9}+\dfrac{y^2}{5}=1$</label><label><input type="radio" name="P1_Cau_10" value="D"> <b>D.</b> $(E):\dfrac{x^2}{5}+\dfrac{y^2}{4}=1$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 11:</b> Trong mặt phẳng $Oxy$, tính góc giữa đường thẳng <div class="center"><div class="tp">$\sqrt{3}x-y+1=0$ và trục hoành.</div></div></div></div><div class="options"><label><input type="radio" name="P1_Cau_11" value="A"> <b>A.</b> $45^{\circ}$</label><label><input type="radio" name="P1_Cau_11" value="B"> <b>B.</b> $135^{\circ}$</label><label><input type="radio" name="P1_Cau_11" value="C"> <b>C.</b> $60^{\circ}$</label><label><input type="radio" name="P1_Cau_11" value="D"> <b>D.</b> $120^{\circ}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 12:</b> Tìm góc giữa hai đường thẳng <div class="center"><div class="tp">$\Delta_1\colon x+\sqrt{3}y=0$ và $\Delta_2\colon x+10=0$.</div></div></div></div><div class="options"><label><input type="radio" name="P1_Cau_12" value="A"> <b>A.</b> $30^\circ$</label><label><input type="radio" name="P1_Cau_12" value="B"> <b>B.</b> $60^\circ$</label><label><input type="radio" name="P1_Cau_12" value="C"> <b>C.</b> $45^\circ$</label><label><input type="radio" name="P1_Cau_12" value="D"> <b>D.</b> $125^\circ$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 13:</b> Tính góc tạo bởi hai đường thẳng $ d_1\colon2x-y-10=0$ và $ d_2
+	\colon x-3y+9=0$</div></div><div class="options"><label><input type="radio" name="P1_Cau_13" value="A"> <b>A.</b> $60^\circ$</label><label><input type="radio" name="P1_Cau_13" value="B"> <b>B.</b> $30^\circ$</label><label><input type="radio" name="P1_Cau_13" value="C"> <b>C.</b> $135^\circ$</label><label><input type="radio" name="P1_Cau_13" value="D"> <b>D.</b> $45^\circ$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 14:</b> Tìm côsin góc giữa 2 đường thẳng <div class="center"><div class="tp">$\Delta_1\colon 10x+5y-1=0$ và $\Delta_2\colon \left\{\begin{aligned}x=2+t\\
+		y=1-t\end{aligned}\right.$.</div></div></div></div><div class="options"><label><input type="radio" name="P1_Cau_14" value="A"> <b>A.</b> $\dfrac{3}{10}$</label><label><input type="radio" name="P1_Cau_14" value="B"> <b>B.</b> $\dfrac{3}{5}$</label><label><input type="radio" name="P1_Cau_14" value="C"> <b>C.</b> $\dfrac{\sqrt{10}}{10}$</label><label><input type="radio" name="P1_Cau_14" value="D"> <b>D.</b> $\dfrac{3\sqrt{10}}{10}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 15:</b> Xác định tất cả các giá trị của tham số $m$ để hai đường thẳng $d\colon 2x-3y+4=0$ và $d'\colon \left\{\begin{aligned}&amp;x=2-3t \\&amp; y=1-4mt\end{aligned}\right.$ vuông góc với nhau.</div></div><div class="options"><label><input type="radio" name="P1_Cau_15" value="A"> <b>A.</b> $m=-\dfrac{9}{8}$</label><label><input type="radio" name="P1_Cau_15" value="B"> <b>B.</b> $m=-\dfrac{1}{2}$</label><label><input type="radio" name="P1_Cau_15" value="C"> <b>C.</b> $m=\dfrac{1}{2}$</label><label><input type="radio" name="P1_Cau_15" value="D"> <b>D.</b> $m=\pm \dfrac{9}{8}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 16:</b> Viết phương trình chính tắc của các hypebol biết độ dài trục thực là $10$, độ dài trục ảo là $20$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_16" value="A"> <b>A.</b> $\dfrac{x^2}{5}-\dfrac{y^2}{10}=1$</label><label><input type="radio" name="P1_Cau_16" value="B"> <b>B.</b> $\dfrac{x^2}{5}+\dfrac{y^2}{10}=1$</label><label><input type="radio" name="P1_Cau_16" value="C"> <b>C.</b> $\dfrac{x^2}{25}+\dfrac{y^2}{100}=1$</label><label><input type="radio" name="P1_Cau_16" value="D"> <b>D.</b> $\dfrac{x^2}{25}-\dfrac{y^2}{100}=1$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 17:</b> Viết phương trình chính tắc của hypebol có tiêu cự bằng $10$ và độ dài trục ảo bằng $6$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_17" value="A"> <b>A.</b> $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$</label><label><input type="radio" name="P1_Cau_17" value="B"> <b>B.</b> $\dfrac{x^2}{9}-\dfrac{y^2}{16}=1$</label><label><input type="radio" name="P1_Cau_17" value="C"> <b>C.</b> $\dfrac{x^2}{9}+\dfrac{y^2}{16}=1$</label><label><input type="radio" name="P1_Cau_17" value="D"> <b>D.</b> $\dfrac{x^2}{16}-\dfrac{y^2}{9}=1$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 18:</b> Phương trình chính tắc của hypebol có hai đỉnh là $(-4;0)$, $(4,0)$ và hai tiêu điểm là $(-5;0)$, $(5;0)$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_18" value="A"> <b>A.</b> $\dfrac{x^2}{16}-\dfrac{y^2}{25}=1$</label><label><input type="radio" name="P1_Cau_18" value="B"> <b>B.</b> $\dfrac{x^2}{16}-\dfrac{y^2}{9}=1$</label><label><input type="radio" name="P1_Cau_18" value="C"> <b>C.</b> $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$</label><label><input type="radio" name="P1_Cau_18" value="D"> <b>D.</b> $\dfrac{x^2}{4}+\dfrac{y^2}{3}=1$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 19:</b> Viết phương trình chính tắc của hypebol $(H)$, biết $N\left(\sqrt{10};2\right)$ nằm trên $(H)$ và hoành độ một giao điểm của $(H)$ với trục $Ox$ bằng $3$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_19" value="A"> <b>A.</b> $\dfrac{x^2}{9}+\dfrac{y^2}{36}=1$</label><label><input type="radio" name="P1_Cau_19" value="B"> <b>B.</b> $\dfrac{x^2}{36}-\dfrac{y^2}{9}=1$</label><label><input type="radio" name="P1_Cau_19" value="C"> <b>C.</b> $\dfrac{x^2}{9}-\dfrac{y^2}{36}=1$</label><label><input type="radio" name="P1_Cau_19" value="D"> <b>D.</b> $\dfrac{x^2}{36}+\dfrac{y^2}{9}=1$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 20:</b> Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(2;2),B(5;-2)$. Tìm điểm $M$ thuộc trục hoành sao cho $\widehat{AMB}=90^\circ$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_20" value="A"> <b>A.</b> $M(1;6)$</label><label><input type="radio" name="P1_Cau_20" value="B"> <b>B.</b> $M(6;0)$</label><label><input type="radio" name="P1_Cau_20" value="C"> <b>C.</b> $M(0;6)$</label><label><input type="radio" name="P1_Cau_20" value="D"> <b>D.</b> $M(0;1)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 21:</b> Trong mặt phẳng tọa độ $Oxy$, tìm điểm $M$ thuộc trục hoành để khoảng cách từ đó đến điểm $N(-1;4)$ bằng $2\sqrt{5}$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_21" value="A"> <b>A.</b> $M(1;0)$, $M(-3;0)$</label><label><input type="radio" name="P1_Cau_21" value="B"> <b>B.</b> $M(1;0)$</label><label><input type="radio" name="P1_Cau_21" value="C"> <b>C.</b> $M(3;0)$</label><label><input type="radio" name="P1_Cau_21" value="D"> <b>D.</b> $M(1;0)$, $M(3;0)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 22:</b> Trong hệ trục $\left(O; \overrightarrow{i}, \overrightarrow{j}\right)$, tọa độ của véc-tơ $\overrightarrow{i} -\overrightarrow{j}$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_22" value="A"> <b>A.</b> $(-1;1)$</label><label><input type="radio" name="P1_Cau_22" value="B"> <b>B.</b> $(1;0)$</label><label><input type="radio" name="P1_Cau_22" value="C"> <b>C.</b> $(0;1)$</label><label><input type="radio" name="P1_Cau_22" value="D"> <b>D.</b> $(1;-1)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 23:</b> Trong mặt phẳng tọa độ $Oxy$, cho hai véc-tơ $\overrightarrow{OA} =2\overrightarrow{i} -\overrightarrow{j}$ và $\overrightarrow{OB} =5\overrightarrow{i} +2\overrightarrow{j}$. Tính tọa độ của véc-tơ $\overrightarrow{AB}$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_23" value="A"> <b>A.</b> $\overrightarrow{AB} =(-3;-3) $</label><label><input type="radio" name="P1_Cau_23" value="B"> <b>B.</b> $\overrightarrow{AB} =(2;-1) $</label><label><input type="radio" name="P1_Cau_23" value="C"> <b>C.</b> $\overrightarrow{AB} =(3;3)$</label><label><input type="radio" name="P1_Cau_23" value="D"> <b>D.</b> $\overrightarrow{AB} =(7;1)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 24:</b> Trong mặt phẳng $Oxy$, cho tam giác $EHF$ có $E(-1;3)$, $H(3;-4)$, $F(4;2)$. Tìm tọa độ trọng tâm $G$ của tam giác $EHF$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_24" value="A"> <b>A.</b> $G\left(\dfrac{8}{3};\dfrac{1}{3}\right)$</label><label><input type="radio" name="P1_Cau_24" value="B"> <b>B.</b> $G\left(2;\dfrac{1}{3}\right)$</label><label><input type="radio" name="P1_Cau_24" value="C"> <b>C.</b> $G\left(\dfrac{8}{3};3\right)$</label><label><input type="radio" name="P1_Cau_24" value="D"> <b>D.</b> $G(2;3)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 25:</b> Trong mặt phẳng tọa độ $Oxy$. Khẳng định nào dưới đây <b>sai</b>?</div></div><div class="options"><label><input type="radio" name="P1_Cau_25" value="A"> <b>A.</b> Điểm $A$ nằm trên trục tung thì có hoành độ bằng $0$</label><label><input type="radio" name="P1_Cau_25" value="B"> <b>B.</b> Tọa độ của điểm $A$ là tọa độ của vectơ $\overrightarrow{OA}$</label><label><input type="radio" name="P1_Cau_25" value="C"> <b>C.</b> Điểm $A$ nằm ở góc phần tư thứ hai thì có hoành độ dương</label><label><input type="radio" name="P1_Cau_25" value="D"> <b>D.</b> Điểm $A$ nằm trên trục hoành thì có tung độ bằng $0$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 26:</b> Trong mặt phẳng tọa độ $Oxy$, cho hình bình hành $OABC$ có $B(-6;12)$. Tìm tọa độ tâm $I$ của hình bình hành $OABC$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_26" value="A"> <b>A.</b> $I(1;-4)$</label><label><input type="radio" name="P1_Cau_26" value="B"> <b>B.</b> $I(-3;6)$</label><label><input type="radio" name="P1_Cau_26" value="C"> <b>C.</b> $I(3;-6)$</label><label><input type="radio" name="P1_Cau_26" value="D"> <b>D.</b> $I(-1;4)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 27:</b> Trong mặt phẳng $Oxy$, cho $\triangle MNP$ có $M(1;-1)$, $N(5;-3)$ và $P$ thuộc trục $Oy$, trọng tâm $G$ của $\triangle MNP$ nằm trên trục $Ox$. Tọa độ điểm $P$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_27" value="A"> <b>A.</b> $ (0;2) $</label><label><input type="radio" name="P1_Cau_27" value="B"> <b>B.</b> $ (2;4) $</label><label><input type="radio" name="P1_Cau_27" value="C"> <b>C.</b> $ (2;0) $</label><label><input type="radio" name="P1_Cau_27" value="D"> <b>D.</b> $ (0;4) $</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 28:</b> Trong mặt phẳng tọa độ $Oxy$, cho hình bình hành $OABC$ có đỉnh $C$ nằm trên trục $Ox$. Khẳng định nào dưới đây đúng?</div></div><div class="options"><label><input type="radio" name="P1_Cau_28" value="A"> <b>A.</b> $A$ và $B$ có tung độ bằng nhau</label><label><input type="radio" name="P1_Cau_28" value="B"> <b>B.</b> $B$ và $C$ có hoành độ bằng nhau</label><label><input type="radio" name="P1_Cau_28" value="C"> <b>C.</b> $B$ và $C$ có tung độ bằng nhau</label><label><input type="radio" name="P1_Cau_28" value="D"> <b>D.</b> $A$ và $B$ có hoành độ bằng nhau</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 29:</b> Trong mặt phẳng tọa độ $Oxy$, cho các điểm $A(1;4)$, $B(-3;2)$, $C(-3;-5)$, $M(x;y)$ thỏa mãn $\overrightarrow{MA}+\overrightarrow{MB}-2\overrightarrow{AC}=\overrightarrow{0}$. Khẳng định nào sau đây đúng?</div></div><div class="options"><label><input type="radio" name="P1_Cau_29" value="A"> <b>A.</b> $y=-2x$</label><label><input type="radio" name="P1_Cau_29" value="B"> <b>B.</b> $y=\dfrac{1}{3}x$</label><label><input type="radio" name="P1_Cau_29" value="C"> <b>C.</b> $y=\dfrac{1}{4}x$</label><label><input type="radio" name="P1_Cau_29" value="D"> <b>D.</b> $y=4x$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 30:</b> Trong mặt phẳng tọa độ $Oxy$, cho $\overrightarrow{a}=(1;2)$, $\overrightarrow{b}=(-2;1)$, $\overrightarrow{c}=(3;-1)$. Tính tọa độ của véc-tơ $\overrightarrow{x}=2\overrightarrow{a}+\overrightarrow{b}-\overrightarrow{c}$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_30" value="A"> <b>A.</b> $(3;6)$</label><label><input type="radio" name="P1_Cau_30" value="B"> <b>B.</b> $(-3;6)$</label><label><input type="radio" name="P1_Cau_30" value="C"> <b>C.</b> $(-3;-6)$</label><label><input type="radio" name="P1_Cau_30" value="D"> <b>D.</b> $(3;-6)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 31:</b> Trong hệ tọa độ $Oxy$, cho điểm $A(-1;1)$, $B(1;3)$, $C(-2;0)$. Khẳng định nào sau đây là <b>sai</b>?</div></div><div class="options"><label><input type="radio" name="P1_Cau_31" value="A"> <b>A.</b> $A$, $B$, $C$ thẳng hàng</label><label><input type="radio" name="P1_Cau_31" value="B"> <b>B.</b> $\overrightarrow{AB}=2\overrightarrow{AC}$</label><label><input type="radio" name="P1_Cau_31" value="C"> <b>C.</b> $\overrightarrow{BA}=\dfrac{2}{3}\overrightarrow{BC}$</label><label><input type="radio" name="P1_Cau_31" value="D"> <b>D.</b> $\overrightarrow{BA}+2\overrightarrow{CA}=\overrightarrow{0}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 32:</b> Trong mặt phẳng tọa độ $Oxy$, cho $\overrightarrow{a}=(1;2)$, $\overrightarrow{b}=(3;4)$ và $\overrightarrow{c}=(1;4)$. Tìm giá trị của $k$ thỏa mãn $\overrightarrow{c}=k\overrightarrow{a}-\overrightarrow{b}$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_32" value="A"> <b>A.</b> $k=2$</label><label><input type="radio" name="P1_Cau_32" value="B"> <b>B.</b> $k=4$</label><label><input type="radio" name="P1_Cau_32" value="C"> <b>C.</b> $k=-4$</label><label><input type="radio" name="P1_Cau_32" value="D"> <b>D.</b> $k=-2$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 33:</b> Cho ba véc-tơ $\overrightarrow{a}=(2;1)$, $\overrightarrow{b}=(3;4)$, $\overrightarrow{c}=(7;2)$. Giá trị của $k$, $h$ để $\overrightarrow{c}=k\overrightarrow{a}+h\overrightarrow{b}$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_33" value="A"> <b>A.</b> $k=4{,}4;h=-0{,}6$</label><label><input type="radio" name="P1_Cau_33" value="B"> <b>B.</b> $k=3{,4};h=-0{,}2$</label><label><input type="radio" name="P1_Cau_33" value="C"> <b>C.</b> $k=4{,}6; h=-5{,}1$</label><label><input type="radio" name="P1_Cau_33" value="D"> <b>D.</b> $k=2{,}5;h=-1{,}3$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 34:</b> Trong mặt phẳng tọa độ $Oxy$, cho điểm $A(2;1)$ và đường thẳng $d\colon 2x+y-7=0$. Gọi $H(a;b)$ là hình chiếu vuông góc của $A$ trên $d$. Tính $a+b$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_34" value="A"> <b>A.</b> $3$</label><label><input type="radio" name="P1_Cau_34" value="B"> <b>B.</b> $\dfrac{21}{5}$</label><label><input type="radio" name="P1_Cau_34" value="C"> <b>C.</b> $\dfrac{7}{5}$</label><label><input type="radio" name="P1_Cau_34" value="D"> <b>D.</b> $\dfrac{14}{5}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 35:</b> Cho điểm $M(1;2)$ và đường thẳng $d\colon 2x+y-5=0$. Tọa độ của điểm đối xứng với điểm $M$ qua $d$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_35" value="A"> <b>A.</b> $(-2;6)$</label><label><input type="radio" name="P1_Cau_35" value="B"> <b>B.</b> $\left(0;\dfrac{3}{2}\right)$</label><label><input type="radio" name="P1_Cau_35" value="C"> <b>C.</b> $\left(\dfrac{9}{5};\dfrac{12}{5}\right)$</label><label><input type="radio" name="P1_Cau_35" value="D"> <b>D.</b> $(3;-5)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 36:</b> Trong mặt phẳng $Oxy$, cho hai điểm $A\left(3;-1\right)$ và $B\left(0;3\right)$. Tìm điểm $M$ thuộc trục hoành sao cho khoảng cách từ $M$ đến đường thẳng $AB$ bằng $1$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_36" value="A"> <b>A.</b> $\left[\begin{aligned}
+		&amp; M\left(\dfrac{7}{2};0\right) \\
+		&amp; M\left(1;0\right) \\\end{aligned}\right.$</label><label><input type="radio" name="P1_Cau_36" value="B"> <b>B.</b> $\left[\begin{aligned}
+		&amp; M\left(\dfrac{14}{3};0\right) \\
+		&amp; M\left(\dfrac{4}{3};0\right) \\\end{aligned}\right.$</label><label><input type="radio" name="P1_Cau_36" value="C"> <b>C.</b> $\left[\begin{aligned}
+		&amp; M\left(-\dfrac{7}{2};0\right) \\
+		&amp; M\left(-1;0\right) \\\end{aligned}\right.$</label><label><input type="radio" name="P1_Cau_36" value="D"> <b>D.</b> $\left[\begin{aligned}
+		&amp; M\left(-\dfrac{14}{3};0\right) \\
+		&amp; M\left(-\dfrac{4}{3};0\right) \\\end{aligned}\right.$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 37:</b> Trong mặt phẳng $Oxy$, cho hai điểm $A\left(1;1\right)$, $B\left(4;-3\right)$ và đường thẳng $d\colon x-2y-1=0$. Tìm điểm $M$ thuộc $d$ có tọa độ nguyên và thỏa mãn khoảng cách từ $M$ đến đường thẳng $AB$ bằng&nbsp;$6$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_37" value="A"> <b>A.</b> $M\left(3;-\dfrac{27}{11}\right)$</label><label><input type="radio" name="P1_Cau_37" value="B"> <b>B.</b> $M\left(3;7\right)$</label><label><input type="radio" name="P1_Cau_37" value="C"> <b>C.</b> $M\left(-43;-27\right)$</label><label><input type="radio" name="P1_Cau_37" value="D"> <b>D.</b> $M\left(7;3\right)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 38:</b> Tính khoảng cách từ điểm $M\left(2;0\right)$ đến đường thẳng $\Delta\colon \left\{\begin{aligned}&amp; x=1+3t\\ &amp; y=2+4t\end{aligned}\right.$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_38" value="A"> <b>A.</b> $\dfrac{10}{\sqrt{5}}$</label><label><input type="radio" name="P1_Cau_38" value="B"> <b>B.</b> $\dfrac{2}{5}$</label><label><input type="radio" name="P1_Cau_38" value="C"> <b>C.</b> $2$</label><label><input type="radio" name="P1_Cau_38" value="D"> <b>D.</b> $\dfrac{\sqrt{5}}{2}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 39:</b> Tính khoảng cách $d$ giữa hai đường thẳng $\Delta_1\colon 7x+y-3=0$ và $\Delta_2\colon 7x+y+12=0$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_39" value="A"> <b>A.</b> $d=9$</label><label><input type="radio" name="P1_Cau_39" value="B"> <b>B.</b> $d=\dfrac{3\sqrt{2}}{2}$</label><label><input type="radio" name="P1_Cau_39" value="C"> <b>C.</b> $d=15$</label><label><input type="radio" name="P1_Cau_39" value="D"> <b>D.</b> $d=\dfrac{9}{\sqrt{50}}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 40:</b> Cho hai đường thẳng song song <div class="center"><div class="tp">$d_1\colon 5x-7y+4=0$, $d_2\colon 5x-7y+6=0$.</div></div> Khoảng cách giữa $d_1$ và $d_2$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_40" value="A"> <b>A.</b> $\dfrac{4}{\sqrt{74}}$</label><label><input type="radio" name="P1_Cau_40" value="B"> <b>B.</b> $\dfrac{10}{\sqrt{74}}$</label><label><input type="radio" name="P1_Cau_40" value="C"> <b>C.</b> $\dfrac{6}{\sqrt{74}}$</label><label><input type="radio" name="P1_Cau_40" value="D"> <b>D.</b> $\dfrac{2}{\sqrt{74}}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 41:</b> Trong mặt phẳng $Oxy$, cho đường thẳng <div class="center"><div class="tp">$d\colon 21x-11y-10=0.$</div></div> Trong các điểm $M\left(21;-3\right)$, $N\left(0;4\right)$, $P\left(-19;5\right)$ và $Q\left(1;5\right)$ điểm nào gần đường thẳng $d$ nhất?</div></div><div class="options"><label><input type="radio" name="P1_Cau_41" value="A"> <b>A.</b> $Q$</label><label><input type="radio" name="P1_Cau_41" value="B"> <b>B.</b> $P$</label><label><input type="radio" name="P1_Cau_41" value="C"> <b>C.</b> $N$</label><label><input type="radio" name="P1_Cau_41" value="D"> <b>D.</b> $M$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 42:</b> Tính khoảng cách từ giao điểm của hai đường thẳng <div class="center"><div class="tp">$x-3y+4=0$ và $2x+3y-1=0$</div></div> đến đường thẳng $\Delta\colon 3x+y+4=0$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_42" value="A"> <b>A.</b> $\dfrac{\sqrt{10}}{5}$</label><label><input type="radio" name="P1_Cau_42" value="B"> <b>B.</b> $2\sqrt{10}$</label><label><input type="radio" name="P1_Cau_42" value="C"> <b>C.</b> $\dfrac{3\sqrt{10}}{5}$</label><label><input type="radio" name="P1_Cau_42" value="D"> <b>D.</b> $2$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 43:</b> Trong mặt phẳng tọa độ $Oxy$, cho hai véc-tơ $\overrightarrow{a}=4\overrightarrow{i}+6\overrightarrow{j}$ và $\overrightarrow{b}=3\overrightarrow{i}-7\overrightarrow{j}$. Tính tích vô hướng $\overrightarrow{a}\cdot\overrightarrow{b}$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_43" value="A"> <b>A.</b> $\overrightarrow{a}\cdot\overrightarrow{b}=30$</label><label><input type="radio" name="P1_Cau_43" value="B"> <b>B.</b> $\overrightarrow{a}\cdot\overrightarrow{b}=43$</label><label><input type="radio" name="P1_Cau_43" value="C"> <b>C.</b> $\overrightarrow{a}\cdot\overrightarrow{b}=3$</label><label><input type="radio" name="P1_Cau_43" value="D"> <b>D.</b> $\overrightarrow{a}\cdot\overrightarrow{b}=-30$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 44:</b> Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A(3;-1)$, $B(2;10)$, $C(-4;2)$. Tính tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AC}$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_44" value="A"> <b>A.</b> $\overrightarrow{AB}\cdot\overrightarrow{AC}=-26$</label><label><input type="radio" name="P1_Cau_44" value="B"> <b>B.</b> $\overrightarrow{AB}\cdot\overrightarrow{AC}=26$</label><label><input type="radio" name="P1_Cau_44" value="C"> <b>C.</b> $\overrightarrow{AB}\cdot\overrightarrow{AC}=-40$</label><label><input type="radio" name="P1_Cau_44" value="D"> <b>D.</b> $\overrightarrow{AB}\cdot\overrightarrow{AC}=40$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 45:</b> Trong hệ tọa độ $(O;\overrightarrow{i};\overrightarrow{j})$, cho véc-tơ $\overrightarrow{a}=-\dfrac{3}{5}\overrightarrow{i}-\dfrac{4}{5}\overrightarrow{j}$. Độ dài của véc-tơ $\overrightarrow{a}$ bằng</div></div><div class="options"><label><input type="radio" name="P1_Cau_45" value="A"> <b>A.</b> $\dfrac{7}{5}$</label><label><input type="radio" name="P1_Cau_45" value="B"> <b>B.</b> $\dfrac{1}{5}$</label><label><input type="radio" name="P1_Cau_45" value="C"> <b>C.</b> $1$</label><label><input type="radio" name="P1_Cau_45" value="D"> <b>D.</b> $\dfrac{6}{5}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 46:</b> Trong mặt phẳng tọa độ $Oxy$, cho hai véc-tơ $\overrightarrow{a}=(4;3)$ và $\overrightarrow{b}=(1;7)$. Tính góc $\alpha $ giữa hai véc-tơ $\overrightarrow{a}$ và $\overrightarrow{b}$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_46" value="A"> <b>A.</b> $\alpha =45^\circ$</label><label><input type="radio" name="P1_Cau_46" value="B"> <b>B.</b> $\alpha =90^\circ$</label><label><input type="radio" name="P1_Cau_46" value="C"> <b>C.</b> $\alpha =30^\circ$</label><label><input type="radio" name="P1_Cau_46" value="D"> <b>D.</b> $\alpha =60^\circ$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 47:</b> Trong mặt phẳng tọa độ $Oxy$, cho hai véc-tơ $\overrightarrow{a}=(-1;1)$ và $\overrightarrow{b}=(2;0)$. Tính cosin của góc giữa hai véc-tơ $\overrightarrow{a}$ và $\overrightarrow{b}$</div></div><div class="options"><label><input type="radio" name="P1_Cau_47" value="A"> <b>A.</b> $\cos \left(\overrightarrow{a},\overrightarrow{b}\right)=\dfrac{1}{\sqrt{2}}$</label><label><input type="radio" name="P1_Cau_47" value="B"> <b>B.</b> $\cos \left(\overrightarrow{a},\overrightarrow{b}\right)=\dfrac{1}{2}$</label><label><input type="radio" name="P1_Cau_47" value="C"> <b>C.</b> $\cos \left(\overrightarrow{a},\overrightarrow{b}\right)=-\dfrac{\sqrt{2}}{2}$</label><label><input type="radio" name="P1_Cau_47" value="D"> <b>D.</b> $\cos \left(\overrightarrow{a},\overrightarrow{b}\right)=-\dfrac{1}{2\sqrt{2}}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 48:</b> Trong mặt phẳng tọa độ $Oxy$, cho ba véc-tơ <div class="center"><div class="tp">$\overrightarrow{a}=(1;2)$, $\overrightarrow{b}=(4;3)$ và $\overrightarrow{c}=(2;3)$.</div></div> Tính $P=\overrightarrow{a}\cdot (\overrightarrow{b}+\overrightarrow{c})$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_48" value="A"> <b>A.</b> $P=18$</label><label><input type="radio" name="P1_Cau_48" value="B"> <b>B.</b> $P=28$</label><label><input type="radio" name="P1_Cau_48" value="C"> <b>C.</b> $P=0$</label><label><input type="radio" name="P1_Cau_48" value="D"> <b>D.</b> $P=20$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 49:</b> Trong mặt phẳng tọa độ $Oxy$, cho hai véc-tơ <div class="center"><div class="tp">$\overrightarrow{u}=\dfrac{1}{2}\overrightarrow{i}-5\overrightarrow{j}$ và $\overrightarrow{v}=k\overrightarrow{i}-4\overrightarrow{j}$.</div></div> Tìm $k$ để véc-tơ $\overrightarrow{u}$ và véc-tơ $\overrightarrow{v}$ có độ dài bằng nhau.</div></div><div class="options"><label><input type="radio" name="P1_Cau_49" value="A"> <b>A.</b> $k=\pm \dfrac{\sqrt{37}}{2}$</label><label><input type="radio" name="P1_Cau_49" value="B"> <b>B.</b> $k=\dfrac{5}{8}$</label><label><input type="radio" name="P1_Cau_49" value="C"> <b>C.</b> $k=\dfrac{37}{4}$</label><label><input type="radio" name="P1_Cau_49" value="D"> <b>D.</b> $k=\dfrac{\sqrt{37}}{2}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 50:</b> Trong mặt phẳng tọa độ $Oxy$ cho hai điểm $M(1;-2)$ và $N(-3;4)$. Tính độ dài $MN$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_50" value="A"> <b>A.</b> $MN=3\sqrt{6}$</label><label><input type="radio" name="P1_Cau_50" value="B"> <b>B.</b> $MN=2\sqrt{13}$</label><label><input type="radio" name="P1_Cau_50" value="C"> <b>C.</b> $MN=6$</label><label><input type="radio" name="P1_Cau_50" value="D"> <b>D.</b> $MN=4$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 51:</b> Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(6;0)$, $B(3;1)$, $C(-1;-1)$. Tính số đo góc $B$ của tam giác đã cho</div></div><div class="options"><label><input type="radio" name="P1_Cau_51" value="A"> <b>A.</b> $\widehat{B}=15^{\circ}$</label><label><input type="radio" name="P1_Cau_51" value="B"> <b>B.</b> $\widehat{B}=60^{\circ}$</label><label><input type="radio" name="P1_Cau_51" value="C"> <b>C.</b> $\widehat{B}=120^{\circ}$</label><label><input type="radio" name="P1_Cau_51" value="D"> <b>D.</b> $\widehat{B}=135^{\circ}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 52:</b> Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1;4)$, $B(3;2)$, $C(5;4)$. Tính chu vi $P$ của tam giác đã cho.</div></div><div class="options"><label><input type="radio" name="P1_Cau_52" value="A"> <b>A.</b> $P=4+2\sqrt{2}$</label><label><input type="radio" name="P1_Cau_52" value="B"> <b>B.</b> $P=4+4\sqrt{2}$</label><label><input type="radio" name="P1_Cau_52" value="C"> <b>C.</b> $P=8+8\sqrt{2}$</label><label><input type="radio" name="P1_Cau_52" value="D"> <b>D.</b> $P=2+2\sqrt{2}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 53:</b> Đường thẳng đi qua điểm $C(3;-2)$ và có hệ số góc $k=\dfrac{2}{3}$ có phương trình là</div></div><div class="options"><label><input type="radio" name="P1_Cau_53" value="A"> <b>A.</b> $2x+3y=0$</label><label><input type="radio" name="P1_Cau_53" value="B"> <b>B.</b> $2x-3y-12=0$</label><label><input type="radio" name="P1_Cau_53" value="C"> <b>C.</b> $2x-3y-9=0$</label><label><input type="radio" name="P1_Cau_53" value="D"> <b>D.</b> $3x-2y-13=0$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 54:</b> Trong mặt phẳng $Oxy$, phương trình tổng quát của đường thẳng đi qua hai điểm $A\left(3;-1\right)$ và $B\left(1;5\right)$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_54" value="A"> <b>A.</b> $-x+3y+6=0$</label><label><input type="radio" name="P1_Cau_54" value="B"> <b>B.</b> $3x-y+6=0$</label><label><input type="radio" name="P1_Cau_54" value="C"> <b>C.</b> $3x-y+10=0$</label><label><input type="radio" name="P1_Cau_54" value="D"> <b>D.</b> $3x+y-8=0$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 55:</b> Trong mặt phẳng $Oxy$, đường thẳng cắt hai trục tọa độ tại $A\left(-2;0\right)$ và $B\left(0;3\right)$ có phương trình là</div></div><div class="options"><label><input type="radio" name="P1_Cau_55" value="A"> <b>A.</b> $3x-2y+6=0$</label><label><input type="radio" name="P1_Cau_55" value="B"> <b>B.</b> $3x-2y-6=0$</label><label><input type="radio" name="P1_Cau_55" value="C"> <b>C.</b> $2x-3y+4=0$</label><label><input type="radio" name="P1_Cau_55" value="D"> <b>D.</b> $2x+3y-4=0$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 56:</b> Đường thẳng $d$ có phương trình tổng quát $4x+5y-8=0$. Phương trình tham số của $d$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_56" value="A"> <b>A.</b> $\left\{\begin{aligned}
+			&amp;x=2+4t\\
+			&amp;y=5t\\
+	\end{aligned}\right. $</label><label><input type="radio" name="P1_Cau_56" value="B"> <b>B.</b> $\left\{\begin{aligned}
+		&amp;x=2+5t\\
+		&amp;y=-4t\\
+	\end{aligned}\right. $</label><label><input type="radio" name="P1_Cau_56" value="C"> <b>C.</b> $\left\{\begin{aligned}
+		&amp;x=2+5t\\
+		&amp;y=4t\\
+	\end{aligned}\right. $</label><label><input type="radio" name="P1_Cau_56" value="D"> <b>D.</b> $\left\{\begin{aligned}
+		&amp;x=-5t\\
+		&amp;y=4t\\
+	\end{aligned}\right. $</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 57:</b> Trong mặt phẳng với hệ tọa độ $Oxy$, cho ba điểm $A\left(2;0\right),B\left(0;3\right)$ và $C\left(-3;-1\right)$. Viết phương trình tham số của đường thẳng đi qua điểm $B$ và song song với $AC$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_57" value="A"> <b>A.</b> $\left\{\begin{array}{l}
+			x=5t\\
+			y=3+t
+	\end{array}\right.$</label><label><input type="radio" name="P1_Cau_57" value="B"> <b>B.</b> $\left\{\begin{array}{l}
+		x=3+5t\\
+		y=t
+	\end{array}\right.$</label><label><input type="radio" name="P1_Cau_57" value="C"> <b>C.</b> $\left\{\begin{array}{l}
+		x=t\\
+		y=3-5t
+	\end{array}\right.$</label><label><input type="radio" name="P1_Cau_57" value="D"> <b>D.</b> $\left\{\begin{array}{l}
+		x=5\\
+		y=1+3t
+	\end{array}\right.$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 58:</b> Trong mặt phẳng toạ độ $Oxy$, cho hai điểm $A(1;-2),B(3;6)$. Phương trình tổng quát của đường trung trực của đoạn thẳng $AB$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_58" value="A"> <b>A.</b> $x+4y+10=0$</label><label><input type="radio" name="P1_Cau_58" value="B"> <b>B.</b> $4x-y-6=0$</label><label><input type="radio" name="P1_Cau_58" value="C"> <b>C.</b> $x+4y-10=0$</label><label><input type="radio" name="P1_Cau_58" value="D"> <b>D.</b> $2x+8y+5=0$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 59:</b> Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1;2)$, $B(3;1)$, $C(5;4)$. Phương trình nào sau đây là phương trình đường cao kẻ từ $A$ của tam giác $ABC$?</div></div><div class="options"><label><input type="radio" name="P1_Cau_59" value="A"> <b>A.</b> $2x+3y+8=0$</label><label><input type="radio" name="P1_Cau_59" value="B"> <b>B.</b> $2x+3y-8=0$</label><label><input type="radio" name="P1_Cau_59" value="C"> <b>C.</b> $3x-2y+1=0$</label><label><input type="radio" name="P1_Cau_59" value="D"> <b>D.</b> $2x+3y-2=0$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 60:</b> Cho tam giác $ABC$ với $A(1;1),~B(0;-2)$ và $C(4;2)$. Phương trình tổng quát của đường trung tuyến kẻ từ $B$ của tam giác $ABC$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_60" value="A"> <b>A.</b> $3x+y-2=0$</label><label><input type="radio" name="P1_Cau_60" value="B"> <b>B.</b> $5x-3y+1=0$</label><label><input type="radio" name="P1_Cau_60" value="C"> <b>C.</b> $x+y+7=0$</label><label><input type="radio" name="P1_Cau_60" value="D"> <b>D.</b> $-7x+5y+10=0$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 61:</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ với $A(2;4)$; $B(2;1)$; $C(5;0)$. Trung tuyến $CM$ đi qua điểm nào dưới đây?</div></div><div class="options"><label><input type="radio" name="P1_Cau_61" value="A"> <b>A.</b> $(-7;-6)$</label><label><input type="radio" name="P1_Cau_61" value="B"> <b>B.</b> $(-1;5)$</label><label><input type="radio" name="P1_Cau_61" value="C"> <b>C.</b> $\left(10;-\dfrac{5}{2}\right)$</label><label><input type="radio" name="P1_Cau_61" value="D"> <b>D.</b> $\left(14;\dfrac{9}{2}\right)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 62:</b> Đường thẳng đi qua điểm $M\left(5;-3\right)$ và cắt hai trục tọa độ tại hai điểm $A$ và $B$ sao cho $M$ là trung điểm của $AB$ có phương trình là</div></div><div class="options"><label><input type="radio" name="P1_Cau_62" value="A"> <b>A.</b> $3x+5y-30=0$</label><label><input type="radio" name="P1_Cau_62" value="B"> <b>B.</b> $3x-5y-30=0$</label><label><input type="radio" name="P1_Cau_62" value="C"> <b>C.</b> $3x+5y+30=0$</label><label><input type="radio" name="P1_Cau_62" value="D"> <b>D.</b> $5x-3y-34=0$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 63:</b> Trong mặt phẳng $Oxy$, viết phương trình tham số của đường thẳng $d$ đi qua điểm $M(4;-7)$ và song song với trục $Ox$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_63" value="A"> <b>A.</b> $\left\{\begin{aligned}
+		&amp; x=-7+t \\
+		&amp; y=4\end{aligned}\right.$</label><label><input type="radio" name="P1_Cau_63" value="B"> <b>B.</b> $\left\{\begin{aligned}
+		&amp; x=t \\
+		&amp; y=-7\end{aligned}\right.$</label><label><input type="radio" name="P1_Cau_63" value="C"> <b>C.</b> $\left\{\begin{aligned}
+		&amp; x=4 \\
+		&amp; y=-7+t\end{aligned}\right.$</label><label><input type="radio" name="P1_Cau_63" value="D"> <b>D.</b> $\left\{\begin{aligned}
+		&amp; x=1+4t \\
+		&amp; y=-7t\end{aligned}\right.$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 64:</b> Trong mặt phẳng $Oxy$, viết phương trình đường thẳng $d$ đi qua điểm $I(4;-1)$ và vuông góc với đường thẳng $\Delta\colon x+y-2017=0$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_64" value="A"> <b>A.</b> $4x-y+5=0$</label><label><input type="radio" name="P1_Cau_64" value="B"> <b>B.</b> $x-y+5=0$</label><label><input type="radio" name="P1_Cau_64" value="C"> <b>C.</b> $x-y-5=0$</label><label><input type="radio" name="P1_Cau_64" value="D"> <b>D.</b> $4x-y-5=0$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 65:</b> Cho đường thẳng $d_1\colon 2x+y+15=0$ và $d_2\colon x-2y-3=0$. Khẳng định nào sau đây đúng?</div></div><div class="options"><label><input type="radio" name="P1_Cau_65" value="A"> <b>A.</b> $d_1$ và $d_2$ song song với nhau</label><label><input type="radio" name="P1_Cau_65" value="B"> <b>B.</b> $d_1$ và $d_2$ cắt nhau và không vuông góc với nhau</label><label><input type="radio" name="P1_Cau_65" value="C"> <b>C.</b> $d_1$ và $d_2$ vuông góc với nhau</label><label><input type="radio" name="P1_Cau_65" value="D"> <b>D.</b> $d_1$ và $d_2$ trùng nhau với nhau</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 66:</b> Trong mặt phẳng $Oxy$, đường thẳng $ \Delta\colon 3x-2y-7=0$ cắt đường thẳng nào sau đây?</div></div><div class="options"><label><input type="radio" name="P1_Cau_66" value="A"> <b>A.</b> $d_4\colon 6x-4y-14=0$</label><label><input type="radio" name="P1_Cau_66" value="B"> <b>B.</b> $d_2\colon 3x-2y=0$</label><label><input type="radio" name="P1_Cau_66" value="C"> <b>C.</b> $d_1\colon 3x+2y=0$</label><label><input type="radio" name="P1_Cau_66" value="D"> <b>D.</b> $d_3\colon -3x+2y-7=0$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 67:</b> Trong mặt phẳng $Oxy$, đường thẳng nào sau đây song song với đường thẳng $2x+3y-1=0$?</div></div><div class="options"><label><input type="radio" name="P1_Cau_67" value="A"> <b>A.</b> $4x-6y-2=0$</label><label><input type="radio" name="P1_Cau_67" value="B"> <b>B.</b> $x-2y+5=0$</label><label><input type="radio" name="P1_Cau_67" value="C"> <b>C.</b> $2x-3y+3=0$</label><label><input type="radio" name="P1_Cau_67" value="D"> <b>D.</b> $2x+3y+1=0$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 68:</b> Một gương lõm có mặt cắt hình parabol (hình bên), có tiêu điểm cách đỉnh $5$ cm. Cho biết bề sâu của gương là $45$ cm, Tính khoảng cách $AB$.</div><div class="tp"><div class="center"><div class="tp">ypcjpatwjjqiuyf <div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="113.641pt" height="127.012pt" viewBox="0 0 113.641 127.012" version="1.2"><defs><g><symbol overflow="visible" id="f1_glyph0-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f1_glyph0-1"><path style="stroke:none;" d="M 3.297 -2.984 C 3.359 -3.25 3.594 -4.156 4.281 -4.156 C 4.328 -4.156 4.562 -4.156 4.781 -4.031 C 4.5 -3.969 4.297 -3.734 4.297 -3.484 C 4.297 -3.328 4.406 -3.141 4.672 -3.141 C 4.891 -3.141 5.219 -3.328 5.219 -3.719 C 5.219 -4.234 4.625 -4.375 4.297 -4.375 C 3.719 -4.375 3.375 -3.844 3.25 -3.625 C 3 -4.266 2.469 -4.375 2.188 -4.375 C 1.156 -4.375 0.594 -3.094 0.594 -2.844 C 0.594 -2.75 0.688 -2.75 0.719 -2.75 C 0.797 -2.75 0.828 -2.766 0.844 -2.859 C 1.172 -3.906 1.828 -4.156 2.172 -4.156 C 2.359 -4.156 2.703 -4.062 2.703 -3.484 C 2.703 -3.188 2.531 -2.516 2.172 -1.141 C 2 -0.531 1.656 -0.109 1.219 -0.109 C 1.172 -0.109 0.938 -0.109 0.734 -0.234 C 0.984 -0.281 1.203 -0.5 1.203 -0.766 C 1.203 -1.031 0.984 -1.125 0.828 -1.125 C 0.531 -1.125 0.281 -0.859 0.281 -0.547 C 0.281 -0.094 0.781 0.109 1.219 0.109 C 1.875 0.109 2.219 -0.578 2.25 -0.641 C 2.375 -0.281 2.734 0.109 3.328 0.109 C 4.344 0.109 4.906 -1.172 4.906 -1.422 C 4.906 -1.516 4.812 -1.516 4.781 -1.516 C 4.703 -1.516 4.672 -1.469 4.656 -1.406 C 4.328 -0.344 3.656 -0.109 3.344 -0.109 C 2.953 -0.109 2.797 -0.422 2.797 -0.766 C 2.797 -0.984 2.859 -1.203 2.969 -1.625 Z M 3.297 -2.984 " /></symbol><symbol overflow="visible" id="f1_glyph0-2"><path style="stroke:none;" d="M 4.812 -3.766 C 4.844 -3.906 4.844 -3.922 4.844 -4 C 4.844 -4.172 4.703 -4.266 4.562 -4.266 C 4.453 -4.266 4.297 -4.203 4.219 -4.062 C 4.188 -4 4.109 -3.703 4.078 -3.516 C 4 -3.266 3.938 -3 3.875 -2.734 L 3.438 -0.953 C 3.391 -0.797 2.969 -0.109 2.312 -0.109 C 1.812 -0.109 1.703 -0.547 1.703 -0.906 C 1.703 -1.359 1.875 -1.984 2.203 -2.844 C 2.359 -3.25 2.406 -3.359 2.406 -3.562 C 2.406 -4 2.094 -4.375 1.594 -4.375 C 0.656 -4.375 0.281 -2.938 0.281 -2.844 C 0.281 -2.75 0.391 -2.75 0.406 -2.75 C 0.5 -2.75 0.516 -2.766 0.562 -2.922 C 0.828 -3.859 1.219 -4.156 1.562 -4.156 C 1.641 -4.156 1.812 -4.156 1.812 -3.844 C 1.812 -3.594 1.719 -3.328 1.641 -3.141 C 1.25 -2.094 1.062 -1.531 1.062 -1.062 C 1.062 -0.188 1.688 0.109 2.281 0.109 C 2.656 0.109 3 -0.062 3.281 -0.344 C 3.141 0.172 3.031 0.656 2.625 1.188 C 2.375 1.516 2 1.812 1.547 1.812 C 1.406 1.812 0.953 1.781 0.797 1.391 C 0.953 1.391 1.078 1.391 1.219 1.281 C 1.312 1.188 1.422 1.062 1.422 0.875 C 1.422 0.562 1.141 0.531 1.047 0.531 C 0.828 0.531 0.5 0.688 0.5 1.172 C 0.5 1.656 0.938 2.031 1.547 2.031 C 2.562 2.031 3.578 1.125 3.859 0.016 Z M 4.812 -3.766 " /></symbol><symbol overflow="visible" id="f1_glyph0-3"><path style="stroke:none;" d="M 7.312 -4.312 C 7.312 -5.906 6.266 -6.969 4.797 -6.969 C 2.656 -6.969 0.484 -4.734 0.484 -2.422 C 0.484 -0.781 1.594 0.219 3.016 0.219 C 5.109 0.219 7.312 -1.953 7.312 -4.312 Z M 3.078 -0.047 C 2.094 -0.047 1.406 -0.844 1.406 -2.141 C 1.406 -2.578 1.547 -4.031 2.297 -5.188 C 2.984 -6.219 3.953 -6.719 4.734 -6.719 C 5.547 -6.719 6.438 -6.172 6.438 -4.703 C 6.438 -3.984 6.172 -2.438 5.188 -1.219 C 4.719 -0.625 3.906 -0.047 3.078 -0.047 Z M 3.078 -0.047 " /></symbol><symbol overflow="visible" id="f1_glyph0-4"><path style="stroke:none;" d="M 1.766 -1.141 C 1.375 -0.469 0.984 -0.344 0.547 -0.312 C 0.438 -0.297 0.344 -0.297 0.344 -0.109 C 0.344 -0.047 0.391 0 0.469 0 C 0.734 0 1.047 -0.031 1.328 -0.031 C 1.656 -0.031 2 0 2.312 0 C 2.375 0 2.5 0 2.5 -0.188 C 2.5 -0.297 2.406 -0.312 2.344 -0.312 C 2.109 -0.328 1.875 -0.406 1.875 -0.656 C 1.875 -0.766 1.938 -0.875 2.016 -1.016 L 2.766 -2.281 L 5.25 -2.281 C 5.266 -2.078 5.406 -0.734 5.406 -0.641 C 5.406 -0.344 4.891 -0.312 4.703 -0.312 C 4.562 -0.312 4.453 -0.312 4.453 -0.109 C 4.453 0 4.578 0 4.594 0 C 5 0 5.438 -0.031 5.828 -0.031 C 6.078 -0.031 6.703 0 6.953 0 C 7.016 0 7.125 0 7.125 -0.203 C 7.125 -0.312 7.031 -0.312 6.906 -0.312 C 6.297 -0.312 6.297 -0.375 6.266 -0.656 L 5.656 -6.844 C 5.641 -7.047 5.641 -7.078 5.469 -7.078 C 5.312 -7.078 5.266 -7.016 5.219 -6.906 Z M 2.953 -2.594 L 4.906 -5.859 L 5.219 -2.594 Z M 2.953 -2.594 " /></symbol><symbol overflow="visible" id="f1_glyph0-5"><path style="stroke:none;" d="M 1.578 -0.766 C 1.484 -0.391 1.469 -0.312 0.688 -0.312 C 0.516 -0.312 0.422 -0.312 0.422 -0.109 C 0.422 0 0.5 0 0.688 0 L 4.219 0 C 5.781 0 6.938 -1.172 6.938 -2.141 C 6.938 -2.844 6.375 -3.422 5.406 -3.531 C 6.438 -3.719 7.484 -4.453 7.484 -5.391 C 7.484 -6.125 6.828 -6.75 5.641 -6.75 L 2.312 -6.75 C 2.125 -6.75 2.031 -6.75 2.031 -6.562 C 2.031 -6.453 2.109 -6.453 2.297 -6.453 C 2.328 -6.453 2.516 -6.453 2.688 -6.422 C 2.859 -6.406 2.953 -6.406 2.953 -6.266 C 2.953 -6.234 2.938 -6.203 2.906 -6.078 Z M 3.078 -3.625 L 3.688 -6.078 C 3.781 -6.422 3.797 -6.453 4.219 -6.453 L 5.5 -6.453 C 6.375 -6.453 6.578 -5.859 6.578 -5.438 C 6.578 -4.562 5.734 -3.625 4.516 -3.625 Z M 2.625 -0.312 C 2.5 -0.312 2.469 -0.312 2.406 -0.312 C 2.312 -0.328 2.281 -0.344 2.281 -0.422 C 2.281 -0.438 2.281 -0.469 2.328 -0.641 L 3.016 -3.406 L 4.891 -3.406 C 5.828 -3.406 6.016 -2.672 6.016 -2.25 C 6.016 -1.266 5.141 -0.312 3.969 -0.312 Z M 2.625 -0.312 " /></symbol><symbol overflow="visible" id="f1_glyph1-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f1_glyph1-1"><path style="stroke:none;" d="M 2.906 -1.625 L 2.906 -0.766 C 2.906 -0.422 2.891 -0.312 2.156 -0.312 L 1.953 -0.312 L 1.953 0 C 2.359 -0.031 2.875 -0.031 3.281 -0.031 C 3.703 -0.031 4.219 -0.031 4.625 0 L 4.625 -0.312 L 4.422 -0.312 C 3.688 -0.312 3.672 -0.422 3.672 -0.766 L 3.672 -1.625 L 4.656 -1.625 L 4.656 -1.938 L 3.672 -1.938 L 3.672 -6.438 C 3.672 -6.641 3.672 -6.703 3.516 -6.703 C 3.422 -6.703 3.391 -6.703 3.312 -6.578 L 0.281 -1.938 L 0.281 -1.625 Z M 2.969 -1.938 L 0.547 -1.938 L 2.969 -5.625 Z M 2.969 -1.938 " /></symbol><symbol overflow="visible" id="f1_glyph1-2"><path style="stroke:none;" d="M 4.438 -1.984 C 4.438 -3.172 3.625 -4.156 2.562 -4.156 C 2.094 -4.156 1.656 -4 1.312 -3.656 L 1.312 -5.578 C 1.5 -5.516 1.828 -5.453 2.141 -5.453 C 3.359 -5.453 4.062 -6.344 4.062 -6.484 C 4.062 -6.531 4.031 -6.594 3.953 -6.594 C 3.953 -6.594 3.922 -6.594 3.875 -6.562 C 3.672 -6.469 3.188 -6.266 2.531 -6.266 C 2.141 -6.266 1.688 -6.344 1.219 -6.547 C 1.141 -6.578 1.125 -6.578 1.094 -6.578 C 1 -6.578 1 -6.5 1 -6.344 L 1 -3.406 C 1 -3.234 1 -3.156 1.141 -3.156 C 1.203 -3.156 1.219 -3.188 1.266 -3.25 C 1.375 -3.406 1.734 -3.938 2.547 -3.938 C 3.062 -3.938 3.297 -3.484 3.375 -3.297 C 3.547 -2.938 3.562 -2.547 3.562 -2.062 C 3.562 -1.719 3.562 -1.125 3.328 -0.703 C 3.078 -0.312 2.719 -0.062 2.266 -0.062 C 1.547 -0.062 0.984 -0.578 0.812 -1.172 C 0.844 -1.156 0.875 -1.141 0.984 -1.141 C 1.312 -1.141 1.469 -1.391 1.469 -1.625 C 1.469 -1.875 1.312 -2.109 0.984 -2.109 C 0.844 -2.109 0.5 -2.047 0.5 -1.594 C 0.5 -0.734 1.172 0.219 2.281 0.219 C 3.438 0.219 4.438 -0.734 4.438 -1.984 Z M 4.438 -1.984 " /></symbol></g></defs><g id="f1_surface1"><path style="fill-rule:nonzero;fill:rgb(80.000305%,93.566895%,98.745728%);fill-opacity:1;stroke-width:0.59776;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,67.83905%,93.728638%);stroke-opacity:1;stroke-miterlimit:10;" d="M 56.692 -42.519 C 56.692 -42.519 50.043 -39.96 47.638 -38.976 C 45.233 -37.992 41.556 -36.417 39.371 -35.433 C 37.186 -34.449 33.856 -32.874 31.891 -31.89 C 29.923 -30.906 26.947 -29.331 25.195 -28.347 C 23.447 -27.363 20.821 -25.788 19.29 -24.804 C 17.763 -23.82 15.483 -22.241 14.173 -21.261 C 12.862 -20.277 10.937 -18.699 9.842 -17.718 C 8.752 -16.734 7.173 -15.156 6.299 -14.175 C 5.425 -13.191 4.197 -11.613 3.544 -10.628 C 2.886 -9.648 2.012 -8.07 1.575 -7.085 C 1.138 -6.105 0.611 -4.527 0.394 -3.542 C 0.174 -2.558 0.001 -0.984 0.001 0.001 C 0.001 0.985 0.174 2.559 0.394 3.543 C 0.611 4.528 1.138 6.102 1.575 7.086 C 2.012 8.071 2.886 9.645 3.544 10.629 C 4.197 11.614 5.425 13.188 6.299 14.172 C 7.173 15.157 8.752 16.735 9.842 17.715 C 10.937 18.7 12.862 20.278 14.173 21.258 C 15.483 22.243 17.763 23.821 19.29 24.805 C 20.821 25.785 23.447 27.364 25.195 28.348 C 26.947 29.328 29.923 30.907 31.891 31.891 C 33.856 32.875 37.186 34.45 39.371 35.434 C 41.556 36.418 45.233 37.993 47.638 38.977 C 50.043 39.961 56.692 42.52 56.692 42.52 " transform="matrix(0.992281,0,0,-0.992281,18.979855,66.180198)" /><path style="fill-rule:nonzero;fill:rgb(100%,100%,100%);fill-opacity:1;stroke-width:0.59776;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,67.83905%,93.728638%);stroke-opacity:1;stroke-miterlimit:10;" d="M 56.692 42.52 C 48.866 42.52 42.52 23.483 42.52 0.001 C 42.52 -23.485 48.866 -42.519 56.692 -42.519 C 64.522 -42.519 70.868 -23.485 70.868 0.001 C 70.868 23.483 64.522 42.52 56.692 42.52 Z M 56.692 42.52 " transform="matrix(0.992281,0,0,-0.992281,18.979855,66.180198)" /><path style="fill:none;stroke-width:1.19553;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(19.607544%,58.772278%,74.90387%);stroke-opacity:1;stroke-miterlimit:10;" d="M 75.82 -24.175 L 75.82 -109.214" transform="matrix(0.992281,0,0,-0.992281,0,0)" /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 4.952 -66.695 L 102.175 -66.695" transform="matrix(0.992281,0,0,-0.992281,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 103.363 66.18 L 100.199 64.598 L 101.387 66.18 L 100.199 67.762 " /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-1" x="100.538" y="74.505" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 19.128 -116.3 L 19.128 -11.995" transform="matrix(0.992281,0,0,-0.992281,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 18.98 9.926 L 17.398 13.086 L 18.98 11.902 L 20.562 13.086 " /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-2" x="9.711" y="11.092" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-3" x="7.096" y="77.004" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-4" x="79.304" y="19.921" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph0-5" x="71.238" y="119.196" /></g><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 33.785 66.18 C 33.785 65.77 33.453 65.438 33.043 65.438 C 32.633 65.438 32.301 65.77 32.301 66.18 C 32.301 66.59 32.633 66.922 33.043 66.922 C 33.453 66.922 33.785 66.59 33.785 66.18 Z M 33.785 66.18 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(19.607544%,58.772278%,74.90387%);stroke-opacity:1;stroke-dasharray:2.98883,2.98883;stroke-miterlimit:10;" d="M 21.12 -20.632 L 73.828 -20.632" transform="matrix(0.992281,0,0,-0.992281,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(19.607544%,58.772278%,74.90387%);fill-opacity:1;" d="M 18.98 20.473 L 22.145 22.055 L 20.957 20.473 L 22.145 18.891 " /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(19.607544%,58.772278%,74.90387%);fill-opacity:1;" d="M 75.234 20.473 L 72.074 18.891 L 73.258 20.473 L 72.074 22.055 " /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f1_glyph1-1" x="42.165" y="16.404" /><use xlink:href="#f1_glyph1-2" x="47.107" y="16.404" /></g></g></svg></div></div></div></div></div><div class="options"><label><input type="radio" name="P1_Cau_68" value="A"> <b>A.</b> $AB=50$ cm</label><label><input type="radio" name="P1_Cau_68" value="B"> <b>B.</b> $AB=55$ cm</label><label><input type="radio" name="P1_Cau_68" value="C"> <b>C.</b> $AB=60$ cm</label><label><input type="radio" name="P1_Cau_68" value="D"> <b>D.</b> $AB=65$ cm</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 69:</b> Trong mặt phẳng $Oxy$, cho đường thẳng $d\colon \left\{\begin{aligned}&amp; x=3+5t \\&amp; y=-4-3t\end{aligned}\right.$. Tìm một véc-tơ pháp tuyến $\overrightarrow{n}$ của $d$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_69" value="A"> <b>A.</b> $\overrightarrow{n}=(3;-5)$</label><label><input type="radio" name="P1_Cau_69" value="B"> <b>B.</b> $\overrightarrow{n}=(3;5)$</label><label><input type="radio" name="P1_Cau_69" value="C"> <b>C.</b> $\overrightarrow{n}=(5;-3)$</label><label><input type="radio" name="P1_Cau_69" value="D"> <b>D.</b> $\overrightarrow{n}=(5;3)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 70:</b> Trong mặt phẳng $Oxy$, cho đường thẳng $d\colon \left\{\begin{aligned}&amp; x=-2-t \\&amp; y=4+3t\end{aligned}\right.$. Tìm một véc-tơ pháp tuyến $\overrightarrow{n}$ của $d$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_70" value="A"> <b>A.</b> $\overrightarrow{n}=(-2;4)$</label><label><input type="radio" name="P1_Cau_70" value="B"> <b>B.</b> $\overrightarrow{n}=(3;1)$</label><label><input type="radio" name="P1_Cau_70" value="C"> <b>C.</b> $\overrightarrow{n}=(4;2)$</label><label><input type="radio" name="P1_Cau_70" value="D"> <b>D.</b> $\overrightarrow{n}=(-1;3)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 71:</b> Trong mặt phẳng $Oxy$, cho đường thẳng $d\colon 3x-7y+1=0$. Tìm một véc-tơ chỉ phương $\overrightarrow{u}$ của $d$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_71" value="A"> <b>A.</b> $\overrightarrow{u}=(3;7)$</label><label><input type="radio" name="P1_Cau_71" value="B"> <b>B.</b> $\overrightarrow{u}=(3;-7)$</label><label><input type="radio" name="P1_Cau_71" value="C"> <b>C.</b> $\overrightarrow{u}=(7;-3)$</label><label><input type="radio" name="P1_Cau_71" value="D"> <b>D.</b> $\overrightarrow{u}=(7;3)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 72:</b> Trong mặt phẳng $Oxy$, cho đường thẳng $d\colon 8x+1=0$. Tìm một véc-tơ chỉ phương $\overrightarrow{u}$ của $d$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_72" value="A"> <b>A.</b> $\overrightarrow{u}=(8;1)$</label><label><input type="radio" name="P1_Cau_72" value="B"> <b>B.</b> $\overrightarrow{u}=(0;1)$</label><label><input type="radio" name="P1_Cau_72" value="C"> <b>C.</b> $\overrightarrow{u}=(1;0)$</label><label><input type="radio" name="P1_Cau_72" value="D"> <b>D.</b> $\overrightarrow{u}=(1;-8)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 73:</b> Trong mặt phẳng $Oxy$, véc-tơ nào dưới đây là một véc-tơ pháp tuyến của đường thẳng song song với trục $Oy?$</div></div><div class="options"><label><input type="radio" name="P1_Cau_73" value="A"> <b>A.</b> $\overrightarrow{n_4}=\left(1;0\right)$</label><label><input type="radio" name="P1_Cau_73" value="B"> <b>B.</b> $\overrightarrow{n_2}=\left(0;1\right)$</label><label><input type="radio" name="P1_Cau_73" value="C"> <b>C.</b> $\overrightarrow{n_3}=\left(-1;1\right)$</label><label><input type="radio" name="P1_Cau_73" value="D"> <b>D.</b> $\overrightarrow{n_1}=\left(1;1\right)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 74:</b> Cho $\overrightarrow{a}=(2;1)$, $\overrightarrow{b}=(-3;4)$, $\overrightarrow{c}=(-4;9)$. Hai số thực $m$, $n$ thỏa mãn $m\overrightarrow{a}+n\overrightarrow{b}=\overrightarrow{c}$. Tính $m^2+n^2$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_74" value="A"> <b>A.</b> $ 4 $</label><label><input type="radio" name="P1_Cau_74" value="B"> <b>B.</b> $ 5 $</label><label><input type="radio" name="P1_Cau_74" value="C"> <b>C.</b> $ 3 $</label><label><input type="radio" name="P1_Cau_74" value="D"> <b>D.</b> $ 1 $</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 75:</b> Tìm tất cả các giá trị của tham số $m$ sao cho hai đường thẳng $d\colon m^2x-6y+m+6=0$ và $d'\colon 3x-2y+1=0$ song song với nhau.</div></div><div class="options"><label><input type="radio" name="P1_Cau_75" value="A"> <b>A.</b> $m \in \varnothing$</label><label><input type="radio" name="P1_Cau_75" value="B"> <b>B.</b> $m=-3$</label><label><input type="radio" name="P1_Cau_75" value="C"> <b>C.</b> $\left[\begin{aligned}&amp;m=-3 \\&amp; m=3\end{aligned}\right.$</label><label><input type="radio" name="P1_Cau_75" value="D"> <b>D.</b> $m=3$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 76:</b> Với giá trị nào của $m$ thì hai đường thẳng $d_1\colon 2x-3y-10=0$ và $d_2\colon \left\{\begin{aligned}&amp; x=2-3t \\ &amp; y=1-4mt\end{aligned}\right.$ vuông góc?</div></div><div class="options"><label><input type="radio" name="P1_Cau_76" value="A"> <b>A.</b> $m=-\dfrac{5}{4}$</label><label><input type="radio" name="P1_Cau_76" value="B"> <b>B.</b> $m=\dfrac{9}{8}$</label><label><input type="radio" name="P1_Cau_76" value="C"> <b>C.</b> $m=-\dfrac{9}{8}$</label><label><input type="radio" name="P1_Cau_76" value="D"> <b>D.</b> $m=\dfrac{1}{2}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 77:</b> Trong mặt phẳng $Oxy$, cho đường thẳng $\Delta\colon \left\{\begin{aligned}&amp; x=1-t \\&amp; y=2+3t\end{aligned}\right.$ và điểm $A(1;-7)$. Gọi $M(a;b)$ là điểm thuộc đường thẳng $\Delta$ sao cho khoảng cách từ điểm $M$ đến điểm $A$ là nhỏ nhất. Tính tổng $a+b$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_77" value="A"> <b>A.</b> $-\dfrac{42}{5}$</label><label><input type="radio" name="P1_Cau_77" value="B"> <b>B.</b> $\dfrac{12}{5}$</label><label><input type="radio" name="P1_Cau_77" value="C"> <b>C.</b> $\dfrac{42}{5}$</label><label><input type="radio" name="P1_Cau_77" value="D"> <b>D.</b> $-\dfrac{12}{5}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 78:</b> Có hai giá trị của tham số $m$ để đường thẳng $x+my-3=0$ hợp với đường thẳng $x+y=0$ một góc $60^{\circ}$. Tổng của hai giá trị ấy bằng</div></div><div class="options"><label><input type="radio" name="P1_Cau_78" value="A"> <b>A.</b> $4$</label><label><input type="radio" name="P1_Cau_78" value="B"> <b>B.</b> $1$</label><label><input type="radio" name="P1_Cau_78" value="C"> <b>C.</b> $-1$</label><label><input type="radio" name="P1_Cau_78" value="D"> <b>D.</b> $-4$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 79:</b> Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(-4;1)$, $B(2;4)$, $C(2;-2)$. Tìm tọa độ tâm $I$ của đường tròn ngoại tiếp tam giác đã cho.</div></div><div class="options"><label><input type="radio" name="P1_Cau_79" value="A"> <b>A.</b> $I\left(\dfrac{1}{4};1 \right)$</label><label><input type="radio" name="P1_Cau_79" value="B"> <b>B.</b> $I\left(1;\dfrac{1}{4} \right)$</label><label><input type="radio" name="P1_Cau_79" value="C"> <b>C.</b> $I\left(-\dfrac{1}{4};1 \right)$</label><label><input type="radio" name="P1_Cau_79" value="D"> <b>D.</b> $I\left(1;-\dfrac{1}{4} \right)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 80:</b> Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(-3;0)$, $B(3;0)$ và $C(2;6)$. Gọi $H(a;b)$ là tọa độ trực tâm của tam giác đã cho. Tính $a+6b$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_80" value="A"> <b>A.</b> $a+6b=7$</label><label><input type="radio" name="P1_Cau_80" value="B"> <b>B.</b> $a+6b=6$</label><label><input type="radio" name="P1_Cau_80" value="C"> <b>C.</b> $a+6b=5$</label><label><input type="radio" name="P1_Cau_80" value="D"> <b>D.</b> $a+6b=8$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 81:</b> Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có ba điểm $M(1;-2)$, $N(3;0)$ và $P(0;1)$ lần lượt là trung điểm các cạnh $BC$, $CA$, $AB$. Tìm tọa độ đỉnh $A$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_81" value="A"> <b>A.</b> $A(-2;-1)$</label><label><input type="radio" name="P1_Cau_81" value="B"> <b>B.</b> $A(4;-3)$</label><label><input type="radio" name="P1_Cau_81" value="C"> <b>C.</b> $A(-2;3)$</label><label><input type="radio" name="P1_Cau_81" value="D"> <b>D.</b> $A(2;3)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 82:</b> Trong mặt phẳng $Oxy$, cho $\triangle ABC$ có $M\left(-\dfrac{5}{2};-1\right)$, $N\left(-\dfrac{3}{2};-\dfrac{7}{2}\right)$, $P\left(0;\dfrac{1}{2}\right)$ lần lượt là trung điểm của các cạnh $BC$, $CA$, $AB$. Tọa độ trọng tâm $G$ của $\triangle ABC$ là</div></div><div class="options"><label><input type="radio" name="P1_Cau_82" value="A"> <b>A.</b> $ G(4;-4) $</label><label><input type="radio" name="P1_Cau_82" value="B"> <b>B.</b> $ G\left(\dfrac{4}{3};-\dfrac{4}{3}\right) $</label><label><input type="radio" name="P1_Cau_82" value="C"> <b>C.</b> $ G\left(-\dfrac{4}{3};-\dfrac{4}{3}\right) $</label><label><input type="radio" name="P1_Cau_82" value="D"> <b>D.</b> $ G(-4;-4) $</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 83:</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(0;0)$, $B(1;-1)$, $C(3;3)$. Véc-tơ nào dưới đây là véc-tơ chỉ phương của đường phân giác trong góc $A$?</div></div><div class="options"><label><input type="radio" name="P1_Cau_83" value="A"> <b>A.</b> $\overrightarrow{u}_4=(0;1)$</label><label><input type="radio" name="P1_Cau_83" value="B"> <b>B.</b> $\overrightarrow{u}_2=(1;0)$</label><label><input type="radio" name="P1_Cau_83" value="C"> <b>C.</b> $\overrightarrow{u}_3=(1;-1)$</label><label><input type="radio" name="P1_Cau_83" value="D"> <b>D.</b> $\overrightarrow{u}_1=(-1;2)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 84:</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(1;3)$, $B(-1;-1)$, $C(1;1)$. Đường tròn ngoại tiếp tam giác $ABC$ có tâm $I(a;b)$. Giá trị $a+b$ bằng</div></div><div class="options"><label><input type="radio" name="P1_Cau_84" value="A"> <b>A.</b> $0$</label><label><input type="radio" name="P1_Cau_84" value="B"> <b>B.</b> $2$</label><label><input type="radio" name="P1_Cau_84" value="C"> <b>C.</b> $1$</label><label><input type="radio" name="P1_Cau_84" value="D"> <b>D.</b> $3$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 85:</b> Trong mặt phẳng $Oxy$, đường tròn $(C)$ đi qua hai điểm $A(1;1)$, $B(5;3)$ và có tâm $I$ thuộc trục hoành có phương trình là</div></div><div class="options"><label><input type="radio" name="P1_Cau_85" value="A"> <b>A.</b> $(x+4)^2+y^2=10$</label><label><input type="radio" name="P1_Cau_85" value="B"> <b>B.</b> $(x-4)^2+y^2=\sqrt{10}$</label><label><input type="radio" name="P1_Cau_85" value="C"> <b>C.</b> $(x-4)^2+y^2=10$</label><label><input type="radio" name="P1_Cau_85" value="D"> <b>D.</b> $(x+4)^2+y^2=\sqrt{10}$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 86:</b> Trong mặt phẳng $Oxy$, viết phương trình tiếp tuyến với $(C): (x-1)^2+(y+2)^2=10$, biết tiếp tuyến song song với đường thẳng $d:x+3y-5=0$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_86" value="A"> <b>A.</b> $x+3y-1=0$</label><label><input type="radio" name="P1_Cau_86" value="B"> <b>B.</b> $x+3y+10=0$</label><label><input type="radio" name="P1_Cau_86" value="C"> <b>C.</b> $x+3y+5=0$</label><label><input type="radio" name="P1_Cau_86" value="D"> <b>D.</b> $x+3y+15=0$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 87:</b> Trong mặt phẳng $Oxy$, cho đường thẳng $d\colon x+2y-4=0$ và hai điểm $A(1;4)$, $B(9;0)$. Biết điểm $M(a,b)$ thuộc $d$ thỏa mãn $\left|\overrightarrow{MA}+3\overrightarrow{MB}\right|$ nhỏ nhất. Tính $a+b$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_87" value="A"> <b>A.</b> $a+b=4$</label><label><input type="radio" name="P1_Cau_87" value="B"> <b>B.</b> $a+b=5$</label><label><input type="radio" name="P1_Cau_87" value="C"> <b>C.</b> $a+b=10$</label><label><input type="radio" name="P1_Cau_87" value="D"> <b>D.</b> $a+b=-4$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 88:</b> Trong mặt phẳng $Oxy$, cho $A(-4;5)$, $B(-2;1)$. Tọa độ của điểm $M$ trên trục tung sao cho $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|$ ngắn nhất là</div></div><div class="options"><label><input type="radio" name="P1_Cau_88" value="A"> <b>A.</b> $M(0;2)$</label><label><input type="radio" name="P1_Cau_88" value="B"> <b>B.</b> $M(0;-3)$</label><label><input type="radio" name="P1_Cau_88" value="C"> <b>C.</b> $M(0;3)$</label><label><input type="radio" name="P1_Cau_88" value="D"> <b>D.</b> $M(0;-2)$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 89:</b> Mặt Trăng và các vệ tinh của Trái Đất chuyển động theo quỹ đạo là các đường elip mà tâm Trái Đất là một tiêu điểm. Biết độ dài trục lớn và độ dài trục bé của quỹ đạo Mặt Trăng là $768\,796$km và $767\,726$km. Tính khoảng cách lớn nhất và khoảng cách bé nhất giữa tâm Trái Đất và tâm Mặt Trăng.</div></div><div class="options"><label><input type="radio" name="P1_Cau_89" value="A"> <b>A.</b> $404\,672$ và $364\,124$</label><label><input type="radio" name="P1_Cau_89" value="B"> <b>B.</b> $363\,598$ và $404\,164$</label><label><input type="radio" name="P1_Cau_89" value="C"> <b>C.</b> $363\,589$ và $404\,137$</label><label><input type="radio" name="P1_Cau_89" value="D"> <b>D.</b> $406\,472$ và $364\,142$</label></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 90:</b> Trong bản vẽ thiết kế, vòm của ô thoáng trong hình bên là nửa nằm phía trên trục hoành của elip có phương trình $$
+	\frac{x^2}{16}+\frac{y^2}{4}=1
+	$$</div><div class="tp"><div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="206.159pt" height="120.663pt" viewBox="0 0 206.159 120.663" version="1.2"><defs><g><symbol overflow="visible" id="f2_glyph0-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f2_glyph0-1"><path style="stroke:none;" d="M 5.641 -4.859 C 5.266 -4.781 5.125 -4.5 5.125 -4.281 C 5.125 -3.984 5.344 -3.891 5.516 -3.891 C 5.875 -3.891 6.125 -4.203 6.125 -4.531 C 6.125 -5.031 5.547 -5.25 5.047 -5.25 C 4.328 -5.25 3.922 -4.531 3.812 -4.312 C 3.531 -5.203 2.797 -5.25 2.578 -5.25 C 1.375 -5.25 0.719 -3.688 0.719 -3.422 C 0.719 -3.375 0.781 -3.328 0.859 -3.328 C 0.953 -3.328 0.969 -3.391 1 -3.438 C 1.406 -4.766 2.203 -5.016 2.547 -5.016 C 3.078 -5.016 3.188 -4.516 3.188 -4.234 C 3.188 -3.969 3.125 -3.688 2.969 -3.125 L 2.578 -1.484 C 2.391 -0.781 2.047 -0.125 1.422 -0.125 C 1.359 -0.125 1.062 -0.125 0.812 -0.281 C 1.234 -0.359 1.328 -0.719 1.328 -0.859 C 1.328 -1.094 1.156 -1.234 0.922 -1.234 C 0.641 -1.234 0.328 -0.984 0.328 -0.609 C 0.328 -0.109 0.891 0.125 1.406 0.125 C 1.969 0.125 2.375 -0.328 2.625 -0.828 C 2.828 -0.125 3.422 0.125 3.859 0.125 C 5.078 0.125 5.719 -1.438 5.719 -1.703 C 5.719 -1.766 5.672 -1.812 5.594 -1.812 C 5.484 -1.812 5.484 -1.75 5.438 -1.656 C 5.125 -0.609 4.422 -0.125 3.891 -0.125 C 3.484 -0.125 3.25 -0.422 3.25 -0.922 C 3.25 -1.172 3.297 -1.375 3.484 -2.156 L 3.906 -3.781 C 4.078 -4.484 4.484 -5.016 5.031 -5.016 C 5.062 -5.016 5.391 -5.016 5.641 -4.859 Z M 5.641 -4.859 " /></symbol><symbol overflow="visible" id="f2_glyph0-2"><path style="stroke:none;" d="M 3.125 1.328 C 2.812 1.781 2.344 2.188 1.766 2.188 C 1.625 2.188 1.047 2.172 0.875 1.625 C 0.906 1.625 0.969 1.625 0.984 1.625 C 1.344 1.625 1.578 1.328 1.578 1.047 C 1.578 0.781 1.359 0.672 1.172 0.672 C 0.984 0.672 0.578 0.828 0.578 1.406 C 0.578 2.016 1.078 2.422 1.766 2.422 C 2.953 2.422 4.156 1.328 4.484 0.016 L 5.656 -4.625 C 5.672 -4.688 5.688 -4.766 5.688 -4.828 C 5.688 -5.016 5.547 -5.125 5.375 -5.125 C 5.266 -5.125 5.016 -5.078 4.922 -4.734 L 4.031 -1.219 C 3.984 -1.016 3.984 -0.984 3.875 -0.859 C 3.641 -0.531 3.25 -0.125 2.672 -0.125 C 2.016 -0.125 1.953 -0.781 1.953 -1.094 C 1.953 -1.781 2.281 -2.688 2.594 -3.547 C 2.719 -3.891 2.797 -4.062 2.797 -4.297 C 2.797 -4.797 2.438 -5.25 1.859 -5.25 C 0.766 -5.25 0.328 -3.531 0.328 -3.422 C 0.328 -3.375 0.375 -3.328 0.453 -3.328 C 0.562 -3.328 0.578 -3.375 0.625 -3.531 C 0.906 -4.531 1.359 -5.016 1.828 -5.016 C 1.922 -5.016 2.125 -5.016 2.125 -4.625 C 2.125 -4.312 2 -3.969 1.828 -3.516 C 1.234 -1.953 1.234 -1.562 1.234 -1.281 C 1.234 -0.141 2.047 0.125 2.641 0.125 C 2.984 0.125 3.422 0.016 3.828 -0.422 L 3.844 -0.422 C 3.672 0.281 3.547 0.75 3.125 1.328 Z M 3.125 1.328 " /></symbol><symbol overflow="visible" id="f2_glyph0-3"><path style="stroke:none;" d="M 3.344 -7.969 C 3.359 -8.016 3.375 -8.078 3.375 -8.141 C 3.375 -8.266 3.266 -8.266 3.234 -8.266 C 3.234 -8.266 2.641 -8.219 2.578 -8.203 C 2.375 -8.188 2.203 -8.172 1.984 -8.156 C 1.688 -8.125 1.609 -8.125 1.609 -7.906 C 1.609 -7.781 1.703 -7.781 1.875 -7.781 C 2.453 -7.781 2.469 -7.672 2.469 -7.562 C 2.469 -7.484 2.438 -7.391 2.422 -7.359 L 0.703 -0.469 C 0.656 -0.281 0.656 -0.266 0.656 -0.188 C 0.656 0.078 0.859 0.125 0.969 0.125 C 1.172 0.125 1.328 -0.031 1.391 -0.172 L 1.922 -2.328 C 1.984 -2.578 2.062 -2.828 2.125 -3.094 C 2.25 -3.594 2.25 -3.609 2.469 -3.953 C 2.703 -4.297 3.234 -5.016 4.156 -5.016 C 4.625 -5.016 4.797 -4.656 4.797 -4.172 C 4.797 -3.516 4.328 -2.219 4.078 -1.5 C 3.969 -1.219 3.906 -1.062 3.906 -0.844 C 3.906 -0.312 4.281 0.125 4.844 0.125 C 5.953 0.125 6.375 -1.625 6.375 -1.703 C 6.375 -1.766 6.328 -1.812 6.25 -1.812 C 6.141 -1.812 6.125 -1.781 6.078 -1.578 C 5.797 -0.625 5.359 -0.125 4.875 -0.125 C 4.766 -0.125 4.578 -0.125 4.578 -0.516 C 4.578 -0.828 4.719 -1.203 4.766 -1.328 C 4.984 -1.906 5.516 -3.312 5.516 -4 C 5.516 -4.719 5.094 -5.25 4.188 -5.25 C 3.516 -5.25 2.922 -4.922 2.422 -4.312 Z M 3.344 -7.969 " /></symbol><symbol overflow="visible" id="f2_glyph0-4"><path style="stroke:none;" d="M 8.641 -5.219 C 8.641 -7.172 7.359 -8.375 5.688 -8.375 C 3.141 -8.375 0.578 -5.641 0.578 -2.891 C 0.578 -1.031 1.812 0.25 3.531 0.25 C 6.031 0.25 8.641 -2.359 8.641 -5.219 Z M 3.609 -0.031 C 2.625 -0.031 1.594 -0.734 1.594 -2.594 C 1.594 -3.672 1.984 -5.453 2.969 -6.641 C 3.828 -7.688 4.828 -8.125 5.625 -8.125 C 6.672 -8.125 7.688 -7.359 7.688 -5.641 C 7.688 -4.578 7.234 -2.922 6.438 -1.797 C 5.578 -0.578 4.484 -0.031 3.609 -0.031 Z M 3.609 -0.031 " /></symbol><symbol overflow="visible" id="f2_glyph1-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f2_glyph1-1"><path style="stroke:none;" d="M 5.656 -7.391 L 5.656 -7.672 L 2.781 -7.672 C 1.344 -7.672 1.328 -7.828 1.281 -8.047 L 1.016 -8.047 L 0.641 -5.672 L 0.906 -5.672 C 0.938 -5.875 1.047 -6.625 1.203 -6.75 C 1.297 -6.828 2.188 -6.828 2.359 -6.828 L 4.875 -6.828 L 3.625 -5.016 C 3.297 -4.547 2.094 -2.594 2.094 -0.359 C 2.094 -0.219 2.094 0.25 2.578 0.25 C 3.078 0.25 3.078 -0.219 3.078 -0.375 L 3.078 -0.969 C 3.078 -2.734 3.375 -4.125 3.922 -4.922 Z M 5.656 -7.391 " /></symbol><symbol overflow="visible" id="f2_glyph1-2"><path style="stroke:none;" d="M 1.531 -6.828 C 2.031 -6.656 2.453 -6.641 2.578 -6.641 C 3.922 -6.641 4.781 -7.625 4.781 -7.797 C 4.781 -7.844 4.766 -7.906 4.688 -7.906 C 4.672 -7.906 4.641 -7.906 4.531 -7.859 C 3.875 -7.578 3.297 -7.531 2.984 -7.531 C 2.203 -7.531 1.641 -7.781 1.422 -7.875 C 1.328 -7.906 1.312 -7.906 1.297 -7.906 C 1.203 -7.906 1.203 -7.828 1.203 -7.641 L 1.203 -4.109 C 1.203 -3.891 1.203 -3.828 1.344 -3.828 C 1.406 -3.828 1.422 -3.828 1.531 -3.984 C 1.875 -4.469 2.422 -4.75 3.031 -4.75 C 3.656 -4.75 3.969 -4.172 4.062 -3.969 C 4.266 -3.5 4.281 -2.922 4.281 -2.469 C 4.281 -2.016 4.281 -1.328 3.938 -0.797 C 3.672 -0.375 3.219 -0.078 2.688 -0.078 C 1.906 -0.078 1.125 -0.609 0.922 -1.469 C 0.969 -1.453 1.047 -1.438 1.109 -1.438 C 1.312 -1.438 1.625 -1.562 1.625 -1.969 C 1.625 -2.297 1.406 -2.484 1.109 -2.484 C 0.891 -2.484 0.578 -2.375 0.578 -1.922 C 0.578 -0.906 1.391 0.25 2.719 0.25 C 4.062 0.25 5.234 -0.875 5.234 -2.391 C 5.234 -3.812 4.281 -4.984 3.031 -4.984 C 2.359 -4.984 1.828 -4.688 1.531 -4.359 Z M 1.531 -6.828 " /></symbol><symbol overflow="visible" id="f2_glyph2-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f2_glyph2-1"><path style="stroke:none;" d="M 4.312 -4.406 C 4.172 -4.406 3.734 -4.406 3.734 -3.922 C 3.734 -3.625 3.922 -3.422 4.219 -3.422 C 4.484 -3.422 4.719 -3.594 4.719 -3.938 C 4.719 -4.734 3.875 -5.312 2.922 -5.312 C 1.531 -5.312 0.422 -4.078 0.422 -2.578 C 0.422 -1.047 1.562 0.125 2.906 0.125 C 4.484 0.125 4.828 -1.312 4.828 -1.422 C 4.828 -1.531 4.75 -1.531 4.719 -1.531 C 4.609 -1.531 4.594 -1.484 4.562 -1.344 C 4.297 -0.5 3.656 -0.141 3.016 -0.141 C 2.281 -0.141 1.328 -0.781 1.328 -2.578 C 1.328 -4.562 2.328 -5.047 2.922 -5.047 C 3.375 -5.047 4.031 -4.875 4.312 -4.406 Z M 4.312 -4.406 " /></symbol><symbol overflow="visible" id="f2_glyph2-2"><path style="stroke:none;" d="M 8.531 -2.891 C 8.531 -4 8.531 -4.328 8.266 -4.719 C 7.922 -5.172 7.359 -5.25 6.953 -5.25 C 5.969 -5.25 5.469 -4.531 5.281 -4.078 C 5.109 -4.984 4.469 -5.25 3.719 -5.25 C 2.562 -5.25 2.109 -4.266 2.016 -4.031 L 2 -4.031 L 2 -5.25 L 0.375 -5.125 L 0.375 -4.781 C 1.188 -4.781 1.281 -4.688 1.281 -4.109 L 1.281 -0.875 C 1.281 -0.344 1.156 -0.344 0.375 -0.344 L 0.375 0 C 0.688 -0.031 1.328 -0.031 1.672 -0.031 C 2.016 -0.031 2.656 -0.031 2.969 0 L 2.969 -0.344 C 2.203 -0.344 2.062 -0.344 2.062 -0.875 L 2.062 -3.094 C 2.062 -4.344 2.875 -5.016 3.625 -5.016 C 4.359 -5.016 4.531 -4.406 4.531 -3.672 L 4.531 -0.875 C 4.531 -0.344 4.391 -0.344 3.625 -0.344 L 3.625 0 C 3.922 -0.031 4.578 -0.031 4.906 -0.031 C 5.25 -0.031 5.891 -0.031 6.203 0 L 6.203 -0.344 C 5.438 -0.344 5.297 -0.344 5.297 -0.875 L 5.297 -3.094 C 5.297 -4.344 6.125 -5.016 6.859 -5.016 C 7.594 -5.016 7.766 -4.406 7.766 -3.672 L 7.766 -0.875 C 7.766 -0.344 7.625 -0.344 6.859 -0.344 L 6.859 0 C 7.172 -0.031 7.812 -0.031 8.141 -0.031 C 8.484 -0.031 9.125 -0.031 9.438 0 L 9.438 -0.344 C 8.844 -0.344 8.547 -0.344 8.531 -0.703 Z M 8.531 -2.891 " /></symbol></g><clipPath id="f2_clip1"><path d="M 31 42 L 162 42 L 162 82 L 31 82 Z M 31 42 " /></clipPath><clipPath id="f2_clip2"><path d="M 161.27 81.238 C 161.27 59.723 132.199 42.277 96.34 42.277 C 60.477 42.277 31.406 59.723 31.406 81.238 Z M 161.27 81.238 " /></clipPath></defs><g id="f2_surface1"><path style="fill-rule:nonzero;fill:rgb(84.999084%,84.999084%,84.999084%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,50%,50%);stroke-opacity:1;stroke-miterlimit:10;" d="M 85.039 -14.174 C 85.039 21.051 46.966 49.608 0.002 49.608 C -46.966 49.608 -85.039 21.051 -85.039 -14.174 Z M 85.039 -14.174 " transform="matrix(0.995937,0,0,-0.995937,96.338001,78.414732)" /><path style="fill-rule:nonzero;fill:rgb(100%,100%,100%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,50%,50%);stroke-opacity:1;stroke-miterlimit:10;" d="M 70.868 -5.671 C 70.868 19.772 39.137 40.395 0.002 40.395 C -39.138 40.395 -70.868 19.772 -70.868 -5.671 Z M 70.868 -5.671 " transform="matrix(0.995937,0,0,-0.995937,96.338001,78.414732)" /><g clip-path="url(#f2_clip1)"><g clip-path="url(#f2_clip2)"><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,67.83905%,93.728638%);fill-opacity:1;" d="M 82.223 79.828 L 29.031 42.582 L 31.406 81.238 Z M 90.691 79.828 L 37.504 42.582 L 90.691 36.066 Z M 110.453 79.828 L 163.645 42.582 L 161.27 79.828 Z M 101.984 79.828 L 155.176 42.582 L 101.984 36.066 Z M 101.984 79.828 " /></g></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 3.185 -84.405 L 192.881 -84.405" transform="matrix(0.995937,0,0,-0.995937,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 4.213 -0.002 L 0.644 1.344 L 1.817 -0.002 L 0.644 -1.347 Z M 4.213 -0.002 " transform="matrix(0.995937,0,0,-0.995937,190.386064,84.060969)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f2_glyph0-1" x="191.835" y="93.271" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 96.733 -107.08 L 96.733 -13.767" transform="matrix(0.995937,0,0,-0.995937,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 4.216 -0.002 L 0.643 1.347 L 1.819 -0.002 L 0.643 -1.347 Z M 4.216 -0.002 " transform="matrix(0,-0.995937,-0.995937,0,96.338001,15.421216)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f2_glyph0-2" x="86.144" y="12.065" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 142.285 -52.181 L 142.285 -81.338" transform="matrix(0.995937,0,0,-0.995937,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 4.214 -0.001 L 0.645 1.344 L 1.817 -0.001 L 0.645 -1.347 Z M 4.214 -0.001 " transform="matrix(0,-0.995937,-0.995937,0,141.705649,53.681)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 4.215 0.001 L 0.642 1.347 L 1.818 0.001 L 0.642 -1.344 Z M 4.215 0.001 " transform="matrix(0,0.995937,0.995937,0,141.705649,79.298287)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f2_glyph0-3" x="145.788" y="70.625" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 142.285 -105.577 L 142.285 -84.405" transform="matrix(0.995937,0,0,-0.995937,0,0)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f2_glyph1-1" x="103.804" y="113.389" /><use xlink:href="#f2_glyph1-2" x="109.633" y="113.389" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f2_glyph2-1" x="119.347" y="113.389" /><use xlink:href="#f2_glyph2-2" x="124.528" y="113.389" /></g><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f2_glyph0-4" x="83.021" y="96.281" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 108.068 -102.047 L 99.796 -102.047" transform="matrix(0.995937,0,0,-0.995937,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 4.215 0.001 L 0.642 1.346 L 1.819 0.001 L 0.642 -1.345 Z M 4.215 0.001 " transform="matrix(-0.995937,0,0,0.995937,101.100662,101.632289)" /><path style="fill:none;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 130.946 -102.047 L 139.218 -102.047" transform="matrix(0.995937,0,0,-0.995937,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 4.215 -0.001 L 0.642 1.345 L 1.818 -0.001 L 0.642 -1.346 Z M 4.215 -0.001 " transform="matrix(0.995937,0,0,-0.995937,136.942968,101.632289)" /></g></svg></div></div></div></div><div class="tp">Biết rằng 1 đơn vị trên mặt phẳng toạ độ của bản vẽ thiết kế ứng với $30 \mathrm{~cm}$ trên thực tế. Tính chiều cao $h$ của ô thoáng tại điểm cách điểm chính giữa của đế ô thoáng $75 \mathrm{~cm}$.</div></div><div class="options"><label><input type="radio" name="P1_Cau_90" value="A"> <b>A.</b> $h=49{,}8$ cm</label><label><input type="radio" name="P1_Cau_90" value="B"> <b>B.</b> $h=46{,}8$ cm</label><label><input type="radio" name="P1_Cau_90" value="C"> <b>C.</b> $h=40{,}8$ cm</label><label><input type="radio" name="P1_Cau_90" value="D"> <b>D.</b> $h=66{,}8$ cm</label></div></div>
+<h3>PHẦN 4. Tự luận</h3>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 91:</b> Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(2;2)$, $B(4;2)$, $C(3;1)$. Tìm tọa độ điểm $M$ thỏa mãn $\overrightarrow{MA}-\overrightarrow{MB}+\overrightarrow{MC}=\overrightarrow{0}$.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 92:</b> Một đường thẳng đi qua điểm $M(5;-3)$ cắt trục $Ox$ và $Oy$ tại $A$ và $B$ sao cho $M$ là trung điểm của $AB$. Viết phương trình tổng quát của đường thẳng đó.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 93:</b> Cho đường tròn $(C)\colon x^2+y^2+2x-6y+5=0$. Viết phương trình tiếp tuyến của $(C)$ song song với đường thẳng $d:x+2y-15=0$.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 94:</b> Trong mặt phẳng $Oxy$, cho đường tròn $(\mathrm{C}): x^2+y^2+4x+4y-17=0$. Viết phương trình tiếp tuyến $\Delta$ của $(\mathrm{C})$ biết $\Delta$ vuông góc với đường thẳng $d\colon 3x-4y+1=0$.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 95:</b> Một chiếc đèn có mặt cắt ngang là hình parabol như hình bên. Hình parabol có chiều rộng giữa hai mép vành là $AB=40$cm và chiều sâu $h=30$cm ($h$ bằng khoảng cách từ $O$ đến $AB$). Bóng đèn nằm ở tiêu điểm $S$. Viết phương trình chính tắc của parabol&nbsp;đó.</div><div class="tp"><div class="center"><div class="tp">rouhrqkwhgogsdl <div class="table-responsive figure" style="text-align:center;margin:10px 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="131.981pt" height="183.271pt" viewBox="0 0 131.981 183.271" version="1.2"><defs><g><symbol overflow="visible" id="f3_glyph0-0"><path style="stroke:none;" d="" /></symbol><symbol overflow="visible" id="f3_glyph0-1"><path style="stroke:none;" d="M 3.312 -3 C 3.375 -3.25 3.609 -4.172 4.297 -4.172 C 4.344 -4.172 4.578 -4.172 4.797 -4.031 C 4.516 -3.984 4.312 -3.734 4.312 -3.5 C 4.312 -3.344 4.422 -3.156 4.688 -3.156 C 4.906 -3.156 5.234 -3.328 5.234 -3.734 C 5.234 -4.25 4.641 -4.391 4.312 -4.391 C 3.734 -4.391 3.391 -3.859 3.266 -3.625 C 3.016 -4.281 2.484 -4.391 2.188 -4.391 C 1.156 -4.391 0.594 -3.109 0.594 -2.859 C 0.594 -2.766 0.688 -2.766 0.719 -2.766 C 0.797 -2.766 0.828 -2.781 0.844 -2.875 C 1.188 -3.922 1.828 -4.172 2.172 -4.172 C 2.359 -4.172 2.703 -4.078 2.703 -3.5 C 2.703 -3.188 2.547 -2.531 2.172 -1.141 C 2.016 -0.531 1.672 -0.109 1.234 -0.109 C 1.172 -0.109 0.938 -0.109 0.734 -0.234 C 0.984 -0.281 1.203 -0.5 1.203 -0.781 C 1.203 -1.047 0.984 -1.125 0.828 -1.125 C 0.531 -1.125 0.281 -0.859 0.281 -0.547 C 0.281 -0.094 0.781 0.109 1.219 0.109 C 1.875 0.109 2.234 -0.578 2.266 -0.641 C 2.375 -0.281 2.734 0.109 3.328 0.109 C 4.359 0.109 4.922 -1.172 4.922 -1.422 C 4.922 -1.516 4.828 -1.516 4.797 -1.516 C 4.719 -1.516 4.688 -1.484 4.672 -1.406 C 4.344 -0.344 3.672 -0.109 3.359 -0.109 C 2.969 -0.109 2.812 -0.422 2.812 -0.766 C 2.812 -0.984 2.875 -1.203 2.969 -1.641 Z M 3.312 -3 " /></symbol><symbol overflow="visible" id="f3_glyph0-2"><path style="stroke:none;" d="M 4.828 -3.781 C 4.859 -3.922 4.859 -3.938 4.859 -4.016 C 4.859 -4.188 4.719 -4.281 4.578 -4.281 C 4.469 -4.281 4.312 -4.219 4.234 -4.062 C 4.203 -4.016 4.125 -3.703 4.094 -3.531 C 4.016 -3.281 3.953 -3 3.891 -2.734 L 3.438 -0.953 C 3.406 -0.797 2.969 -0.109 2.328 -0.109 C 1.812 -0.109 1.703 -0.547 1.703 -0.906 C 1.703 -1.375 1.875 -1.984 2.219 -2.859 C 2.375 -3.266 2.406 -3.375 2.406 -3.578 C 2.406 -4.016 2.094 -4.391 1.594 -4.391 C 0.656 -4.391 0.281 -2.953 0.281 -2.859 C 0.281 -2.766 0.391 -2.766 0.406 -2.766 C 0.5 -2.766 0.516 -2.781 0.562 -2.938 C 0.828 -3.875 1.234 -4.172 1.562 -4.172 C 1.641 -4.172 1.812 -4.172 1.812 -3.844 C 1.812 -3.609 1.719 -3.344 1.641 -3.156 C 1.25 -2.109 1.078 -1.531 1.078 -1.078 C 1.078 -0.188 1.703 0.109 2.281 0.109 C 2.672 0.109 3 -0.062 3.281 -0.344 C 3.156 0.172 3.031 0.672 2.641 1.188 C 2.375 1.531 2 1.812 1.547 1.812 C 1.406 1.812 0.969 1.781 0.797 1.406 C 0.953 1.406 1.078 1.406 1.219 1.281 C 1.312 1.188 1.422 1.062 1.422 0.875 C 1.422 0.562 1.156 0.531 1.047 0.531 C 0.828 0.531 0.5 0.688 0.5 1.172 C 0.5 1.672 0.938 2.031 1.547 2.031 C 2.562 2.031 3.594 1.125 3.875 0.016 Z M 4.828 -3.781 " /></symbol><symbol overflow="visible" id="f3_glyph0-3"><path style="stroke:none;" d="M 1.781 -1.141 C 1.375 -0.469 0.984 -0.344 0.562 -0.312 C 0.438 -0.297 0.344 -0.297 0.344 -0.109 C 0.344 -0.047 0.391 0 0.469 0 C 0.75 0 1.047 -0.031 1.328 -0.031 C 1.656 -0.031 2 0 2.328 0 C 2.375 0 2.516 0 2.516 -0.188 C 2.516 -0.297 2.422 -0.312 2.344 -0.312 C 2.125 -0.328 1.891 -0.406 1.891 -0.656 C 1.891 -0.781 1.938 -0.891 2.031 -1.016 L 2.781 -2.297 L 5.266 -2.297 C 5.281 -2.078 5.422 -0.734 5.422 -0.641 C 5.422 -0.344 4.906 -0.312 4.719 -0.312 C 4.578 -0.312 4.469 -0.312 4.469 -0.109 C 4.469 0 4.594 0 4.609 0 C 5.016 0 5.453 -0.031 5.859 -0.031 C 6.109 -0.031 6.734 0 6.969 0 C 7.031 0 7.156 0 7.156 -0.203 C 7.156 -0.312 7.047 -0.312 6.922 -0.312 C 6.312 -0.312 6.312 -0.375 6.281 -0.672 L 5.672 -6.859 C 5.656 -7.062 5.656 -7.109 5.484 -7.109 C 5.328 -7.109 5.281 -7.031 5.234 -6.938 Z M 2.969 -2.594 L 4.922 -5.875 L 5.234 -2.594 Z M 2.969 -2.594 " /></symbol><symbol overflow="visible" id="f3_glyph0-4"><path style="stroke:none;" d="M 1.594 -0.781 C 1.484 -0.391 1.469 -0.312 0.688 -0.312 C 0.516 -0.312 0.422 -0.312 0.422 -0.109 C 0.422 0 0.5 0 0.688 0 L 4.234 0 C 5.797 0 6.969 -1.172 6.969 -2.141 C 6.969 -2.859 6.391 -3.438 5.422 -3.547 C 6.453 -3.734 7.5 -4.469 7.5 -5.406 C 7.5 -6.141 6.844 -6.781 5.656 -6.781 L 2.328 -6.781 C 2.141 -6.781 2.031 -6.781 2.031 -6.578 C 2.031 -6.469 2.125 -6.469 2.312 -6.469 C 2.328 -6.469 2.516 -6.469 2.688 -6.453 C 2.875 -6.422 2.953 -6.422 2.953 -6.297 C 2.953 -6.25 2.953 -6.219 2.922 -6.109 Z M 3.078 -3.625 L 3.703 -6.094 C 3.797 -6.438 3.812 -6.469 4.234 -6.469 L 5.516 -6.469 C 6.391 -6.469 6.594 -5.891 6.594 -5.453 C 6.594 -4.578 5.75 -3.625 4.531 -3.625 Z M 2.641 -0.312 C 2.5 -0.312 2.484 -0.312 2.422 -0.312 C 2.328 -0.328 2.297 -0.344 2.297 -0.422 C 2.297 -0.453 2.297 -0.469 2.344 -0.641 L 3.031 -3.406 L 4.906 -3.406 C 5.859 -3.406 6.047 -2.672 6.047 -2.25 C 6.047 -1.266 5.156 -0.312 3.984 -0.312 Z M 2.641 -0.312 " /></symbol><symbol overflow="visible" id="f3_glyph0-5"><path style="stroke:none;" d="M 6.406 -6.891 C 6.406 -6.922 6.375 -7 6.297 -7 C 6.234 -7 6.234 -6.984 6.109 -6.844 L 5.641 -6.281 C 5.375 -6.75 4.859 -7 4.219 -7 C 2.953 -7 1.766 -5.859 1.766 -4.656 C 1.766 -3.844 2.297 -3.391 2.797 -3.25 L 3.859 -2.969 C 4.234 -2.875 4.766 -2.734 4.766 -1.922 C 4.766 -1.016 3.953 -0.094 2.984 -0.094 C 2.344 -0.094 1.25 -0.312 1.25 -1.531 C 1.25 -1.781 1.297 -2.016 1.312 -2.078 C 1.312 -2.109 1.328 -2.125 1.328 -2.141 C 1.328 -2.25 1.266 -2.25 1.203 -2.25 C 1.156 -2.25 1.141 -2.25 1.109 -2.219 C 1.078 -2.172 0.516 0.094 0.516 0.125 C 0.516 0.172 0.562 0.219 0.625 0.219 C 0.672 0.219 0.688 0.203 0.797 0.062 L 1.297 -0.5 C 1.719 0.078 2.391 0.219 2.969 0.219 C 4.312 0.219 5.484 -1.094 5.484 -2.328 C 5.484 -3.016 5.156 -3.359 5 -3.5 C 4.766 -3.719 4.625 -3.766 3.734 -3.984 C 3.516 -4.047 3.172 -4.141 3.078 -4.172 C 2.812 -4.25 2.469 -4.547 2.469 -5.062 C 2.469 -5.875 3.266 -6.719 4.203 -6.719 C 5.031 -6.719 5.641 -6.297 5.641 -5.172 C 5.641 -4.859 5.594 -4.688 5.594 -4.625 C 5.594 -4.609 5.594 -4.531 5.719 -4.531 C 5.812 -4.531 5.828 -4.547 5.859 -4.719 Z M 6.406 -6.891 " /></symbol><symbol overflow="visible" id="f3_glyph0-6"><path style="stroke:none;" d="M 7.344 -4.328 C 7.344 -5.922 6.297 -7 4.812 -7 C 2.672 -7 0.484 -4.75 0.484 -2.438 C 0.484 -0.781 1.594 0.219 3.031 0.219 C 5.125 0.219 7.344 -1.953 7.344 -4.328 Z M 3.078 -0.047 C 2.109 -0.047 1.406 -0.844 1.406 -2.156 C 1.406 -2.594 1.547 -4.031 2.312 -5.203 C 3 -6.234 3.969 -6.75 4.75 -6.75 C 5.562 -6.75 6.453 -6.188 6.453 -4.719 C 6.453 -4 6.188 -2.453 5.203 -1.234 C 4.734 -0.625 3.922 -0.047 3.078 -0.047 Z M 3.078 -0.047 " /></symbol></g></defs><g id="f3_surface1"><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,100%);stroke-opacity:1;stroke-miterlimit:10;" d="M 88.425 -157.123 L 77.565 -151.95 L 67.655 -146.777 L 58.686 -141.604 L 50.662 -136.431 L 43.579 -131.258 L 37.445 -126.085 L 32.253 -120.913 L 28.002 -115.74 L 24.699 -110.563 L 22.339 -105.39 L 20.923 -100.217 L 20.448 -95.045 L 20.919 -89.872 L 22.335 -84.699 L 24.695 -79.526 L 27.998 -74.353 L 32.245 -69.18 L 37.437 -64.008 L 43.575 -58.835 L 50.654 -53.662 L 58.678 -48.489 L 67.647 -43.316 L 77.557 -38.139 L 88.413 -32.967" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 3.439 -95.045 L 120.505 -95.045" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 122.012 94.668 L 118.836 93.078 L 120.027 94.668 L 118.836 96.254 " /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f3_glyph0-1" x="119.176" y="103.022" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 20.448 -180.085 L 20.448 -11.993" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 20.367 9.961 L 18.781 13.137 L 20.367 11.945 L 21.957 13.137 " /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f3_glyph0-2" x="11.063" y="11.135" /></g><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 105.665 -69.02 L 32.355 -69.02 M 105.665 -84.158 L 22.491 -84.158 M 105.665 -121.066 L 32.355 -121.066 M 105.665 -105.927 L 22.491 -105.927" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-dasharray:2.98883,2.98883;stroke-miterlimit:10;" d="M 88.487 -32.959 L 88.487 -157.126" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(100%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 65.184 -95.045 L 50.415 -83.354" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(100%,0%,0%);fill-opacity:1;" d="M 48.66 81.789 L 50.164 85.008 L 50.215 83.023 L 52.137 82.516 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 32.355 -69.02 L 66.933 -69.02" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 68.652 68.746 L 65.477 67.156 L 66.668 68.746 L 65.477 70.332 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(100%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 65.184 -95.045 L 45.854 -90.095" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(100%,0%,0%);fill-opacity:1;" d="M 43.746 89.246 L 46.43 91.57 L 45.672 89.738 L 47.219 88.496 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 22.491 -84.158 L 62 -84.158" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 63.738 83.824 L 60.562 82.234 L 61.754 83.824 L 60.562 85.41 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(100%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 65.184 -95.045 L 45.854 -99.994" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(100%,0%,0%);fill-opacity:1;" d="M 43.746 100.09 L 47.219 100.84 L 45.672 99.598 L 46.43 97.762 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 22.491 -105.927 L 62 -105.927" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 63.738 105.508 L 60.562 103.922 L 61.754 105.508 L 60.562 107.098 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(100%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 65.184 -95.045 L 50.415 -106.731" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(100%,0%,0%);fill-opacity:1;" d="M 48.66 107.543 L 52.137 106.816 L 50.215 106.309 L 50.164 104.328 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 32.355 -121.066 L 66.933 -121.066" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style=" stroke:none;fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;" d="M 68.652 120.586 L 65.477 119 L 66.668 120.586 L 65.477 122.176 " /><path style="fill:none;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(100%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 65.184 -95.045 L 22.491 -84.158 M 65.184 -95.045 L 32.355 -69.02 M 65.184 -95.045 L 22.491 -105.927 M 65.184 -95.045 L 32.355 -121.066" transform="matrix(0.996038,0,0,-0.996038,0,0)" /><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 68.634 62.084 C 68.634 62.414 68.368 62.68 68.038 62.68 C 67.705 62.68 67.438 62.414 67.438 62.084 C 67.438 61.755 67.705 61.484 68.038 61.484 C 68.368 61.484 68.634 61.755 68.634 62.084 Z M 68.634 62.084 " transform="matrix(0.996038,0,0,-0.996038,20.367973,94.666444)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f3_glyph0-3" x="84.413" y="28.746" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 68.634 -62.083 C 68.634 -61.754 68.368 -61.487 68.038 -61.487 C 67.705 -61.487 67.438 -61.754 67.438 -62.083 C 67.438 -62.413 67.705 -62.68 68.038 -62.68 C 68.368 -62.68 68.634 -62.413 68.634 -62.083 Z M 68.634 -62.083 " transform="matrix(0.996038,0,0,-0.996038,20.367973,94.666444)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f3_glyph0-4" x="84.122" y="167.367" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 45.331 -0.002 C 45.331 0.332 45.064 0.599 44.735 0.599 C 44.406 0.599 44.135 0.332 44.135 -0.002 C 44.135 -0.331 44.406 -0.598 44.735 -0.598 C 45.064 -0.598 45.331 -0.331 45.331 -0.002 Z M 45.331 -0.002 " transform="matrix(0.996038,0,0,-0.996038,20.367973,94.666444)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f3_glyph0-5" x="69.008" y="105.53" /></g><path style="fill-rule:nonzero;fill:rgb(0%,0%,0%);fill-opacity:1;stroke-width:0.3985;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 0.599 -0.002 C 0.599 0.332 0.329 0.599 -0.001 0.599 C -0.33 0.599 -0.597 0.332 -0.597 -0.002 C -0.597 -0.331 -0.33 -0.598 -0.001 -0.598 C 0.329 -0.598 0.599 -0.331 0.599 -0.002 Z M 0.599 -0.002 " transform="matrix(0.996038,0,0,-0.996038,20.367973,94.666444)" /><g style="fill:rgb(0%,0%,0%);fill-opacity:1;"><use xlink:href="#f3_glyph0-6" x="8.439" y="105.53" /></g></g></svg></div></div></div></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 96:</b> Trong mặt phẳng tọa độ $Oxy$, cho $\overrightarrow{a}=(m;2)$, $\overrightarrow{b}=(1-m;m+4)$ (với $m$ là tham số). Tìm $m$ sao cho $2\overrightarrow{a}-3\overrightarrow{b}$ cùng phương với $\overrightarrow{c}=(4;-2)$.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 97:</b> Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(-3;1)$, $B(-5;5)$. Tìm tọa độ điểm $M$ trên trục $Oy$ sao cho $|MA-MB|$ lớn nhất.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 98:</b> Trong mặt phẳng $Oxy$, cho đường thẳng $d\colon x+2y-4=0$ và điểm $A(1;4)$. Tìm tọa độ điểm $M$ thuộc $d$ sao cho $MA$ nhỏ nhất.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 99:</b> Cho ba điểm $A(-2;3)$, $B\left(\dfrac{1}{4};0\right) $ và $C(2;0)$. Tìm toạ độ tâm đường tròn nội tiếp tam giác $ABC$.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 100:</b> Trong mặt phẳng tọa độ $Oxy$, cho $A(-4;5)$, $B(-2;1)$. Tìm tọa độ của điểm $M$ trên trục tung sao cho $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|$ ngắn nhất.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 101:</b> Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A(1;0)$, $B(0;5)$ và $C(-3;-5)$. Tìm tọa độ điểm $M$ thuộc trục $Oy$ sao cho $\left|3\overrightarrow{MA}-2\overrightarrow{MB}+4\overrightarrow{MC}\right|$ đạt giá trị nhỏ nhất.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 102:</b> Trong mặt phẳng tọa độ $ Oxy$, cho $ A(1;0)$, $ B(0;3)$, $ C(-3;-5)$. Tìm tọa độ điểm $ M$ thuộc trục $ Ox$ sao cho $\left|2\overrightarrow{MA}-3\overrightarrow{MB}+2\overrightarrow{MC}\right|$ nhỏ nhất.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 103:</b> Cho hình bình hành $ABCD$ có $AD=4$, chiều cao ứng với cạnh $AD$ bằng $3$, góc $\widehat{BAD}=60^\circ$. Chọn hệ trục tọa độ $(A;\overrightarrow i, \overrightarrow j)$ với $\overrightarrow i =(1;0)$ và $\overrightarrow j =(0;1)$ sao cho $\overrightarrow i$ và $\overrightarrow{AD}$ cùng hướng, $y_B&gt;0$. Tìm tọa độ đỉnh $C$ của hình bình hành đã cho.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 104:</b> Trong mặt phẳng tọa độ, một tín hiệu âm thanh phát đi từ một vị trí và được 3 thiết bị ghi tín hiệu đặt tại 3 vị trí $A(1 ; 2)$, $B(-1 ; 3)$, $C(2 ;-3)$ nhận được cùng một thời điểm. Hãy xác định vị trí phát tín hiệu âm thanh.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 105:</b> Trong mặt phẳng $Oxy$, cho đường thẳng $d\colon x+2y-4=0$ và hai điểm $A(1;4)$, $B\left(8;\dfrac{1}{2}\right)$. Tìm điểm $M$ thuộc $d$ sao cho $5MA^2+2MB^2$ nhỏ&nbsp;nhất.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 106:</b> Trong mặt phẳng $Oxy$, cho đường thẳng $d:2x-y-5=0$ và hai điểm $A\left(1;2\right), B\left(4;1\right)$. Viết phương trình đường tròn $\mathscr{(C)}$ có tâm thuộc $d$ và đi qua hai điểm $A, B$.</div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div></div>
+        <button type="button" class="submit-btn" id="submitBtn" onclick="submitQuiz()">Nộp Bài</button>
+        <span id="viewSolBtn" aria-hidden="true"></span>
+    </form>
+    
+    <div id="result"></div>
+    
+
+    <footer class="author-footer">Liên hệ Trần Lê Nam - 0947306694</footer>
+
+    <script>
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+        if ((ua.indexOf("FBAN") === -1) && (ua.indexOf("FBAV") === -1) && (ua.indexOf("Zalo") === -1)) {
+            document.getElementById("zaloWarning").style.display = "none";
+        }
+
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbzoNg4GUkucQ2idQfZb8nw80d-ygExHkX67cFcBSYeP27CXA5RR7CSTrEuw0jiZU_R_WQ/exec"; 
+        const correctAnswers = {"P1_Cau_1": "C", "P1_Cau_2": "A", "P1_Cau_3": "C", "P1_Cau_4": "B", "P1_Cau_5": "B", "P1_Cau_6": "C", "P1_Cau_7": "D", "P1_Cau_8": "B", "P1_Cau_9": "A", "P1_Cau_10": "C", "P1_Cau_11": "C", "P1_Cau_12": "B", "P1_Cau_13": "D", "P1_Cau_14": "D", "P1_Cau_15": "A", "P1_Cau_16": "D", "P1_Cau_17": "D", "P1_Cau_18": "B", "P1_Cau_19": "C", "P1_Cau_20": "B", "P1_Cau_21": "A", "P1_Cau_22": "D", "P1_Cau_23": "C", "P1_Cau_24": "B", "P1_Cau_25": "C", "P1_Cau_26": "B", "P1_Cau_27": "D", "P1_Cau_28": "A", "P1_Cau_29": "D", "P1_Cau_30": "B", "P1_Cau_31": "B", "P1_Cau_32": "B", "P1_Cau_33": "A", "P1_Cau_34": "B", "P1_Cau_35": "C", "P1_Cau_36": "A", "P1_Cau_37": "D", "P1_Cau_38": "C", "P1_Cau_39": "B", "P1_Cau_40": "D", "P1_Cau_41": "A", "P1_Cau_42": "A", "P1_Cau_43": "D", "P1_Cau_44": "D", "P1_Cau_45": "C", "P1_Cau_46": "A", "P1_Cau_47": "C", "P1_Cau_48": "A", "P1_Cau_49": "A", "P1_Cau_50": "B", "P1_Cau_51": "D", "P1_Cau_52": "B", "P1_Cau_53": "B", "P1_Cau_54": "D", "P1_Cau_55": "A", "P1_Cau_56": "B", "P1_Cau_57": "A", "P1_Cau_58": "C", "P1_Cau_59": "B", "P1_Cau_60": "D", "P1_Cau_61": "B", "P1_Cau_62": "B", "P1_Cau_63": "B", "P1_Cau_64": "C", "P1_Cau_65": "C", "P1_Cau_66": "C", "P1_Cau_67": "D", "P1_Cau_68": "C", "P1_Cau_69": "B", "P1_Cau_70": "B", "P1_Cau_71": "D", "P1_Cau_72": "B", "P1_Cau_73": "A", "P1_Cau_74": "B", "P1_Cau_75": "D", "P1_Cau_76": "C", "P1_Cau_77": "D", "P1_Cau_78": "D", "P1_Cau_79": "C", "P1_Cau_80": "A", "P1_Cau_81": "D", "P1_Cau_82": "C", "P1_Cau_83": "B", "P1_Cau_84": "A", "P1_Cau_85": "C", "P1_Cau_86": "D", "P1_Cau_87": "B", "P1_Cau_88": "C", "P1_Cau_89": "A", "P1_Cau_90": "B"};
+        let isSubmitted = false;
+        
+        function moveNext(current, nextId) {
+            if (current.value.length > 1) current.value = current.value.slice(0, 1);
+            if (current.value.length === 1 && nextId) document.getElementById(nextId).focus();
+        }
+        function movePrev(e, current, prevId) {
+            if (e.key === "Backspace" && current.value === "" && prevId) document.getElementById(prevId).focus();
+        }
+
+        // =====================================================================
+        // LƯU TRẠNG THÁI (tải lại trang không mất bài, không reset đồng hồ)
+        // Thêm ?reset=1 vào đường dẫn để xóa trạng thái khi giáo viên muốn thử lại.
+        // =====================================================================
+        function hashStr(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+        const STORE_KEY = 'quizstate:v2:' + location.pathname + '|' + document.title + '|' + hashStr(JSON.stringify(correctAnswers) + '|' + 90);
+        if (/[?&]reset=1(&|$)/.test(location.search)) { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+
+        function loadState() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; } }
+        let state = loadState() || {};
+        function saveState(patch) {
+            Object.assign(state, patch);
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}   // bị chặn lưu (chế độ riêng tư...) thì chạy bằng bộ nhớ tạm
+        }
+        function newId() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); }
+
+        const DURATION_MS = 90 * 60 * 1000;
+        if (!state.endTime) saveState({ endTime: Date.now() + DURATION_MS });
+        if (!state.attemptId) saveState({ attemptId: newId() });
+
+        function formFields() { return Array.from(document.querySelectorAll('#studentName, #studentClass, #quizForm input, #quizForm textarea')); }
+        function collectAnswers() { return formFields().map(el => (el.type === 'radio' || el.type === 'checkbox') ? (el.checked ? 1 : 0) : el.value); }
+        function restoreAnswers(arr) {
+            const f = formFields();
+            if (!Array.isArray(arr) || arr.length !== f.length) return;
+            f.forEach((el, i) => { if (el.type === 'radio' || el.type === 'checkbox') el.checked = !!arr[i]; else el.value = arr[i]; });
+        }
+
+        let saveTimer;
+        function scheduleSave() {
+            if (isSubmitted) return;
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => saveState({ answers: collectAnswers() }), 250);
+        }
+        document.addEventListener('input', scheduleSave);
+        document.addEventListener('change', scheduleSave);
+        window.addEventListener('pagehide', () => { if (!isSubmitted) saveState({ answers: collectAnswers() }); });
+
+        const resDiv = document.getElementById('result');
+        function showResult(html) { resDiv.style.display = 'block'; resDiv.innerHTML = html; }
+        function lockForm() {
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('viewSolBtn').style.display = 'block';     // trang không đặt mật khẩu: nút xem lời giải chỉ hiện sau khi nộp
+            document.querySelectorAll('#quizForm input, #quizForm textarea, #studentName, #studentClass').forEach(el => el.disabled = true);
+        }
+        const scoreSpan = s => `<span style="font-size: 24px; color: red;">${s}</span>`;
+
+        // Gửi kết quả; mất mạng thì giữ lại và tự gửi lại (khi có mạng, hoặc mỗi 15 giây)
+        let sending = false;
+        function sendPayload() {
+            const finalScoreString = state.finalScore;
+            if (!GAS_URL) {
+                saveState({ sent: true });
+                showResult(`Đã nộp bài và chấm xong.<br>Điểm của bạn: ${scoreSpan(finalScoreString)}`);
+                return;
+            }
+            if (sending) return;
+            sending = true;
+            fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                keepalive: true,
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(state.payload)
+            }).then(() => {
+                sending = false;
+                saveState({ sent: true });
+                showResult(`Nộp bài thành công!<br>Điểm của bạn: ${scoreSpan(finalScoreString)}`);
+            }).catch(() => {
+                sending = false;
+                showResult(`Đã chấm xong nhưng <b>chưa gửi được</b> kết quả (mạng yếu).<br>Em hãy giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.<br>Điểm của bạn: ${scoreSpan(finalScoreString)}`);
+            });
+        }
+        function retryPending() { if (state.submitted && !state.sent) sendPayload(); }
+        window.addEventListener('online', retryPending);
+        setInterval(retryPending, 15000);
+
+        // Đồng hồ tính theo giờ kết thúc nên không lệch khi tab ở nền hoặc điện thoại khóa màn hình
+        const timerEl = document.getElementById("timer");
+        let timeoutFired = false;
+        const countdown = setInterval(tick, 500);
+        document.addEventListener('visibilitychange', tick);
+        function tick() {
+            if (isSubmitted) { clearInterval(countdown); return; }
+            const remain = Math.ceil((state.endTime - Date.now()) / 1000);
+            if (remain <= 0) {
+                if (timeoutFired) return;
+                timeoutFired = true;
+                clearInterval(countdown);
+                timerEl.innerHTML = "HẾT GIỜ!";
+                alert("Đã hết thời gian làm bài. Hệ thống tự động nộp bài!");
+                submitQuiz(true);
+            } else {
+                const m = Math.floor(remain / 60), s = remain % 60;
+                timerEl.innerHTML = m.toString().padStart(2, '0') + ":" + s.toString().padStart(2, '0');
+            }
+        }
+
+        // Khôi phục khi mở lại trang
+        restoreAnswers(state.answers);
+        if (state.submitted) {
+            isSubmitted = true;
+            lockForm();
+            timerEl.innerHTML = "ĐÃ NỘP BÀI";
+            if (state.sent) showResult(`Nộp bài thành công!<br>Điểm của bạn: ${scoreSpan(state.finalScore)}`);
+            else { showResult('Đang gửi lại kết quả...'); retryPending(); }
+        } else {
+            tick();
+        }
+
+        function submitQuiz(autoSubmit = false) {
+            if (isSubmitted) return;
+            const name = document.getElementById('studentName').value.trim();
+            const className = document.getElementById('studentClass').value.trim();
+            
+            if (!autoSubmit && (!name || !className)) {
+                alert("Vui lòng nhập đầy đủ Họ tên và Lớp trước khi nộp!");
+                return;
+            }
+
+            isSubmitted = true;
+            if (typeof timerEl !== 'undefined' && timerEl) {
+                timerEl.innerHTML = "ĐÃ NỘP BÀI";
+            }
+            
+            const form = document.getElementById('quizForm');
+            let score = 0;
+            
+            let payload = {
+                'name': name || "Vô danh (Hết giờ)",
+                'className': className || "N/A"
+            };
+
+            for (let i = 1; i <= 90; i++) {
+                const qName = `P1_Cau_${i}`;
+                const selected = form.querySelector(`input[name="${qName}"]:checked`);
+                let ans = selected ? selected.value : "K";
+                const correctVal = correctAnswers[qName];
+                
+                let isCorrect = (selected && selected.value === correctVal);
+                if (isCorrect) score += 0.25;
+                
+                let statusStr = isCorrect ? "Đúng" : (selected ? "Sai" : "K");
+                payload[qName] = `${ans} (${statusStr})`;
+            }
+
+            const labels_tf = ['a', 'b', 'c', 'd'];
+            for (let i = 1; i <= 0; i++) {
+                let correctCount = 0;
+                let questionDetail = [];
+                
+                labels_tf.forEach(l => {
+                    const qName = `P2_Cau_${i}_${l}`;
+                    if (correctAnswers[qName]) {
+                        const selected = form.querySelector(`input[name="${qName}"]:checked`);
+                        let ans = selected ? selected.value : "K";
+                        const correctVal = correctAnswers[qName];
+                        let isSubCorrect = (selected && selected.value === correctVal);
+                        if (isSubCorrect) correctCount++;
+                        
+                        let subStatus = isSubCorrect ? "Đ" : (selected ? "S" : "-");
+                        questionDetail.push(`${l}:${ans}(${subStatus})`);
+                    }
+                });
+                
+                let p2ScoreEarned = 0;
+                if (correctCount === 1) p2ScoreEarned = 0.1;
+                else if (correctCount === 2) p2ScoreEarned = 0.25;
+                else if (correctCount === 3) p2ScoreEarned = 0.5;
+                else if (correctCount === 4) p2ScoreEarned = 1.0;
+                
+                score += p2ScoreEarned;
+                payload[`P2_Cau_${i}`] = `[${correctCount} ý đúng] ${questionDetail.join(' ')}`;
+            }
+
+            for (let i = 1; i <= 0; i++) {
+                const qName = `P3_Cau_${i}`;
+                if (correctAnswers[qName]) {
+                    let ans = "";
+                    for (let j = 1; j <= 12; j++) {
+                        const box = document.getElementById(`${qName}_${j}`);
+                        if (box && box.value) ans += box.value;
+                    }
+                    
+                    let studentAns = ans.replace(/,/g, '.').replace(/\s+/g, '');
+                    let trueAns = correctAnswers[qName].replace(/,/g, '.').replace(/\s+/g, '');
+                    let isCorrect = (studentAns === trueAns && studentAns !== "");
+                    
+                    if (isCorrect) score += 0.5;
+                    
+                    let statusStr = isCorrect ? "Đúng" : (studentAns !== "" ? "Sai" : "K");
+                    payload[qName] = `${studentAns || 'Bỏ trống'} (${statusStr})`;
+                }
+            }
+
+            score = score * 10 / 22.5;     // quy về thang 10
+            const finalScoreString = `${score.toFixed(2)}/10`;
+            payload['score'] = score.toFixed(2);
+            payload['maxScore'] = '10';
+            payload['attemptId'] = state.attemptId;   // để Apps Script bỏ các lần gửi trùng
+
+            lockForm();
+            saveState({ answers: collectAnswers(), submitted: true, sent: false, payload: payload, finalScore: finalScoreString });
+            showResult('Đã chấm xong, đang gửi kết quả...');
+            sendPayload();
+        }
+
+        function showPasswordPrompt() {
+            document.getElementById('passwordPrompt').style.display = 'block';
+            document.getElementById('viewSolBtn').style.display = 'none';
+            document.getElementById('passwordPrompt').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function checkPassword() {
+            const entered = document.getElementById('solPassword').value;
+            if (entered === null) {
+                document.getElementById('passwordPrompt').style.display = 'none';
+                revealSolutions();
+            } else {
+                alert("Mật khẩu không chính xác! Vui lòng liên hệ Giáo viên.");
+            }
+        }
+
+        function revealSolutions() {
+            isSubmitted = true;
+            
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('viewSolBtn').style.display = 'none';      // đã mở: bấm lần nữa sẽ lặp dòng "Đáp án đúng"
+            const allInputs = document.querySelectorAll('#quizForm input, #quizForm textarea');
+            allInputs.forEach(input => input.disabled = true);
+
+            const form = document.getElementById('quizForm');
+            
+            for (let i = 1; i <= 90; i++) {
+                const qName = `P1_Cau_${i}`;
+                const correctVal = correctAnswers[qName];
+                const allRadios = form.querySelectorAll(`input[name="${qName}"]`);
+                allRadios.forEach(radio => {
+                    const lbl = radio.closest('label');
+                    if (radio.value === correctVal) {
+                        lbl.style.backgroundColor = '#d4edda';
+                        lbl.style.borderColor = '#28a745';
+                    } else if (radio.checked) {
+                        lbl.style.backgroundColor = '#f8d7da';
+                        lbl.style.borderColor = '#dc3545';
+                    } else {
+                        lbl.style.opacity = '0.5';
+                    }
+                });
+            }
+
+            const labels_tf = ['a', 'b', 'c', 'd'];
+            for (let i = 1; i <= 0; i++) {
+                labels_tf.forEach(l => {
+                    const qName = `P2_Cau_${i}_${l}`;
+                    if (correctAnswers[qName]) {
+                        const correctVal = correctAnswers[qName];
+                        const allRadios = form.querySelectorAll(`input[name="${qName}"]`);
+                        allRadios.forEach(radio => {
+                            const lbl = radio.closest('label');
+                            if (radio.value === correctVal) {
+                                lbl.style.backgroundColor = '#d4edda';
+                                lbl.style.color = '#155724';
+                            } else if (radio.checked) {
+                                lbl.style.backgroundColor = '#f8d7da';
+                                lbl.style.color = '#721c24';
+                            } else {
+                                lbl.style.opacity = '0.5';
+                            }
+                        });
+                    }
+                });
+            }
+
+            for (let i = 1; i <= 0; i++) {
+                const qName = `P3_Cau_${i}`;
+                if (correctAnswers[qName]) {
+                    let ans = "";
+                    let boxes = [];
+                    for (let j = 1; j <= 12; j++) {
+                        const box = document.getElementById(`${qName}_${j}`);
+                        if (box) {
+                            boxes.push(box);
+                            if (box.value) ans += box.value;
+                        }
+                    }
+                    
+                    let studentAns = ans.replace(/,/g, '.').replace(/\s+/g, '');
+                    let trueAns = correctAnswers[qName].replace(/,/g, '.').replace(/\s+/g, '');
+                    let isCorrect = (studentAns === trueAns && studentAns !== "");
+                    
+                    boxes.forEach(box => {
+                        if (isCorrect) {
+                            box.style.backgroundColor = '#d4edda';
+                            box.style.borderColor = '#28a745';
+                            box.style.color = '#155724';
+                        } else {
+                            box.style.backgroundColor = '#f8d7da';
+                            box.style.borderColor = '#dc3545';
+                            box.style.color = '#721c24';
+                        }
+                    });
+
+                    const group = document.querySelector(`#${qName}_1`).closest('.options');
+                    let correctDiv = document.createElement('div');
+                    correctDiv.style.marginTop = '10px';
+                    correctDiv.innerHTML = `<span style="color:#28a745; font-weight:bold; font-size:16px;">Đáp án đúng: ${correctAnswers[qName]}</span>`;
+                    group.appendChild(correctDiv);
+                }
+            }
+
+            const solutions = document.querySelectorAll('.solution-box');
+            solutions.forEach(box => box.style.display = 'block');
+
+            // Chuẩn hóa lại SVG vừa hiện ra (lúc này mới đo được kích thước)
+            initMedia();
+            if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().then(initMedia);
+        }
+
+        const MEDIA_SCOPE = '.question, .solution-box';
+        // =====================================================================
+        // XỬ LÝ SVG / ẢNH (dùng chung cho quiz và trình chiếu)
+        // Mỗi template khai báo trước: const MEDIA_SCOPE = '.vung-chua-hinh, ...';
+        // =====================================================================
+        const MEDIA_SVG_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' svg').join(', ');
+        const MEDIA_ALL_SEL = MEDIA_SCOPE.split(',').map(s => s.trim()).flatMap(s => [s + ' svg', s + ' img']).join(', ');
+
+        // Chỉ nhận số thuần hoặc "px"; "10cm", "50%", "auto"... trả về NaN để không đọc sai đơn vị
+        function svgNum(v) {
+            if (v == null) return NaN;
+            const m = String(v).trim().match(/^([0-9]*\.?[0-9]+)(px)?$/i);
+            return m ? parseFloat(m[1]) : NaN;
+        }
+
+        // Đổi id trong từng SVG thành duy nhất để các hình không dùng nhầm clipPath/marker/gradient của nhau
+        let __svgSeq = 0;
+        function uniquifySvgIds(svg) {
+            if (svg.dataset.idsDone) return;
+            svg.dataset.idsDone = '1';
+            const withId = svg.querySelectorAll('[id]');
+            if (!withId.length) return;
+            const prefix = 'svg' + (++__svgSeq) + '_';
+            const map = {};
+            withId.forEach(n => { map[n.id] = prefix + n.id; });
+            const ids = Object.keys(map);
+            const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const urlRe = /url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g;
+            const fixUrls = str => str.replace(urlRe, (m, q, id) => map[id] ? `url(${q}#${map[id]}${q})` : m);
+
+            svg.querySelectorAll('*').forEach(n => {
+                if (n.tagName.toLowerCase() === 'style') {
+                    let css = fixUrls(n.textContent);
+                    css = css.replace(new RegExp('#(' + ids.map(esc).join('|') + ')(?![\\w-])', 'g'), '#' + prefix + '$1');
+                    n.textContent = css;
+                    return;
+                }
+                Array.from(n.attributes).forEach(a => {
+                    if (a.name === 'id' || a.value.indexOf('#') < 0) return;
+                    if ((a.name === 'href' || a.name === 'xlink:href') && a.value.charAt(0) === '#') {
+                        const id = a.value.slice(1);
+                        if (map[id]) n.setAttribute(a.name, '#' + map[id]);
+                    } else {
+                        const nv = fixUrls(a.value);
+                        if (nv !== a.value) n.setAttribute(a.name, nv);
+                    }
+                });
+            });
+            withId.forEach(n => { n.id = map[n.id]; });
+        }
+
+        // Chuẩn hóa SVG: id duy nhất + thêm viewBox nếu thiếu để SVG co giãn đúng
+        function normalizeSvgs() {
+            document.querySelectorAll(MEDIA_SVG_SEL).forEach(svg => {
+                if (svg.closest('mjx-container')) return;
+                uniquifySvgIds(svg);
+                if (svg.dataset.normalized) return;
+                const w = svgNum(svg.getAttribute('width'));
+                const h = svgNum(svg.getAttribute('height'));
+
+                if (!svg.hasAttribute('viewBox')) {
+                    if (w > 0 && h > 0) {
+                        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                    } else {
+                        try {   // đang bị ẩn thì getBBox lỗi -> sẽ thử lại khi phần chứa nó hiện ra
+                            const b = svg.getBBox();
+                            if (b.width && b.height)
+                                svg.setAttribute('viewBox', `${b.x - 2} ${b.y - 2} ${b.width + 4} ${b.height + 4}`);
+                        } catch (e) { return; }
+                    }
+                }
+                if (svg.hasAttribute('viewBox')) {
+                    if (w > 0) { svg.style.width = '100%'; svg.style.maxWidth = w + 'px'; }  // kích thước gốc làm trần
+                    svg.removeAttribute('height');
+                    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    svg.dataset.normalized = '1';
+                }
+            });
+        }
+
+        // Zoom: phóng to bằng cách tăng chiều rộng thật, khung tự cao theo, cuộn bằng thanh cuộn gốc
+        const __zoomRefresh = new Set();
+        let __zoomResizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(__zoomResizeTimer);
+            __zoomResizeTimer = setTimeout(() => __zoomRefresh.forEach(fn => fn()), 150);
+        });
+
+        function setupImageZoom() {
+            document.querySelectorAll(MEDIA_ALL_SEL).forEach(el => {
+                if (el.closest('.zoom-container') || el.closest('mjx-container') || el.classList.contains('no-zoom')) return;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'zoom-container';
+                const viewport = document.createElement('div');
+                viewport.className = 'zoom-viewport';
+                el.parentNode.insertBefore(wrapper, el);
+                viewport.appendChild(el);
+                wrapper.appendChild(viewport);
+                el.classList.add('zoom-media');
+
+                let scale = 1;
+                const STEP = 0.25, MIN = 1, MAX = 4;
+
+                const toolbar = document.createElement('div');
+                toolbar.className = 'zoom-toolbar';
+                const mk = (txt, title) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'zoom-btn'; b.innerHTML = txt; b.title = title;
+                    b.setAttribute('aria-label', title);
+                    return b;
+                };
+                const btnIn = mk('➕', 'Phóng to'), btnOut = mk('➖', 'Thu nhỏ'), btnReset = mk('↺', 'Mặc định');
+
+                function apply(newScale) {
+                    const cx = viewport.scrollWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth : 0.5;
+                    const cy = viewport.scrollHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight : 0.5;
+
+                    scale = Math.min(MAX, Math.max(MIN, Math.round(newScale * 100) / 100));
+
+                    el.classList.remove('zoomed');
+                    el.style.removeProperty('--zw');
+                    const base = el.getBoundingClientRect().width;   // chiều rộng vừa khung hiện tại
+                    if (scale > 1 && base > 0) {
+                        el.style.setProperty('--zw', (base * scale) + 'px');
+                        el.classList.add('zoomed');
+                        viewport.scrollLeft = cx * viewport.scrollWidth - viewport.clientWidth / 2;
+                        viewport.scrollTop = cy * viewport.scrollHeight - viewport.clientHeight / 2;
+                    }
+                    viewport.classList.toggle('can-pan', el.classList.contains('zoomed'));
+                    btnIn.disabled = scale >= MAX;
+                    btnOut.disabled = scale <= MIN;
+                }
+
+                btnIn.onclick = () => apply(scale + STEP);
+                btnOut.onclick = () => apply(scale - STEP);
+                btnReset.onclick = () => apply(1);
+                __zoomRefresh.add(() => { if (scale > 1) apply(scale); });
+
+                // Ctrl + lăn chuột để zoom, nhấp đúp để phóng to/reset
+                viewport.addEventListener('wheel', e => {
+                    if (!e.ctrlKey) return;
+                    e.preventDefault();
+                    apply(scale + (e.deltaY < 0 ? STEP : -STEP));
+                }, { passive: false });
+                viewport.addEventListener('dblclick', () => apply(scale > 1 ? 1 : 2));
+
+                // Kéo thả bằng chuột (cảm ứng dùng cuộn gốc của trình duyệt)
+                let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
+                viewport.addEventListener('pointerdown', e => {
+                    if (e.pointerType !== 'mouse' || !el.classList.contains('zoomed')) return;
+                    dragging = true; sx = e.clientX; sy = e.clientY; sl = viewport.scrollLeft; st = viewport.scrollTop;
+                    viewport.setPointerCapture(e.pointerId);
+                    viewport.classList.add('dragging');
+                });
+                viewport.addEventListener('pointermove', e => {
+                    if (!dragging) return;
+                    viewport.scrollLeft = sl - (e.clientX - sx);
+                    viewport.scrollTop = st - (e.clientY - sy);
+                });
+                const stop = () => { dragging = false; viewport.classList.remove('dragging'); };
+                viewport.addEventListener('pointerup', stop);
+                viewport.addEventListener('pointercancel', stop);
+
+                toolbar.append(btnIn, btnOut, btnReset);
+                wrapper.appendChild(toolbar);
+                apply(1);
+            });
+        }
+
+        // Bọc từng <table> trong khung cuộn ngang (bỏ qua bảng của MathJax hoặc bảng đã được bọc)
+        const MEDIA_TABLE_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' table').join(', ');
+        function wrapTables() {
+            document.querySelectorAll(MEDIA_TABLE_SEL).forEach(t => {
+                if (t.closest('mjx-container, .table-scroll, .table-responsive, #tblOverlay')) return;
+                if (!t.parentNode) return;
+                const w = document.createElement('div');
+                w.className = 'table-scroll';
+                t.parentNode.insertBefore(w, t);
+                w.appendChild(t);
+            });
+        }
+
+        // ---- Bảng rộng: gợi ý vuốt ngang, cột đầu cố định, nút xem toàn màn hình ----
+        const __tblRefresh = [];
+        window.addEventListener('resize', () => __tblRefresh.forEach(fn => fn()));
+        function tblState(box, sc) {
+            const over = sc.scrollWidth > sc.clientWidth + 2;
+            box.classList.toggle('has-scroll', over);
+            box.classList.toggle('at-end', !over || sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+        }
+        function enhanceTables() {
+            document.querySelectorAll('.table-responsive, .table-scroll').forEach(sc => {
+                if (sc.dataset.tblDone || sc.closest('#tblOverlay')) return;
+                const table = sc.querySelector('table');
+                if (!table || !sc.parentNode) return;
+                sc.dataset.tblDone = '1';
+                const box = document.createElement('div'); box.className = 'tbl-box';
+                const hint = document.createElement('div'); hint.className = 'tbl-hint';
+                const msg = document.createElement('span'); msg.textContent = '\u2194 Vuốt ngang để xem thêm';
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tbl-open'; btn.textContent = '\u26F6 Xem toàn màn hình';
+                btn.addEventListener('click', e => { e.stopPropagation(); openTableOverlay(table); });
+                hint.append(msg, btn);
+                const wrap = document.createElement('div'); wrap.className = 'tbl-wrap';
+                const fade = document.createElement('div'); fade.className = 'tbl-fade';
+                sc.parentNode.insertBefore(box, sc);
+                box.append(hint, wrap);
+                wrap.append(sc, fade);
+                const first = table.rows[0];
+                if (first && first.cells.length >= 4 && first.cells[0].colSpan === 1 && first.cells[0].rowSpan === 1) table.classList.add('sticky-first');
+                const upd = () => tblState(box, sc);
+                sc.addEventListener('scroll', upd, { passive: true });
+                if (window.ResizeObserver) new ResizeObserver(upd).observe(table);
+                __tblRefresh.push(upd);
+                upd();
+            });
+        }
+        let tblOv = null, tblScale = 1;
+        function closeTableOverlay() {
+            if (!tblOv) return;
+            tblOv.classList.remove('open');
+            document.documentElement.style.overflow = '';
+        }
+        function openTableOverlay(table) {
+            if (!tblOv) {
+                tblOv = document.createElement('div'); tblOv.id = 'tblOverlay';
+                tblOv.innerHTML = '<div class="tbl-ov-bar"><span class="ttl">Kéo để xem; A+ / A\u2212 đổi cỡ chữ</span>'
+                    + '<button type="button" class="zoom-btn" data-a="-">A\u2212</button><button type="button" class="zoom-btn" data-a="+">A+</button>'
+                    + '<button type="button" class="zoom-btn" data-a="x">\u2715 Đóng</button></div><div class="tbl-ov-body"></div>';
+                document.body.appendChild(tblOv);
+                tblOv.addEventListener('click', e => {
+                    const b = e.target.closest('button[data-a]');
+                    if (!b) return;
+                    if (b.dataset.a === 'x') { closeTableOverlay(); return; }
+                    tblScale = Math.min(2.6, Math.max(0.6, tblScale + (b.dataset.a === '+' ? 0.2 : -0.2)));
+                    tblOv.style.setProperty('--tbl-s', tblScale);
+                });
+                window.addEventListener('keydown', e => {                 // đang xem bảng: không để phím chuyển câu / slide
+                    if (!tblOv.classList.contains('open')) return;
+                    e.stopImmediatePropagation();
+                    if (e.key === 'Escape') closeTableOverlay();
+                }, true);
+            }
+            const body = tblOv.querySelector('.tbl-ov-body');
+            body.innerHTML = '';
+            const c = table.cloneNode(true);
+            c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+            c.classList.remove('sticky-first');
+            body.appendChild(c);
+            tblScale = 1;
+            tblOv.style.setProperty('--tbl-s', 1);
+            tblOv.classList.add('open');
+            document.documentElement.style.overflow = 'hidden';
+            body.scrollTo(0, 0);
+        }
+
+        function initMedia() { wrapTables(); enhanceTables(); normalizeSvgs(); setupImageZoom(); }
+
+        window.addEventListener('load', () => setTimeout(initMedia, 300));
+
+    </script>
+<script>
+(function () {
+    'use strict';
+    var CFG = {"s": "AaB08xEfAe8RsEAoPLeTsQ==", "i": 60000, "c": "mzkcKlMUO3QyclPm", "m": "quiz", "g": "#viewSolBtn", "r": false, "t": false};
+    // ---------------- SHA-256 / PBKDF2 (thuần JS, dùng WebCrypto khi có) ----------------
+    var K = new Int32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+        0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb,
+        0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f,
+        0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+    var IV = new Int32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    var W = new Int32Array(64);
+    function blk(H, m, o) {
+        var i, x, y, t1, t2;
+        for (i = 0; i < 16; i++) W[i] = m[o + 4 * i] << 24 | m[o + 4 * i + 1] << 16 | m[o + 4 * i + 2] << 8 | m[o + 4 * i + 3];
+        for (i = 16; i < 64; i++) {
+            x = W[i - 15]; y = W[i - 2];
+            W[i] = (W[i - 16] + ((x >>> 7 | x << 25) ^ (x >>> 18 | x << 14) ^ (x >>> 3)) + W[i - 7] +
+                    ((y >>> 17 | y << 15) ^ (y >>> 19 | y << 13) ^ (y >>> 10))) | 0;
+        }
+        var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+        for (i = 0; i < 64; i++) {
+            t1 = (h + ((e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0;
+            t2 = (((a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+            h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H[0] = H[0] + a | 0; H[1] = H[1] + b | 0; H[2] = H[2] + c | 0; H[3] = H[3] + d | 0;
+        H[4] = H[4] + e | 0; H[5] = H[5] + f | 0; H[6] = H[6] + g | 0; H[7] = H[7] + h | 0;
+    }
+    function out(H, d, o) {
+        for (var i = 0; i < 8; i++) { var x = H[i]; d[o + 4 * i] = x >>> 24; d[o + 4 * i + 1] = x >>> 16 & 255; d[o + 4 * i + 2] = x >>> 8 & 255; d[o + 4 * i + 3] = x & 255; }
+    }
+    function cat() {
+        var n = 0, i, o = 0;
+        for (i = 0; i < arguments.length; i++) n += arguments[i].length;
+        var r = new Uint8Array(n);
+        for (i = 0; i < arguments.length; i++) { r.set(arguments[i], o); o += arguments[i].length; }
+        return r;
+    }
+    function sha256(b) {
+        var n = b.length, nb = ((n + 72) >> 6) << 6, m = new Uint8Array(nb), H = new Int32Array(IV), r = new Uint8Array(32);
+        m.set(b); m[n] = 0x80;
+        var hi = Math.floor(n / 0x20000000), lo = (n * 8) >>> 0;
+        m[nb - 8] = hi >>> 24; m[nb - 7] = hi >>> 16 & 255; m[nb - 6] = hi >>> 8 & 255; m[nb - 5] = hi & 255;
+        m[nb - 4] = lo >>> 24; m[nb - 3] = lo >>> 16 & 255; m[nb - 2] = lo >>> 8 & 255; m[nb - 1] = lo & 255;
+        for (var o = 0; o < nb; o += 64) blk(H, m, o);
+        out(H, r, 0);
+        return r;
+    }
+    function hmac(k, msg) {
+        if (k.length > 64) k = sha256(k);
+        var ip = new Uint8Array(64), op = new Uint8Array(64);
+        for (var i = 0; i < 64; i++) { var x = i < k.length ? k[i] : 0; ip[i] = x ^ 0x36; op[i] = x ^ 0x5c; }
+        return sha256(cat(op, sha256(cat(ip, msg))));
+    }
+    function pbkdf2js(pw, salt, it) {                       // PBKDF2-HMAC-SHA256, 32 byte
+        if (pw.length > 64) pw = sha256(pw);
+        var ip = new Uint8Array(64), op = new Uint8Array(64), i, c;
+        for (i = 0; i < 64; i++) { var x = i < pw.length ? pw[i] : 0; ip[i] = x ^ 0x36; op[i] = x ^ 0x5c; }
+        var Hi = new Int32Array(IV), Ho = new Int32Array(IV), H = new Int32Array(8), buf = new Uint8Array(64);
+        blk(Hi, ip, 0); blk(Ho, op, 0);
+        var u = hmac(pw, cat(salt, [0, 0, 0, 1])), t = new Uint8Array(u);
+        for (c = 1; c < it; c++) {
+            buf.fill(0); buf.set(u); buf[32] = 0x80; buf[62] = 3;        // 64 + 32 byte = 768 bit
+            H.set(Hi); blk(H, buf, 0); out(H, buf, 0);
+            buf.fill(0, 32); buf[32] = 0x80; buf[62] = 3;
+            H.set(Ho); blk(H, buf, 0); out(H, u, 0);
+            for (i = 0; i < 32; i++) t[i] ^= u[i];
+        }
+        return t;
+    }
+    function pbkdf2(pw, salt, it) {
+        var js = function () { return pbkdf2js(pw, salt, it); };
+        var s = null;
+        try { s = window.TTH_KHOA_JS ? null : (window.crypto && window.crypto.subtle) || null; } catch (e) { s = null; }
+        if (s) {
+            try {
+                return s.importKey('raw', pw, { name: 'PBKDF2' }, false, ['deriveBits'])
+                    .then(function (k) { return s.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: it }, k, 256); })
+                    .then(function (b) { return new Uint8Array(b); }, js);
+            } catch (e) { /* dùng bản thuần JS */ }
+        }
+        return new Promise(function (ok) { setTimeout(function () { ok(js()); }, 30); });
+    }
+    function utf8(s) {
+        if (window.TextEncoder) return new TextEncoder().encode(s);
+        var b = unescape(encodeURIComponent(s)), r = new Uint8Array(b.length);
+        for (var i = 0; i < b.length; i++) r[i] = b.charCodeAt(i);
+        return r;
+    }
+    function deUtf8(a) {
+        if (window.TextDecoder) return new TextDecoder('utf-8').decode(a);
+        var s = '';
+        for (var i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192));
+        return decodeURIComponent(escape(s));
+    }
+    function b64(s) {
+        var b = atob(s), r = new Uint8Array(b.length);
+        for (var i = 0; i < b.length; i++) r[i] = b.charCodeAt(i);
+        return r;
+    }
+    function normPw(s) {
+        s = String(s == null ? '' : s);
+        if (s.normalize) s = s.normalize('NFC');
+        return s.replace(/^\s+|\s+$/g, '');
+    }
+    // mật khẩu đúng -> {e: khóa giải mã}, sai -> null
+    function moKhoa(pw, cfg) {
+        pw = normPw(pw);
+        if (!pw || !cfg) return Promise.resolve(null);
+        return pbkdf2(utf8(pw), b64(cfg.s), cfg.i).then(function (dk) {
+            var kE = sha256(cat(dk, [0x45])), kM = sha256(cat(dk, [0x4d]));
+            var c = sha256(cat(kM, utf8('tth-sol-check'))), w = b64(cfg.c);
+            for (var i = 0; i < w.length; i++) if (c[i] !== w[i]) return null;
+            return { e: kE };
+        });
+    }
+    function giaiMa(kE, data) {                             // data = nonce(12) ‖ bản mã
+        var n = Math.max(0, data.length - 12), r = new Uint8Array(n), m = new Uint8Array(64), H = new Int32Array(8), ks = new Uint8Array(32);
+        m.set(kE, 0); m.set(data.subarray(0, 12), 32); m[48] = 0x80; m[62] = 0x01; m[63] = 0x80;   // 48 byte = 384 bit
+        for (var j = 0, o = 0; o < n; j++, o += 32) {
+            m[44] = j >>> 24; m[45] = j >>> 16 & 255; m[46] = j >>> 8 & 255; m[47] = j & 255;
+            H.set(IV); blk(H, m, 0); out(H, ks, 0);
+            for (var i = 0; i < 32 && o + i < n; i++) r[o + i] = data[12 + o + i] ^ ks[i];
+        }
+        return r;
+    }
+    window.TTHKhoa = {
+        kiemTra: function (pw, cfg) { return moKhoa(pw, cfg).then(function (k) { return !!k; }); },
+        daMo: function () { return unlocked; }
+    };
+
+    // ---------------- chặn nút xem lời giải tới khi nhập đúng mật khẩu ----------------
+    var unlocked = false, pending = null, box = null, inp = null, err = null, okBtn = null, busy = false, fails = 0, waitUntil = 0;
+    if (!CFG) return;                                       // trang chỉ dùng bộ kiểm tra mật khẩu (vd làm lại đề)
+    var RE_ALL = /(tất cả|toàn bộ)/i, RE_SOL = /(lời giải|đáp án)/i;
+    function isGate(b) {
+        var t = b.textContent || '';
+        if (!(b.closest(CFG.g) || (CFG.r && RE_ALL.test(t) && RE_SOL.test(t)))) return false;
+        var c = b.closest('.slide, .q, .question');            // nút của một câu: chỉ chặn khi câu đó có lời giải bị khóa
+        return c ? !!c.querySelector('[data-sol]') : true;
+    }
+    function moTatCa(kE) {
+        unlocked = true;
+        var ds = [];
+        Array.prototype.forEach.call(document.querySelectorAll('[data-sol]'), function (el) {
+            try { el.innerHTML = deUtf8(giaiMa(kE, b64(el.getAttribute('data-sol')))); }
+            catch (e) { el.innerHTML = '<i>Không giải mã được lời giải.</i>'; }
+            el.removeAttribute('data-sol');
+            if (!el.classList.contains('tex2jax_ignore')) ds.push(el);
+        });
+        if (CFG.t && ds.length) {
+            var go = function () {
+                if (!(window.MathJax && MathJax.startup && MathJax.startup.promise && MathJax.typesetPromise)) { setTimeout(go, 150); return; }
+                MathJax.startup.promise = MathJax.startup.promise
+                    .then(function () { return MathJax.typesetPromise(ds); })
+                    .then(function () { ds.forEach(function (d) { d.setAttribute('data-ts', '1'); }); if (typeof initMedia === 'function') initMedia(); })
+                    .catch(function (e) { console.warn(e); });
+            };
+            go();
+        }
+        try { document.dispatchEvent(new CustomEvent('tth-sol-mo')); } catch (e) { /* trình duyệt cũ */ }
+    }
+    function build() {
+        if (box) return;
+        box = document.createElement('div');
+        box.className = 'lz-lock';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.innerHTML = '<div class="lz-lock-box"><h4>🔒 Mở khóa lời giải</h4>' +
+            '<p>Nhập mật khẩu của giáo viên để xem ' + (CFG.m === 'exam' || CFG.m === 'quiz' ? 'đáp án và lời giải' : 'lời giải') + '.</p>' +
+            '<input type="password" autocomplete="off" placeholder="Mật khẩu…">' +
+            '<div class="lz-lock-err"></div>' +
+            '<div class="lz-lock-btns"><button type="button" class="cancel">Hủy</button><button type="button" class="ok">Mở khóa</button></div></div>';
+        document.body.appendChild(box);
+        inp = box.querySelector('input');
+        err = box.querySelector('.lz-lock-err');
+        okBtn = box.querySelector('.ok');
+        okBtn.onclick = submit;
+        box.querySelector('.cancel').onclick = close;
+        box.addEventListener('click', function (e) { if (e.target === box) close(); });
+        inp.addEventListener('keydown', function (e) {
+            e.stopPropagation();
+            if (e.key === 'Enter') { e.preventDefault(); submit(); }
+            else if (e.key === 'Escape') { e.preventDefault(); close(); }
+        });
+    }
+    function open(btn) {
+        build();
+        pending = btn;
+        inp.value = ''; inp.classList.remove('bad'); err.textContent = ''; err.className = 'lz-lock-err';
+        box.classList.add('open');
+        setTimeout(function () { try { inp.focus(); } catch (e) {} }, 30);
+    }
+    function close() { if (box) box.classList.remove('open'); pending = null; }
+    function bad(msg) {
+        err.className = 'lz-lock-err';
+        err.textContent = msg;
+        inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad');
+        try { inp.select(); } catch (e) {}
+    }
+    function submit() {
+        if (busy) return;
+        var now = Date.now();
+        if (now < waitUntil) { bad('Nhập sai nhiều lần. Chờ ' + Math.ceil((waitUntil - now) / 1000) + ' giây rồi thử lại.'); return; }
+        if (!normPw(inp.value)) { bad('Hãy nhập mật khẩu.'); return; }
+        busy = true; okBtn.disabled = true;
+        err.className = 'lz-lock-err wait'; err.textContent = 'Đang kiểm tra…';
+        moKhoa(inp.value, CFG).then(function (k) {
+            busy = false; okBtn.disabled = false;
+            if (!k) {
+                fails++;
+                if (fails >= 5) { fails = 0; waitUntil = Date.now() + 30000; bad('Nhập sai 5 lần. Chờ 30 giây rồi thử lại.'); }
+                else bad('Mật khẩu không đúng!');
+                return;
+            }
+            moTatCa(k.e);
+            var b = pending;
+            close();
+            if (b && document.contains(b)) b.click();          // làm tiếp việc của nút vừa bấm
+        }, function (e) {
+            busy = false; okBtn.disabled = false;
+            bad('Không kiểm tra được mật khẩu: ' + (e && e.message ? e.message : e));
+        });
+    }
+    // pha bắt (capture) chạy TRƯỚC các trình xử lý của trang nên chặn được cả nút gắn trực tiếp / onclick
+    document.addEventListener('click', function (e) {
+        if (unlocked || !e.target || !e.target.closest) return;
+        var b = e.target.closest('button, a, [role="button"], input[type="button"]');
+        if (!b || !isGate(b)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        open(b);
+    }, true);
+})();
+</script>
+<script>
+/* Xuất đề HTML: mở phương án đúng sau khi nộp bài (trang không có lời giải) */
+(function () {
+    var ngay = true, da = false, nut = document.getElementById('viewSolBtn'), nop = window.submitQuiz;
+    function sau() {
+        if (!isSubmitted) return;
+        if (nut) nut.style.display = '';
+        if (ngay && !da) { da = true; revealSolutions(); }
+    }
+    if (nut) nut.style.display = 'none';
+    window.submitQuiz = function (a) { nop(a); sau(); };
+    if (document.readyState === 'complete') sau(); else window.addEventListener('load', sau);
+})();
+</script>
+</body>
+</html>
